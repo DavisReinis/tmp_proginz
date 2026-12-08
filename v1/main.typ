@@ -795,13 +795,13 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [Verificēts lietotājs var atrast un sazināties ar vietējiem iedzīvotājiem un domubiedriem izvēlētajā pilsētā vai teritorijā pasākumu, aktivitāšu vai braucienu plānošanai.],
   [
     Valsts un pilsēta – teksta vai izvēles lauki – obligāti lauki \
-    Plānotās aktivitātes veids vai intereses – izvēles lauks – neobligāts lauks// todo: kā tiek izmantotas tās aktivitātes nekas to nesaglabā, labak ir tikai intereses
+    Intereses – izvēles lauks – neobligāts lauks
   ],
   [
     + Lietotājs atver vietējo cilvēku meklēšanas sadaļu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Lietotājs norāda valsti un pilsētu, kurā vēlas atrast vietējos iedzīvotājus, un pēc nepieciešamības izvēlas interesējošās aktivitātes no interešu klasifikatora. Ja obligātie lauki nav aizpildīti, tiek izvadīts EMSG_04.
-    + Sistēma atlasa aktīvus verificētus lietotājus pēc viņu profilā norādītās valsts, pilsētas un interesēm. Atlasītajiem lietotājiem, kuriem pieejams MBTI testa rezultāts, tiek aprēķināts saderības procents atbilstoši funkcijā SM_02 definētajam algoritmam.
+    + Lietotājs norāda valsti un pilsētu, kurā vēlas atrast vietējos iedzīvotājus, un pēc nepieciešamības izvēlas intereses no interešu klasifikatora. Ja obligātie lauki nav aizpildīti, tiek izvadīts EMSG_04.
+    + Sistēma atlasa aktīvus verificētus lietotājus pēc viņu profilā norādītās valsts un pilsētas, kā arī pēc interesēm, ja tās ir izvēlētas. Atlasītajiem lietotājiem, kuriem pieejams MBTI testa rezultāts, tiek aprēķināts saderības procents atbilstoši funkcijā SM_02 definētajam algoritmam.
     + Ja pēc norādītajiem kritērijiem lietotāji netiek atrasti, tiek parādīts paziņojums SMSG_10.
     + Veiksmīgas meklēšanas gadījumā tiek attēlots atbilstošo lietotāju saraksts turpmākai saziņai.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
