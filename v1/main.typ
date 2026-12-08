@@ -209,11 +209,11 @@ Vieslietotājs, parastais reģistrētais lietotājs, verificētais reģistrētai
 
 Vieslietotāji var apskatīt vispārīgo informāciju par aplikāciju, tajā informācija ietilpst aplikācijas reklāmas materiāls, kas izskaidro platformas priekšrocības salīdzinājumā ar citām lietotnēm, populāru cilvēku viedokļi par šo aplikāciju un citu cilvēku nesenās labās atsauksmes. Tajā pašā lapā būs parādīta statistika par aplikāciju - reģistrēto lietotāju skaits, krāsu karte, kurā tiek parādīts no kurām valstīm/pilsētām cilvēki visvairāk izmanto šo aplikāciju. Vieslietotājiem arī tiks piedāvāts iepazīties ar aplikācijas GDPR regulu un aplikācijas noteikumiem, lai turpmāk būtu iespējams izmantot šo aplikāciju. Tāpat arī tiks piedāvāts reģistrēties jauniem klientiem vai autorizēties jau esošiem lietotājiem. 
 
-Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar platformas noteikumiem un GDPR regulu. Šiem lietotājiem būs pieeja pie aplikācijas iebūvētā čata. Tiem ir iespēja rakstīt visiem cilvēkiem, kurus atradīs uz platformas, bet gadījumā, ja ziņas saņēmējs savos privātuma iestatījumos norādījis, lai neziņotu par ziņām no neverificētiem lietotājiem, tad to ziņas tiek piegādātas bez notifikācijas un atsevišķā sadaļā no citām ziņām. Tie varēs pārskatīt un dalīties ar citu lietotāju izveidotiem ierakstiem, bet nebūs iespēja novērtēt vai komentēt rakstu. Nebūs iespējas izmantot daudzas citas aplikācijas funkcijas, jo tie nav verificējuši savu identitāti, tāpēc jebkurā laikā parastie lietotāji varēs apstiprināt savu identitāti, lai izmantotu visas aplikācijas funkcijas. Šo lietotāju grupa varēs brīvi rediģēt profila noteiktos datus - profila bildi, vārdu, uzvārdu, dzimšanas datumu, intereses, hobijus, valodas. Parastajiem reģistrētajiem lietotājiem būs iespēja dzēst savu profilu, atslēgties no lietotnes un mainīt privātuma iestatījumus. Tie varēs sekot citiem lietotājiem, apskatīt citu lietotāju profilus, bloķēt lietotājus čatā un saņemt push paziņojumus atbilstoši saviem privātuma iestatījumiem. // TODO: setting: silence messages from not verified users.
+Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar platformas noteikumiem un GDPR regulu. Šiem lietotājiem būs pieeja pie aplikācijas iebūvētā čata. Tiem ir iespēja rakstīt visiem cilvēkiem, kurus atradīs uz platformas, bet gadījumā, ja ziņas saņēmējs savos privātuma iestatījumos norādījis, lai neziņotu par ziņām no neverificētiem lietotājiem, tad to ziņas tiek piegādātas bez notifikācijas un atsevišķā sadaļā no citām ziņām. Tie varēs pārskatīt un dalīties ar citu lietotāju izveidotiem ierakstiem, bet nebūs iespēja novērtēt vai komentēt rakstu. Nebūs iespējas izmantot daudzas citas aplikācijas funkcijas, jo tie nav verificējuši savu identitāti, tāpēc jebkurā laikā parastie lietotāji varēs apstiprināt savu identitāti, lai izmantotu visas aplikācijas funkcijas. Šo lietotāju grupa varēs brīvi rediģēt profila noteiktos datus - profila bildi, vārdu, uzvārdu, dzimšanas datumu, dzimumu, profila aprakstu, valsti, pilsētu, atrašanās vietu, intereses, hobijus, valodas. Parastajiem reģistrētajiem lietotājiem būs iespēja dzēst savu profilu, atslēgties no lietotnes un mainīt privātuma iestatījumus. Tie varēs sekot citiem lietotājiem, apskatīt citu lietotāju profilus, bloķēt lietotājus čatā un saņemt push paziņojumus atbilstoši saviem privātuma iestatījumiem. // TODO: setting: silence messages from not verified users.
 
 Verificētajiem reģistrētajiem lietotājiem būs pieejamas visas parasto reģistrēto lietotāju iespējas, izņemot sākotnējo identitātes verifikāciju. Atšķirībā no neverificētiem lietotājiem, verificētajiem kontiem noņemas ierobežojumi uz aplikāciju funkcijām. Tie var brīvi komentēt un vērtēt citu lietotāju rakstus. Šo lietotāju grupa var izpildīt MBTI testu, kura rezultāti parādīsies profilā, kas ļaus izmantot papildus algoritmus saderīgo cilvēku atrašanai. Ierobežojumi no ziņu sūtīšanas tiek noņemti un pilnīgi visas ziņas tiek piegādātas pie adresāta, ja iepriekš nebija aizbloķējuši. Arī ir iespēja izmantot aplikācijas interaktīvo karti, kurā varēs atrast citus cilvēkus. Šai lietotāju grupai ir noņemts ierobežojums no satura veidošanas. Var veidot jaunas tikšanās, ierakstus un grupas. Var arī brīvi piebiedroties kādai esošai grupai. Drošas platformas realizēšanai, verificētiem lietotājiem būs iespēja nosūtīt ziņojumu virslietotājam par kādu profilu vai saturu, kas pārkāpj platformas noteikumus.Verificētajiem reģistrētajiem lietotājiem būs iespēja meklēt citus lietotājus pēc interesēm un noteiktiem meklēšanas kritērijiem, kā arī apskatīt savstarpējās saderības rezultātus. Tie varēs pieteikties citu lietotāju organizētajām tikšanās reizēm un aktivitātēm. // TODO: nosūta ziņu virslietotājam.
 
-Virslietotājiem būs atsevišķie konti, tāpēc visas iepriekšminētās tiesības uz virslietotāju neattiecas. Virslietotājiem ir iespēja ērti apskatīties visu saturu, kas tika publicēts aplikācijā. Tāpat būs iespēja apskatīties verificēto lietotāju ziņojumus par kādu profilu vai saturu, kas neatbilst platformas noteikumiem. Noteikumu pārkāpuma konstatēšanas gadījumā, šo lietotāju grupai būs iespēja dot brīdinājumus par noteikumu pārkāpšanu, bloķēt lietotājus no platformas, deaktivizēt lietotāju kontus uz noteiktu laiku, dzēst lietotāju veidoto saturu un rediģēt lietotāju profilus. //todo: apskatit ziņojumus par lietotaju vai saturu: kāt tas ir panakts? ; sutit bridinajumus:email?
+Virslietotājiem būs atsevišķie konti, tāpēc visas iepriekšminētās tiesības uz virslietotāju neattiecas. Virslietotājiem ir iespēja ērti apskatīties visu saturu, kas tika publicēts aplikācijā. Tāpat būs iespēja apskatīties verificēto lietotāju ziņojumus par kādu profilu vai saturu, kas neatbilst platformas noteikumiem. Noteikumu pārkāpuma konstatēšanas gadījumā, šo lietotāju grupai būs iespēja dot brīdinājumus par noteikumu pārkāpšanu, bloķēt lietotājus no platformas, deaktivizēt lietotāju kontus uz noteiktu laiku, dzēst lietotāju veidoto saturu un rediģēt lietotāju profilus. //todo: apskatit ziņojumus par lietotaju vai saturu: kā tas ir panakts? ; sutit bridinajumus:email?
 
 Administratoriem būs pieejamas visas virslietotāja tiesības un papildus tie pēc vajadzības varēs izveidot jaunus virslietotāju kontus, kuriem būs norādīti deaktivizācijas un aktivizācijas laiki un datumi, balstoties uz virslietotāja darba laiku. Administratoriem būs iespēja redzēt visas jaunākas darbības, kuras veica virslietotāji savā darba laikā. Gadījumā, ja tiek konstatēts pārkāpums virslietotāja darbībā, administratori var ātri deaktivizēt virslietotāja kontu. Tāpat arī šo lietotāju grupa pēc vajadzības var dzēst ārā virslietotāju kontus. // Todo: fn un proportie par aktivizacijas laiku un jasakarto deaktivizacijas laiks.
 
@@ -306,7 +306,7 @@ Lietotāju tipu saīsinājumi, kuri izmantoti @function-modules[tabulā]: ADM - 
     [Pieslēgties OAuth2], [LM_06], [x], [], [], [], [],
     [Atslēgties], [LM_07], [], [x], [x], [x], [x],
     [Verificēt kontu], [LM_08], [], [x], [], [], [],
-    [Mainīt privātuma iestatījumus], [LM_09], [], [x], [x], [], [], // Todo: kā tas notiks?
+    [Mainīt privātuma iestatījumus], [LM_09], [], [x], [x], [], [],
 
     //Matchmaking modulis
     table.cell(rowspan: 4)[Saderības modulis],
@@ -360,7 +360,7 @@ Lietotāju tipu saīsinājumi, kuri izmantoti @function-modules[tabulā]: ADM - 
     [Izveidot virslietotāja kontu], [AM_01], [], [], [], [], [x],
     [Norādīt virslietotāja konta aktivizācijas un deaktivizācijas laikus], [AM_02], [], [], [], [], [x],
     [Apskatīt virslietotāju jaunākās darbības], [AM_03], [], [], [], [], [x],
-    [Ātri deaktivizēt virslietotāja kontu], [AM_04], [], [], [], [], [x],// TODO: see fn, make possible
+    [Ātri deaktivizēt virslietotāja kontu], [AM_04], [], [], [], [], [x],
     [Dzēst virslietotāja kontu], [AM_05], [], [], [], [], [x],
   ),
 ) <function-modules>
@@ -382,7 +382,7 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
     [SMSG_05], [LM_07], [Jūs esat veiksmīgi atslēdzies no lietotnes.],
     [SMSG_06], [LM_08], [Verifikācijas dati nosūtīti pārbaudei.],
     [SMSG_07], [LM_08], [Jūsu profils ir veiksmīgi verificēts!],
-    [SMSG_08], [LM_09], [Privātuma iestatījumi saglabāti.], // TODO: see fn
+    [SMSG_08], [LM_09], [Privātuma iestatījumi saglabāti.],
     [SMSG_09], [SM_01], [MBTI tests pabeigts. Rezultāts pievienots profilam.],
     [SMSG_10], [SM_02, SM_04], [Pēc norādītajiem kritērijiem lietotāji netika atrasti.],
     [SMSG_11], [SP_01], [Pagaidām nav neviena ieraksta, ko attēlot.],
@@ -423,7 +423,7 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
     [EMSG_10], [LM_05], [Nepareizs e-pasts vai parole.],
     [EMSG_11], [LM_05, LM_06], [Jūsu konts ir bloķēts.],
     [EMSG_12], [LM_05, LM_06], [Jūsu konts ir deaktivizēts],
-    [EMSG_13], [LM_05], [Konts šobrīd nav aktīvs atbilstošajam darba laikam.], // todo: check fn
+    [EMSG_13], [LM_05], [Konts šobrīd nav aktīvs. Pieslēgties var tikai kontam norādītajā aktīvajā laikā.],
     [EMSG_14], [LM_08], [Verifikācija neizdevās. Pārbaudiet dokumenta datus un mēģiniet vēlreiz.],
     [EMSG_15], [LM_08], [Verifikācijas pakalpojums šobrīd nav pieejams.],
     [EMSG_16], [SM_01-SM_04, SP_03-SP_05, MP_01, MP_02, ET_01-ET_04, MD_01], [Šī funkcija ir pieejama tikai verificētiem lietotājiem.],
@@ -485,14 +485,18 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     Lietotājvārds - teksta lauks - obligāts lauks \
     E-pasts - teksta lauks - obligāts lauks \
     Parole - teksta lauks - obligāts lauks \
-    Piekrišana lietošanas noteikumiem un GDPR - izvēles rūtiņa - obligāts lauks
+    Piekrišana lietošanas noteikumiem un GDPR - izvēles rūtiņa - obligāts lauks \
+    Profila apraksts - teksta lauks (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Atrašanās vieta (platums un garums) - izvēle kartē - neobligāts lauks \
+    Dzimšanas datums - datums - neobligāts lauks \
+    Dzimums - izvēles lauks - neobligāts lauks
   ],
   [
     + Tiek validēti lietotāja ievadītie dati. Ja kāds no lietotāja aizpildāmajiem obligātajiem laukiem nav aizpildīts, tiek parādīts kļūdas paziņojums EMSG_04.
     + Ja nav atzīmēta piekrišana lietošanas noteikumiem un GDPR, tiek parādīts paziņojums EMSG_07.
     + Tiek pārbaudīta paroles atbilstība minimālajām drošības prasībām. Ja neatbilst, tiek izvadīta kļūda EMSG_06.
     + Sistēma pārbauda e-pasta adreses un lietotājvārda unikālumu datubāzē. Ja konts ar norādīto e-pasta adresi jau eksistē, tiek izvadīts EMSG_05. Ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23.
-    + Ja kļūdu nav, sistēma automātiski ģenerē lietotāja ID un piešķir reģistrācijas datumu. Konta statuss tiek iestatīts uz 1 (aktīvs), loma uz 0 (parasts reģistrēts lietotājs), verifikācijas statuss uz 0 (nav verificēts) un autentifikācijas veids uz 0 (e-pasts un parole). Parole tiek saglabāta jaucējvērtības veidā, izmantojot Argon2id algoritmu. Profils tiek saglabāts datubāzē, un lietotājs saņem paziņojumu SMSG_01.
+    + Ja kļūdu nav, sistēma automātiski ģenerē lietotāja ID un piešķir reģistrācijas datumu. Konta statuss tiek iestatīts uz 1 (aktīvs), loma uz 0 (parasts reģistrēts lietotājs), verifikācijas statuss uz 0 (nav verificēts) un autentifikācijas veids uz 0 (e-pasts un parole). Push paziņojumu saņemšana tiek ieslēgta, bet neverificētu lietotāju paziņojumu klusināšana un atrašanās vietas redzamība citiem lietotājiem tiek izslēgta. Neaizpildītie neobligātie lauki tiek saglabāti ar NULL vērtību. Parole tiek saglabāta jaucējvērtības veidā, izmantojot Argon2id algoritmu. Profils tiek saglabāts datubāzē, un lietotājs saņem paziņojumu SMSG_01.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
   [Paziņojumi: SMSG_01; Kļūdas: EMSG_01, EMSG_02, EMSG_04, EMSG_05, EMSG_06, EMSG_07, EMSG_23],
@@ -512,7 +516,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Ja lietotājs neapstiprina noteikumus vai GDPR regulu, tiek parādīts kļūdas paziņojums EMSG_07.
     + Ja autentifikācija ar ārējo pakalpojumu nav veiksmīga, tiek parādīta kļūda EMSG_08.
     + Pēc veiksmīgas autentifikācijas lietotājs norāda vēlamo lietotājvārdu. Sistēma pārbauda, vai obligātie lauki ir aizpildīti, un pārbauda e-pasta adreses un lietotājvārda unikālumu. Ja obligātie lauki nav aizpildīti, tiek izvadīts EMSG_04. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23.
-    + Ja kļūdu nav, sistēma ģenerē lietotāja ID, piešķir reģistrācijas datumu un saglabā ārējā pakalpojuma konta identifikatoru. Konta statuss tiek iestatīts uz 1 (aktīvs), loma uz 0 (parasts reģistrēts lietotājs), verifikācijas statuss uz 0 (nav verificēts) un autentifikācijas veids uz 1 (Google) vai 2 (Apple). Paroles jaucējvērtībai tiek piešķirta NULL vērtība. Profils tiek saglabāts datubāzē, un tiek parādīts paziņojums SMSG_01.
+    + Ja kļūdu nav, sistēma ģenerē lietotāja ID, piešķir reģistrācijas datumu un saglabā ārējā pakalpojuma konta identifikatoru. Konta statuss tiek iestatīts uz 1 (aktīvs), loma uz 0 (parasts reģistrēts lietotājs), verifikācijas statuss uz 0 (nav verificēts) un autentifikācijas veids uz 1 (Google) vai 2 (Apple). Paroles jaucējvērtībai tiek piešķirta NULL vērtība. Push paziņojumu saņemšana tiek ieslēgta, bet neverificētu lietotāju paziņojumu klusināšana un atrašanās vietas redzamība citiem lietotājiem tiek izslēgta. Profils tiek saglabāts datubāzē, un tiek parādīts paziņojums SMSG_01.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
   [Paziņojumi: SMSG_01; Kļūdas: EMSG_01, EMSG_02, EMSG_04, EMSG_05, EMSG_07, EMSG_08, EMSG_23],
@@ -534,8 +538,9 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     Valodas - izvēles lauks - neobligāts lauks \
     Valsts – izvēles lauks – neobligāts lauks \
     Pilsēta – teksta vai izvēles lauks – neobligāts lauks \
-    Profila apraksts – teksta lauks – neobligāts lauks \
-    Dzimums – izvēles lauks – neobligāts lauks
+    Profila apraksts – teksta lauks (līdz 500 rakstzīmēm) – neobligāts lauks \
+    Dzimums – izvēles lauks – neobligāts lauks \
+    Atrašanās vieta (platums un garums) – izvēle kartē – neobligāts lauks
   ],
   [
     + Lietotājs veic izmaiņas profila laukos un nospiež saglabāšanas pogu.
@@ -653,9 +658,9 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [Lietotājs var mainīt konta privātuma un drošības iestatījumus.],
   [
     Lietotāja ID – int – obligāts lauks (sistēmas noteikts) \
-    Neverificētu lietotāju ziņu saņemšana atsevišķā sadaļā bez push paziņojumiem – bool \
-    Push paziņojumu saņemšana – bool \
-    Atrašanās vietas redzamība citiem lietotājiem interaktīvajā kartē – bool
+    Push paziņojumu saņemšana – bool – obligāts lauks (sākotnēji aizpildīts ar esošo vērtību) \
+    Neverificētu lietotāju ziņu paziņojumu klusināšana – bool – obligāts lauks (sākotnēji aizpildīts ar esošo vērtību) \
+    Atrašanās vietas redzamība citiem lietotājiem interaktīvajā kartē – bool – obligāts lauks (sākotnēji aizpildīts ar esošo vērtību)
   ],
   [
     + Lietotājs atver privātuma iestatījumu sadaļu un veic izmaiņas savās preferencēs.
@@ -733,7 +738,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Lietotājs secīgi atbild uz visiem jautājumiem.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
-    + Sistēma pārbauda, vai lietotājs ir sniedzis atbildes uz visiem testa jautājumiem. Ja kāda atbilde nav norādīta, tiek izvadīts EMSG_04. Pēc visu atbilžu saņemšanas sistēma aprēķina lietotāja MBTI personības tipu, saglabā rezultātu un testa izpildes datumu tabulā mbti_rezultats un piesaista rezultātu lietotāja profilam. Atkārtotas testa izpildes gadījumā saderības aprēķinos tiek izmantots jaunākais testa rezultāts. // todo: var ignorēt. atkārtota testa gadījumā tiek pārrēķinātas saderības ar šo lietotāju.
+    + Sistēma pārbauda, vai lietotājs ir sniedzis atbildes uz visiem testa jautājumiem. Ja kāda atbilde nav norādīta, tiek izvadīts EMSG_04. Pēc visu atbilžu saņemšanas sistēma aprēķina lietotāja MBTI personības tipu, saglabā rezultātu un testa izpildes datumu tabulā mbti_rezultats un piesaista rezultātu lietotāja profilam. Atkārtotas testa izpildes gadījumā saderības aprēķinos tiek izmantots jaunākais testa rezultāts.
     + Lietotājs saņem paziņojumu SMSG_09.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
@@ -748,7 +753,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     Meklējamās intereses – viena vai vairākas intereses no datubāzē glabātā interešu klasifikatora – neobligāts lauks\
     Vecuma diapazons (min./maks.) – skaitļu lauki – neobligāti lauki\
     Meklēšanas rādiuss (km) – skaitļa lauks – neobligāts lauks\
-    Dzimums – izvēles lauks – neobligāts lauks\ //todo: japievieno lietotaja tabulā
+    Dzimums – izvēles lauks – neobligāts lauks\
     Lietotāja jaunākais MBTI personības tips un profilā norādītās intereses (tiek iegūti automātiski no datubāzes)
   ],
   [
@@ -1028,7 +1033,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Lietotājs atver kartes sadaļu saskarnē.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Sistēma pieprasa ierīces atrašanās vietas atļaujas. Ja piekļuve nav dota vai ir bloķēta, tiek izvadīta kļūda EMSG_20.
-    + Sistēma, izmantojot Google Maps API, ielādē kartes grafisko saskarni un centrē karti uz lietotāja pašreizējo atrašanās vietu. Sistēma nolasa no datubāzes kartes apgabalā paredzētās tikšanās un aktivitātes un attēlo tās kartē. Ja lietotāja privātuma iestatījumi atļauj atrašanās vietas kopīgošanu, sistēma saglabā lietotāja aptuvenās atrašanās vietas koordinātas un to atjaunināšanas laiku.
+    + Sistēma, izmantojot Google Maps API, ielādē kartes grafisko saskarni un centrē karti uz lietotāja pašreizējo atrašanās vietu. Sistēma nolasa no datubāzes kartes apgabalā paredzētās tikšanās un aktivitātes un attēlo tās kartē. Ja lietotāja privātuma iestatījumi atļauj atrašanās vietas kopīgošanu, sistēma saglabā lietotāja aptuvenās atrašanās vietas koordinātas.
     + Ja kartes datus neizdevās ielādēt servera vai karšu servisa kļūdas dēļ, tiek parādīts paziņojums EMSG_21.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1051,7 +1056,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Sistēma pieprasa ierīces atrašanās vietas atļaujas. Ja piekļuve nav dota vai ir bloķēta, tiek izvadīta kļūda EMSG_20.
     + Sistēma nolasa no datubāzes aktīvu verificētu lietotāju aptuvenās atrašanās vietas koordinātas un profila datus. Tiek atlasīti lietotāji, kuri atrodas izvēlētajā meklēšanas rādiusā, atbilst norādītajiem filtrēšanas kritērijiem un kuru privātuma iestatījumi atļauj atrašanās vietas attēlošanu citiem lietotājiem.
-    + Sistēma no atlases izslēdz pašu lietotāju un savstarpēji bloķētos lietotājus. Atbilstošo lietotāju aptuvenās atrašanās vietas tiek attēlotas kartes saskarnē. //todo: japievieno japaskatās vai tabula atbalsta
+    + Sistēma no atlases izslēdz pašu lietotāju un savstarpēji bloķētos lietotājus. Atbilstošo lietotāju aptuvenās atrašanās vietas tiek attēlotas kartes saskarnē.
     + Ja kartes vai citu lietotāju datu ielāde neizdodas, tiek parādīts paziņojums EMSG_21.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1366,7 +1371,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
 #function-table(
   "Norādīt virslietotāja konta aktivizācijas un deaktivizācijas laikus",
   "AM_02",
-  [Administrators var iestatīt konkrētu laika periodu, kurā virslietotāja konts ir aktīvs.],//todo: need more table fields
+  [Administrators var iestatīt konkrētu laika periodu, kurā virslietotāja konts ir aktīvs.],
   [
     Virslietotāja konta ID (tiek iegūts automātiski, izvēloties kontu) \ 
     Aktivizācijas datums un laiks - datums/laiks - obligāts lauks \
@@ -1413,13 +1418,13 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [Administrators var nekavējoties apturēt virslietotāja konta darbību un piekļuves tiesības.],
   [
     Virslietotāja konta ID (tiek iegūts automātiski, izvēloties kontu) \ 
-    Deaktivizācijas iemesls - teksts - neobligāts lauks \
+    Deaktivizācijas iemesls - teksts - neobligāts lauks \ //todo: moderacijas tabula
     Izpildītāja loma (tiek iegūta automātiski)
   ],
   [
     + Administrators atver virslietotāju sarakstu un pieprasa konkrēta konta tūlītēju deaktivizēšanu.
     + Sistēma pārbauda izpildītāja lomu. Ja lietotājs nav administrators (ADM), piekļuve tiek liegta un tiek izvadīts EMSG_26.
-    + Sistēma maina izvēlētā virslietotāja konta statusu uz 2 (deaktivizēts), laukam deaktivizets_lidz piešķir NULL vērtību un pārtrauc visas virslietotāja aktīvās autorizācijas sesijas. Konts paliek deaktivizēts līdz administratora veiktai atkārtotai aktivizēšanai. Sistēma reģistrē darbību auditācijas žurnālā. //todo: liekas ka null bebija pieļaujams
+    + Sistēma maina izvēlētā virslietotāja konta statusu uz 2 (deaktivizēts), laukam deaktivizets_lidz piešķir liaika maksimālo laika vērtību un pārtrauc visas virslietotāja aktīvās autorizācijas sesijas. Konts paliek deaktivizēts līdz administratora veiktai aktivizēšanai. Sistēma reģistrē darbību auditācijas žurnālā. //todo: moderacijas tabula
     + Sistēma attēlo paziņojumu SMSG_35.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.

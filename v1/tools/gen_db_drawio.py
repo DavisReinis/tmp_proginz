@@ -27,7 +27,7 @@ POS = {
     "celojuma_grupa": (1280, 1030), "grupas_dalibnieks": (860, 1300),
 }
 HEAD, ROWH = 26, 20
-KEYW, NAMEW = 64, 170
+KEYW, NAMEW = 56, 190
 CELLSTYLE = "text;html=1;align=left;verticalAlign=middle;spacingLeft=4;whiteSpace=nowrap;strokeColor=none;fillColor=none;"
 HEADSTYLE = "swimlane;fontStyle=1;html=1;startSize=26;horizontal=1;whiteSpace=wrap;"
 ROWSTYLE = "rounded=0;html=1;strokeColor=#cccccc;fillColor=none;"
