@@ -186,7 +186,7 @@ Lietotne ir patstāvīga mobilā platforma Android un iOS viedtālruņiem, kas n
 - Iespēja meklēt lietotājus pēc interesēm.
 - Iespēja apskatīt saderības rezultātu.
 - Iespēja izveidot ceļojumu grupas.
-- Iespēja pieteikties aktivitātēm. // Todo: atrast fn un kur pieteikties nozīmē datubāzē?
+- Iespēja pieteikties aktivitātēm.
 === Virslietotāja iespējas
 - Iespēja apskatīties verificēto lietotāju ziņojumus. // TODO: kas ir ziņojumi?
 - Iespēja apskatīt visu saturu, kas tika publicēts platformā.
@@ -199,7 +199,7 @@ Lietotne ir patstāvīga mobilā platforma Android un iOS viedtālruņiem, kas n
 === Administratora iespējas
 - Visas iespējas, kas ir virslietotājam.
 - Iespēja izveidot jaunus virslietotāja kontus.
-- Iespēja norādīt virslietotāju kontu deaktivizācijas un aktivizācijas laikus. // TODO: vai nevaig atsevišķu tabulu???
+- Iespēja norādīt virslietotāju kontu deaktivizācijas un aktivizācijas laikus.
 - Iespēja redzēt virslietotāju jaunākās veiktās darbības. // TODO: kā???
 - Iespēja ātri deaktivizēt virslietotāju kontus.
 - Iespēja dzēst virslietotāja kontus.
@@ -209,13 +209,13 @@ Vieslietotājs, parastais reģistrētais lietotājs, verificētais reģistrētai
 
 Vieslietotāji var apskatīt vispārīgo informāciju par aplikāciju, tajā informācija ietilpst aplikācijas reklāmas materiāls, kas izskaidro platformas priekšrocības salīdzinājumā ar citām lietotnēm, populāru cilvēku viedokļi par šo aplikāciju un citu cilvēku nesenās labās atsauksmes. Tajā pašā lapā būs parādīta statistika par aplikāciju - reģistrēto lietotāju skaits, krāsu karte, kurā tiek parādīts no kurām valstīm/pilsētām cilvēki visvairāk izmanto šo aplikāciju. Vieslietotājiem arī tiks piedāvāts iepazīties ar aplikācijas GDPR regulu un aplikācijas noteikumiem, lai turpmāk būtu iespējams izmantot šo aplikāciju. Tāpat arī tiks piedāvāts reģistrēties jauniem klientiem vai autorizēties jau esošiem lietotājiem. 
 
-Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar platformas noteikumiem un GDPR regulu. Šiem lietotājiem būs pieeja pie aplikācijas iebūvētā čata. Tiem ir iespēja rakstīt visiem cilvēkiem, kurus atradīs uz platformas, bet gadījumā, ja ziņas saņēmējs savos privātuma iestatījumos norādījis, lai neziņotu par ziņām no neverificētiem lietotājiem, tad to ziņas tiek piegādātas bez notifikācijas un atsevišķā sadaļā no citām ziņām. Tie varēs pārskatīt un dalīties ar citu lietotāju izveidotiem ierakstiem, bet nebūs iespēja novērtēt vai komentēt rakstu. Nebūs iespējas izmantot daudzas citas aplikācijas funkcijas, jo tie nav verificējuši savu identitāti, tāpēc jebkurā laikā parastie lietotāji varēs apstiprināt savu identitāti, lai izmantotu visas aplikācijas funkcijas. Šo lietotāju grupa varēs brīvi rediģēt profila noteiktos datus - profila bildi, vārdu, uzvārdu, dzimšanas datumu, dzimumu, profila aprakstu, valsti, pilsētu, atrašanās vietu, intereses, hobijus, valodas. Parastajiem reģistrētajiem lietotājiem būs iespēja dzēst savu profilu, atslēgties no lietotnes un mainīt privātuma iestatījumus. Tie varēs sekot citiem lietotājiem, apskatīt citu lietotāju profilus, bloķēt lietotājus čatā un saņemt push paziņojumus atbilstoši saviem privātuma iestatījumiem. // TODO: setting: silence messages from not verified users.
+Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar platformas noteikumiem un GDPR regulu. Šiem lietotājiem būs pieeja pie aplikācijas iebūvētā čata. Tiem ir iespēja rakstīt visiem cilvēkiem, kurus atradīs uz platformas, bet gadījumā, ja ziņas saņēmējs savos privātuma iestatījumos norādījis, lai neziņotu par ziņām no neverificētiem lietotājiem, tad to ziņas tiek piegādātas bez notifikācijas un atsevišķā sadaļā no citām ziņām. Tie varēs pārskatīt un dalīties ar citu lietotāju izveidotiem ierakstiem, bet nebūs iespēja novērtēt vai komentēt rakstu. Nebūs iespējas izmantot daudzas citas aplikācijas funkcijas, jo tie nav verificējuši savu identitāti, tāpēc jebkurā laikā parastie lietotāji varēs apstiprināt savu identitāti, lai izmantotu visas aplikācijas funkcijas. Šo lietotāju grupa varēs brīvi rediģēt profila noteiktos datus - profila bildi, vārdu, uzvārdu, dzimšanas datumu, dzimumu, profila aprakstu, valsti, pilsētu, atrašanās vietu, intereses, hobijus, valodas. Parastajiem reģistrētajiem lietotājiem būs iespēja dzēst savu profilu, atslēgties no lietotnes un mainīt privātuma iestatījumus. Tie varēs sekot citiem lietotājiem, apskatīt citu lietotāju profilus, bloķēt lietotājus čatā un saņemt push paziņojumus atbilstoši saviem privātuma iestatījumiem.
 
 Verificētajiem reģistrētajiem lietotājiem būs pieejamas visas parasto reģistrēto lietotāju iespējas, izņemot sākotnējo identitātes verifikāciju. Atšķirībā no neverificētiem lietotājiem, verificētajiem kontiem noņemas ierobežojumi uz aplikāciju funkcijām. Tie var brīvi komentēt un vērtēt citu lietotāju rakstus. Šo lietotāju grupa var izpildīt MBTI testu, kura rezultāti parādīsies profilā, kas ļaus izmantot papildus algoritmus saderīgo cilvēku atrašanai. Ierobežojumi no ziņu sūtīšanas tiek noņemti un pilnīgi visas ziņas tiek piegādātas pie adresāta, ja iepriekš nebija aizbloķējuši. Arī ir iespēja izmantot aplikācijas interaktīvo karti, kurā varēs atrast citus cilvēkus. Šai lietotāju grupai ir noņemts ierobežojums no satura veidošanas. Var veidot jaunas tikšanās, ierakstus un grupas. Var arī brīvi piebiedroties kādai esošai grupai. Drošas platformas realizēšanai, verificētiem lietotājiem būs iespēja nosūtīt ziņojumu virslietotājam par kādu profilu vai saturu, kas pārkāpj platformas noteikumus.Verificētajiem reģistrētajiem lietotājiem būs iespēja meklēt citus lietotājus pēc interesēm un noteiktiem meklēšanas kritērijiem, kā arī apskatīt savstarpējās saderības rezultātus. Tie varēs pieteikties citu lietotāju organizētajām tikšanās reizēm un aktivitātēm. // TODO: nosūta ziņu virslietotājam.
 
 Virslietotājiem būs atsevišķie konti, tāpēc visas iepriekšminētās tiesības uz virslietotāju neattiecas. Virslietotājiem ir iespēja ērti apskatīties visu saturu, kas tika publicēts aplikācijā. Tāpat būs iespēja apskatīties verificēto lietotāju ziņojumus par kādu profilu vai saturu, kas neatbilst platformas noteikumiem. Noteikumu pārkāpuma konstatēšanas gadījumā, šo lietotāju grupai būs iespēja dot brīdinājumus par noteikumu pārkāpšanu, bloķēt lietotājus no platformas, deaktivizēt lietotāju kontus uz noteiktu laiku, dzēst lietotāju veidoto saturu un rediģēt lietotāju profilus. //todo: apskatit ziņojumus par lietotaju vai saturu: kā tas ir panakts? ; sutit bridinajumus:email?
 
-Administratoriem būs pieejamas visas virslietotāja tiesības un papildus tie pēc vajadzības varēs izveidot jaunus virslietotāju kontus, kuriem būs norādīti deaktivizācijas un aktivizācijas laiki un datumi, balstoties uz virslietotāja darba laiku. Administratoriem būs iespēja redzēt visas jaunākas darbības, kuras veica virslietotāji savā darba laikā. Gadījumā, ja tiek konstatēts pārkāpums virslietotāja darbībā, administratori var ātri deaktivizēt virslietotāja kontu. Tāpat arī šo lietotāju grupa pēc vajadzības var dzēst ārā virslietotāju kontus. // Todo: fn un proportie par aktivizacijas laiku un jasakarto deaktivizacijas laiks.
+Administratoriem būs pieejamas visas virslietotāja tiesības un papildus tie pēc vajadzības varēs izveidot jaunus virslietotāju kontus, kuriem būs norādīti deaktivizācijas un aktivizācijas laiki un datumi, balstoties uz virslietotāja darba laiku. Administratoriem būs iespēja redzēt visas jaunākas darbības, kuras veica virslietotāji savā darba laikā. Gadījumā, ja tiek konstatēts pārkāpums virslietotāja darbībā, administratori var ātri deaktivizēt virslietotāja kontu. Tāpat arī šo lietotāju grupa pēc vajadzības var dzēst ārā virslietotāju kontus.
 
 Visa informācija, ko var veikt lietotāji, shematiski parādīta 1.1. Attēlā.
 #figure( image("assets/DPD0.png", width: 110%), caption: [Programmatūras 0.līmeņa DPD], )
@@ -340,7 +340,7 @@ Lietotāju tipu saīsinājumi, kuri izmantoti @function-modules[tabulā]: ADM - 
     //Notikumu modulis
     table.cell(rowspan: 4)[Notikumu modulis],
     [Izveidot tikšanos vai aktivitāti], [ET_01], [], [], [x], [], [],
-    [Pieteikties tikšanās vai aktivitātei], [ET_02], [], [], [x], [], [], //Todo: japaskatas vai nav statusi un info ko saglabāt
+    [Pieteikties tikšanās vai aktivitātei], [ET_02], [], [], [x], [], [],
     [Izveidot ceļojuma grupu], [ET_03], [], [], [x], [], [],
     [Pievienoties grupai], [ET_04], [], [], [x], [], [],
 
@@ -351,7 +351,7 @@ Lietotāju tipu saīsinājumi, kuri izmantoti @function-modules[tabulā]: ADM - 
     [Apskatīt visu publicēto saturu], [MD_03], [], [], [], [x], [x],
     [Dzēst lietotāja saturu], [MD_04], [], [], [], [x], [x],
     [Izdot brīdinājumu], [MD_05], [], [], [], [x], [x], // TODO: kur glabajas?
-    [Bloķēt lietotāju], [MD_06], [], [], [], [x], [x], // TODO: kada ir atskiriba no deaktivizacijas? kur tas tiek saglabats? japaskatas fn
+    [Bloķēt lietotāju], [MD_06], [], [], [], [x], [x],
     [Uz laiku deaktivizēt kontu], [MD_07], [], [], [], [x], [x],
     [Rediģēt lietotāja profilu], [MD_08], [], [], [], [x], [x],
 
@@ -407,7 +407,7 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
     [SMSG_31], [MD_06], [Lietotājs ir bloķēts.],
     [SMSG_32], [MD_07], [Lietotāja konts uz laiku ir deaktivizēts.],
     [SMSG_33], [AM_01], [Virslietotāja konts ir izveidots.],
-    [SMSG_34], [AM_02], [Konta aktivizācijas un deaktivizācijas laiki ir saglabāti.], //TODo: check fn make it work
+    [SMSG_34], [AM_02], [Konta aktivizācijas un deaktivizācijas laiki ir saglabāti.],
     [SMSG_35], [AM_04], [Virslietotāja konts ir deaktivizēts.],
     [SMSG_36], [AM_05], [Vai tiešām vēlaties dzēst virslietotāja kontu?],
     [SMSG_37], [AM_05], [Virslietotāja konts ir dzēsts.],
@@ -1139,7 +1139,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [Paziņojumi: SMSG_26; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_16, EMSG_25]
 ) <FT_32>
 
-#function-table(// todo: vaig nopietni padomat kas te notiek
+#function-table(
   "Pievienoties grupai",
   "ET_04",
   [Verificēts lietotājs var pievienoties esošai ceļojuma grupai.],
@@ -1151,7 +1151,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Lietotājs izvēlas ceļojuma grupu un nospiež pogu "Pievienoties".
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Sistēma pārbauda, vai izvēlētā ceļojuma grupa eksistē un vai lietotājs jau nav tās dalībnieks. Ja lietotājs jau ir grupas dalībnieks, tiek izvadīts EMSG_28. Sistēma nosaka grupas stāvokli pēc ceļojuma datumiem, dalībnieku skaita, dalībnieku limita un arhivēšanas pazīmes. Ja grupa nav atvērta jauniem dalībniekiem, tiek izvadīts EMSG_22.
-    + Ja visas pārbaudes ir veiksmīgas, sistēma pievieno lietotāju grupas dalībnieku sarakstam, izveidojot ierakstu tabulā grupas_dalibnieks.// todo: tabulas nosaukums jasalabo
+    + Ja visas pārbaudes ir veiksmīgas, sistēma pievieno lietotāju grupas dalībnieku sarakstam, izveidojot ierakstu tabulā grupas_dalibnieks.
     + Sistēma attēlo paziņojumu SMSG_27.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
