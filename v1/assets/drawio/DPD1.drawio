@@ -887,7 +887,7 @@
         <mxCell id="coGOsB3efatbvaU2ToNH-144" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#111111;" value="Moderācijas darbību dati" vertex="1">
           <mxGeometry height="20" width="196" x="4041.08" y="3803.1400122070313" as="geometry" />
         </mxCell>
-        <mxCell id="coGOsB3efatbvaU2ToNH-145" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#111111;" value="Bloķēšanas un profila izmaiņas" vertex="1">
+        <mxCell id="coGOsB3efatbvaU2ToNH-145" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#111111;" value="Konta statusa un profila izmaiņas" vertex="1">
           <mxGeometry height="21" width="242" x="3522.58" y="1284.6600122070313" as="geometry" />
         </mxCell>
         <mxCell id="coGOsB3efatbvaU2ToNH-146" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#111111;" value="Uzaicinājumu dati" vertex="1">

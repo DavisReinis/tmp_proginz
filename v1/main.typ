@@ -196,12 +196,14 @@ Lietotne ir patstāvīga mobilā platforma Android un iOS viedtālruņiem, kas n
 - Iespēja bloķēt lietotājus no aplikācijas.
 - Iespēja rediģēt citu lietotāju profilus.
 - Iespēja uz laiku deaktivizēt lietotāju kontus.
+- Iespēja atjaunot piekļuvi bloķētiem vai deaktivizētiem lietotāju kontiem.
 === Administratora iespējas
 - Visas iespējas, kas ir virslietotājam.
 - Iespēja izveidot jaunus virslietotāja kontus.
 - Iespēja norādīt virslietotāju kontu deaktivizācijas un aktivizācijas laikus.
 - Iespēja redzēt virslietotāju jaunākās veiktās darbības. // TODO: kā???
 - Iespēja ātri deaktivizēt virslietotāju kontus.
+- Iespēja atjaunot piekļuvi deaktivizētiem virslietotāju kontiem.
 - Iespēja dzēst virslietotāja kontus.
 
 == Sistēmas lietotāji
@@ -213,9 +215,9 @@ Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar plat
 
 Verificētajiem reģistrētajiem lietotājiem būs pieejamas visas parasto reģistrēto lietotāju iespējas, izņemot sākotnējo identitātes verifikāciju. Atšķirībā no neverificētiem lietotājiem, verificētajiem kontiem noņemas ierobežojumi uz aplikāciju funkcijām. Tie var brīvi komentēt un vērtēt citu lietotāju rakstus. Šo lietotāju grupa var izpildīt MBTI testu, kura rezultāti parādīsies profilā, kas ļaus izmantot papildus algoritmus saderīgo cilvēku atrašanai. Ierobežojumi no ziņu sūtīšanas tiek noņemti un pilnīgi visas ziņas tiek piegādātas pie adresāta, ja iepriekš nebija aizbloķējuši. Arī ir iespēja izmantot aplikācijas interaktīvo karti, kurā varēs atrast citus cilvēkus. Šai lietotāju grupai ir noņemts ierobežojums no satura veidošanas. Var veidot jaunas tikšanās, ierakstus un grupas. Var arī brīvi piebiedroties kādai esošai grupai. Drošas platformas realizēšanai, verificētiem lietotājiem būs iespēja nosūtīt ziņojumu virslietotājam par kādu profilu vai saturu, kas pārkāpj platformas noteikumus.Verificētajiem reģistrētajiem lietotājiem būs iespēja meklēt citus lietotājus pēc interesēm un noteiktiem meklēšanas kritērijiem, kā arī apskatīt savstarpējās saderības rezultātus. Tie varēs pieteikties citu lietotāju organizētajām tikšanās reizēm un aktivitātēm. // TODO: nosūta ziņu virslietotājam.
 
-Virslietotājiem būs atsevišķie konti, tāpēc visas iepriekšminētās tiesības uz virslietotāju neattiecas. Virslietotājiem ir iespēja ērti apskatīties visu saturu, kas tika publicēts aplikācijā. Tāpat būs iespēja apskatīties verificēto lietotāju ziņojumus par kādu profilu vai saturu, kas neatbilst platformas noteikumiem. Noteikumu pārkāpuma konstatēšanas gadījumā, šo lietotāju grupai būs iespēja dot brīdinājumus par noteikumu pārkāpšanu, bloķēt lietotājus no platformas, deaktivizēt lietotāju kontus uz noteiktu laiku, dzēst lietotāju veidoto saturu un rediģēt lietotāju profilus. //todo: apskatit ziņojumus par lietotaju vai saturu: kā tas ir panakts? ; sutit bridinajumus:email?
+Virslietotājiem būs atsevišķie konti, tāpēc visas iepriekšminētās tiesības uz virslietotāju neattiecas. Virslietotājiem ir iespēja ērti apskatīties visu saturu, kas tika publicēts aplikācijā. Tāpat būs iespēja apskatīties verificēto lietotāju ziņojumus par kādu profilu vai saturu, kas neatbilst platformas noteikumiem. Noteikumu pārkāpuma konstatēšanas gadījumā, šo lietotāju grupai būs iespēja dot brīdinājumus par noteikumu pārkāpšanu, bloķēt lietotājus no platformas, deaktivizēt lietotāju kontus uz noteiktu laiku, dzēst lietotāju veidoto saturu un rediģēt lietotāju profilus. Virslietotāji var arī atjaunot piekļuvi bloķētiem vai deaktivizētiem lietotāju kontiem. //todo: apskatit ziņojumus par lietotaju vai saturu: kā tas ir panakts? ; sutit bridinajumus:email?
 
-Administratoriem būs pieejamas visas virslietotāja tiesības un papildus tie pēc vajadzības varēs izveidot jaunus virslietotāju kontus, kuriem būs norādīti deaktivizācijas un aktivizācijas laiki un datumi, balstoties uz virslietotāja darba laiku. Administratoriem būs iespēja redzēt visas jaunākas darbības, kuras veica virslietotāji savā darba laikā. Gadījumā, ja tiek konstatēts pārkāpums virslietotāja darbībā, administratori var ātri deaktivizēt virslietotāja kontu. Tāpat arī šo lietotāju grupa pēc vajadzības var dzēst ārā virslietotāju kontus.
+Administratoriem būs pieejamas visas virslietotāja tiesības un papildus tie pēc vajadzības varēs izveidot jaunus virslietotāju kontus, kuriem būs norādīti deaktivizācijas un aktivizācijas laiki un datumi, balstoties uz virslietotāja darba laiku. Administratoriem būs iespēja redzēt visas jaunākas darbības, kuras veica virslietotāji savā darba laikā. Gadījumā, ja tiek konstatēts pārkāpums virslietotāja darbībā, administratori var ātri deaktivizēt virslietotāja kontu un vēlāk atjaunot tā piekļuvi. Virslietotāju kontu piekļuvi var atjaunot tikai administrators. Tāpat arī šo lietotāju grupa pēc vajadzības var dzēst ārā virslietotāju kontus.
 
 Visa informācija, ko var veikt lietotāji, shematiski parādīta 1.1. Attēlā.
 #figure( image("assets/DPD0.png", width: 110%), caption: [Programmatūras 0.līmeņa DPD], )
@@ -345,7 +347,7 @@ Lietotāju tipu saīsinājumi, kuri izmantoti @function-modules[tabulā]: ADM - 
     [Pievienoties grupai], [ET_04], [], [], [x], [], [],
 
     //Moderāciju modulis
-    table.cell(rowspan: 8)[Moderāciju modulis],
+    table.cell(rowspan: 9)[Moderāciju modulis],
     [Ziņot par profilu vai saturu], [MD_01], [], [], [x], [], [], //Todo: kur saglabajas ziņa?
     [Apskatīt ziņojumus], [MD_02], [], [], [], [x], [x], // TODO: vajag saglabat, izskatas pec vismaz vienas tabulas un fn parskata
     [Apskatīt visu publicēto saturu], [MD_03], [], [], [], [x], [x],
@@ -354,6 +356,7 @@ Lietotāju tipu saīsinājumi, kuri izmantoti @function-modules[tabulā]: ADM - 
     [Bloķēt lietotāju], [MD_06], [], [], [], [x], [x],
     [Uz laiku deaktivizēt kontu], [MD_07], [], [], [], [x], [x],
     [Rediģēt lietotāja profilu], [MD_08], [], [], [], [x], [x],
+    [Atjaunot konta piekļuvi], [MD_09], [], [], [], [x], [x],
 
     //Administrēšanas modulis
     table.cell(rowspan: 5)[Administrēšanas modulis],
@@ -411,6 +414,7 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
     [SMSG_35], [AM_04], [Virslietotāja konts ir deaktivizēts.],
     [SMSG_36], [AM_05], [Vai tiešām vēlaties dzēst virslietotāja kontu?],
     [SMSG_37], [AM_05], [Virslietotāja konts ir dzēsts.],
+    [SMSG_38], [MD_09], [Konta piekļuve ir atjaunota.],
     [EMSG_01], [Visas, kad nav interneta savienojuma], [Nav interneta savienojuma. Pārbaudiet savienojumu un restartējiet aplikāciju.],
     [EMSG_02], [Visas, kad nav sasniedzams serveris], [Servera kļūda. Lūdzu, mēģiniet vēlāk.],
     [EMSG_03], [Visas funkcijas, kas prasa autorizāciju], [Sesija ir beigusies. Lūdzu, piesakieties vēlreiz.],
@@ -436,9 +440,10 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
     [EMSG_23], [LM_01, LM_02, LM_03, AM_01], [Šāds lietotājvārds jau tiek izmantots.],
     [EMSG_24], [LM_06], [Lietotāja konts nav atrasts.],
     [EMSG_25], [ET_01, ET_03, AM_02], [Ievadītie datumi nav korekti.],
-    [EMSG_26], [MD_02, MD_03, MD_04, MD_05, MD_06, MD_07, MD_08, AM_01, AM_02, AM_03, AM_04, AM_05],[Jums nav nepieciešamo piekļuves tiesību.],
+    [EMSG_26], [MD_02, MD_03, MD_04, MD_05, MD_06, MD_07, MD_08, MD_09, AM_01, AM_02, AM_03, AM_04, AM_05],[Jums nav nepieciešamo piekļuves tiesību.],
     [EMSG_27], [SP_02, SP_03, SP_05, CH_01], [Ievadītā teksta garums pārsniedz atļauto.],
-    [EMSG_28], [ET_02, ET_04], [Jūs jau esat pieteicies šim notikumam vai grupai.]
+    [EMSG_28], [ET_02, ET_04], [Jūs jau esat pieteicies šim notikumam vai grupai.],
+    [EMSG_29], [MD_09], [Konts nav bloķēts vai deaktivizēts.],
   ),
 ) <system-messages>
 
@@ -1288,7 +1293,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Virslietotājs vai administrators izvēlas lietotāja profilu un pieprasa tā bloķēšanu.
     + Sistēma pārbauda izpildītāja piekļuves tiesības un mērķa lietotāja lomu. MOD vai ADM lietotājs var bloķēt parastā vai verificētā reģistrētā lietotāja kontu. Ja tiesības nav pietiekamas, tiek izvadīts EMSG_26.
     + Izpildītājs izvēlas pārkāptā noteikuma numuru, pēc nepieciešamības norāda bloķēšanas iemeslu un apstiprina darbību. Ja pārkāptā noteikuma numurs nav norādīts, tiek izvadīts EMSG_04.
-    + Sistēma atjaunina lietotāja konta statusu datubāzē uz 0 (bloķēts) un pārtrauc visas lietotāja aktīvās autorizācijas sesijas. Sistēma reģistrē bloķēšanas darbību auditācijas žurnālā.
+    + Sistēma atjaunina lietotāja konta statusu datubāzē uz 0 (bloķēts) un pārtrauc visas lietotāja aktīvās autorizācijas sesijas. Bloķējums ir spēkā, līdz virslietotājs vai administrators atjauno piekļuvi (MD_09). Sistēma reģistrē bloķēšanas darbību auditācijas žurnālā.
     + Sistēma parāda izpildītājam paziņojumu SMSG_31.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1340,6 +1345,28 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   ],
   [Paziņojumi: SMSG_02; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_26]
 ) <FT_41>
+
+#function-table(
+  "Atjaunot konta piekļuvi",
+  "MD_09",
+  [Virslietotājs un administrators var atjaunot piekļuvi bloķētam vai deaktivizētam kontam.],
+  [
+    Mērķa konta ID (tiek iegūts automātiski, izvēloties kontu) \
+    Atjaunošanas iemesls - teksts - neobligāts lauks \
+    Izpildītāja loma (tiek iegūta automātiski)
+  ],
+  [
+    + Virslietotājs vai administrators izvēlas lietotāja profilu vai kontu virslietotāju sarakstā un pieprasa piekļuves atjaunošanu.
+    + Sistēma pārbauda izpildītāja piekļuves tiesības un mērķa konta lomu. Virslietotājs (MOD) var atjaunot tikai parastā vai verificētā reģistrētā lietotāja kontu. Administrators (ADM) var atjaunot parastā vai verificētā reģistrētā lietotāja, kā arī virslietotāja kontu. Savu kontu atjaunot nevar. Ja tiesības nav pietiekamas, darbība netiek veikta un tiek izvadīts EMSG_26.
+    + Sistēma pārbauda, vai konts ir bloķēts vai deaktivizēts. Ja konts jau ir aktīvs, tiek izvadīts EMSG_29.
+    + Izpildītājs pēc nepieciešamības norāda atjaunošanas iemeslu un apstiprina darbību.
+    + Sistēma iestata konta statusu uz 1 (aktīvs) un laukam deaktivizets_lidz piešķir NULL vērtību. Konta loma un virslietotāja aktīvais periods netiek mainīti. Sistēma reģistrē darbību auditācijas žurnālā. //todo: auditācijas žurnāls
+    + Sistēma parāda izpildītājam paziņojumu SMSG_38.
+    + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
+    + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
+  ],
+  [Paziņojumi: SMSG_38; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_26, EMSG_29]
+) <FT_47>
 
 === Administrēšanas modulis
 //DPD2 šim modulim
@@ -1424,7 +1451,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Administrators atver virslietotāju sarakstu un pieprasa konkrēta konta tūlītēju deaktivizēšanu.
     + Sistēma pārbauda izpildītāja lomu. Ja lietotājs nav administrators (ADM), piekļuve tiek liegta un tiek izvadīts EMSG_26.
-    + Sistēma maina izvēlētā virslietotāja konta statusu uz 2 (deaktivizēts), laukam deaktivizets_lidz piešķir liaika maksimālo laika vērtību un pārtrauc visas virslietotāja aktīvās autorizācijas sesijas. Konts paliek deaktivizēts līdz administratora veiktai aktivizēšanai. Sistēma reģistrē darbību auditācijas žurnālā. //todo: moderacijas tabula
+    + Sistēma maina izvēlētā virslietotāja konta statusu uz 2 (deaktivizēts), laukam deaktivizets_lidz piešķir NULL vērtību (bez beigu termiņa) un pārtrauc visas virslietotāja aktīvās autorizācijas sesijas. Konts paliek deaktivizēts, līdz administrators atjauno piekļuvi (MD_09). Sistēma reģistrē darbību auditācijas žurnālā. //todo: moderacijas tabula
     + Sistēma attēlo paziņojumu SMSG_35.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1488,7 +1515,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
 - Lietotāja precīzu atrašanās vietu drīkst iegūt tikai pēc ierīces atrašanās vietas piekļuves atļaujas saņemšanas. Interaktīvajā kartē drīkst attēlot tikai tos lietotājus, kuru privātuma iestatījumi atļauj atrašanās vietas rādīšanu citiem lietotājiem.
 - Privāto sarunu saturam jābūt pieejamam tikai attiecīgās sarunas dalībniekiem. Nepubliskajiem profila datiem jābūt pieejamiem tikai lietotājiem, kuriem ir atbilstošas piekļuves tiesības.
 - Personas datu apstrādei jāatbilst GDPR prasībām @GDPR. Lietotājam jānodrošina iespēja pieprasīt savu personas datu dzēšanu, un atbilde uz pieprasījumu jāsniedz ne vēlāk kā viena mēneša laikā, ievērojot normatīvajos aktos paredzētos izņēmumus.
-- Sistēmai jāreģistrē visas virslietotāju un administratoru veiktās lietotāju bloķēšanas, satura dzēšanas un kontu deaktivizēšanas darbības. Katrā ierakstā jāsaglabā darbības veids, datums, laiks, darbības veicēja identifikators un attiecīgā lietotāja vai satura identifikators.
+- Sistēmai jāreģistrē visas virslietotāju un administratoru veiktās lietotāju bloķēšanas, satura dzēšanas, kontu deaktivizēšanas un piekļuves atjaunošanas darbības. Katrā ierakstā jāsaglabā darbības veids, datums, laiks, darbības veicēja identifikators un attiecīgā lietotāja vai satura identifikators.
 
 === Pieejamības prasības
 

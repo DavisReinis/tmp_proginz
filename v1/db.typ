@@ -14,7 +14,7 @@
   (
     t: "lietotajs",
     purpose: "satur visu reģistrēto lietotāju, virslietotāju un administratoru datus. Ieraksts rodas, lietotājam reģistrējoties (LM_01, LM_02) vai administratoram izveidojot virslietotāja kontu (AM_01)",
-    fn: (C: "LM_01, LM_02, AM_01", R: "LM_05, LM_06, SM_03, SP_07, MD_02", U: "LM_03, LM_08, LM_09, MD_06, MD_07, MD_08, AM_02, AM_04", D: "LM_04, AM_05"),
+    fn: (C: "LM_01, LM_02, AM_01", R: "LM_05, LM_06, SM_03, SP_07, MD_02, MD_09", U: "LM_03, LM_05, LM_06, LM_08, LM_09, MD_06, MD_07, MD_08, MD_09, AM_02, AM_04", D: "LM_04, AM_05"),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls lietotāja identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "lietotajvards", pg: "VARCHAR(40)", nn: true, d: "Lietotāja izvēlētais lietotājvārds. Vērtībai jābūt unikālai."),
@@ -32,8 +32,8 @@
       (n: "platums", pg: "NUMERIC(9,6)", nn: false, d: "Lietotāja atrašanās vietas ģeogrāfiskais platums; NULL, ja nav zināms."),
       (n: "garums", pg: "NUMERIC(9,6)", nn: false, d: "Lietotāja atrašanās vietas ģeogrāfiskais garums; NULL, ja nav zināms."),
       (n: "intereses_atjauninatas", pg: "TIMESTAMP", nn: false, d: "Datums un laiks, kad lietotājs pēdējo reizi mainījis savas intereses; NULL, ja intereses nav mainītas."),
-      (n: "statuss", pg: "SMALLINT", nn: true, codes: ("0 – bloķēts", "1 – aktīvs", "2 – uz laiku deaktivizēts"), d: "Konta statuss."),
-      (n: "deaktivizets_lidz", pg: "TIMESTAMP", nn: false, d: "Datums un laiks, līdz kuram konts ir deaktivizēts; NULL, ja konts nav deaktivizēts."),
+      (n: "statuss", pg: "SMALLINT", nn: true, codes: ("0 – bloķēts", "1 – aktīvs", "2 – deaktivizēts"), d: "Konta statuss."),
+      (n: "deaktivizets_lidz", pg: "TIMESTAMP", nn: false, d: "Datums un laiks, līdz kuram konts ir deaktivizēts; NULL, ja konts nav deaktivizēts vai ir deaktivizēts bez beigu termiņa."),
       (n: "aktivs_no", pg: "TIMESTAMP", nn: false, d: "Virslietotāja konta aktīvā perioda sākums; NULL, ja konta lietošana nav ierobežota."),
       (n: "aktivs_lidz", pg: "TIMESTAMP", nn: false, d: "Virslietotāja konta aktīvā perioda beigas; NULL, ja konta lietošana nav ierobežota."),
       (n: "loma", pg: "SMALLINT", nn: true, codes: ("0 – parasts reģistrēts lietotājs", "1 – verificēts reģistrēts lietotājs", "2 – virslietotājs", "3 – administrators"), d: "Lietotāja loma sistēmā."),
