@@ -585,7 +585,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Sistēma pārbauda, vai e-pasta un paroles lauki ir aizpildīti. Ja kāds no laukiem nav aizpildīts, tiek izvadīts EMSG_04. Ja ievadīti nepareizi pieslēgšanās dati, tiek parādīts EMSG_10.
     + Ja konts ir bloķēts, tiek izvadīts EMSG_11.
     + Ja konts ir deaktivizēts un deaktivizācijas termiņš nav beidzies vai konts ir deaktivizēts bez noteikta beigu termiņa, tiek izvadīts EMSG_12. Ja deaktivizācijas termiņš ir beidzies, sistēma atjauno konta aktīvo statusu.
-    + Ja lietotājs ir virslietotājs, sistēma pārbauda, vai pašreizējais datums un laiks ietilpst kontam noteiktajā aktivizācijas periodā. Ja konts šajā laikā nav aktīvs, tiek izvadīts EMSG_13.
+    + Ja lietotājs ir virslietotājs un kontam ir norādīts aktīvais periods (aktivs_no, aktivs_lidz), sistēma pārbauda, vai pašreizējais datums un laiks ietilpst šajā periodā. Ja neietilpst, tiek izvadīts EMSG_13. Ja periods nav norādīts, pieslēgšanās netiek ierobežota.
     + Ja visas pārbaudes ir veiksmīgas, sistēma izveido autorizētu sesiju, nosaka lietotāja lomu un atver tai atbilstošo lietotāja saskarni.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
@@ -1150,7 +1150,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs izvēlas ceļojuma grupu un nospiež pogu "Pievienoties".
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Sistēma pārbauda, vai izvēlētā ceļojuma grupa eksistē un vai lietotājs jau nav tās dalībnieks. Ja lietotājs jau ir grupas dalībnieks, tiek izvadīts EMSG_28. Sistēma nosaka grupas stāvokli pēc ceļojuma datumiem, dalībnieku skaita, dalībnieku limita un arhivēšanas pazīmes. Ja grupa nav atvērta jauniem dalībniekiem, tiek izvadīts EMSG_22.
+    + Sistēma pārbauda, vai izvēlētā ceļojuma grupa eksistē un vai lietotājs jau nav tās dalībnieks. Ja lietotājs jau ir grupas dalībnieks, tiek izvadīts EMSG_28. Sistēma nosaka grupas stāvokli pēc ceļojuma datumiem, dalībnieku skaita, dalībnieku limita un arhivēšanas pazīmes. Ja grupa nav atvērta jauniem dalībniekiem, tiek izvadīts EMSG_22. //todo: Arhivešanas pazīme
     + Ja visas pārbaudes ir veiksmīgas, sistēma pievieno lietotāju grupas dalībnieku sarakstam, izveidojot ierakstu tabulā grupas_dalibnieks.
     + Sistēma attēlo paziņojumu SMSG_27.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
