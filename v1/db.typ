@@ -14,7 +14,7 @@
   (
     t: "lietotajs",
     purpose: "satur visu reģistrēto lietotāju, virslietotāju un administratoru datus. Ieraksts rodas, lietotājam reģistrējoties (LM_01, LM_02) vai administratoram izveidojot virslietotāja kontu (AM_01)",
-    fn: (C: "LM_01, LM_02, AM_01", R: "LM_05, LM_06, SP_07, MD_02", U: "LM_03, LM_08, LM_09, MD_06, MD_07, MD_08, AM_02, AM_04", D: "LM_04, AM_05"),
+    fn: (C: "LM_01, LM_02, AM_01", R: "LM_05, LM_06, SM_03, SP_07, MD_02", U: "LM_03, LM_08, LM_09, MD_06, MD_07, MD_08, AM_02, AM_04", D: "LM_04, AM_05"),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls lietotāja identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "lietotajvards", pg: "VARCHAR(40)", nn: true, d: "Lietotāja izvēlētais lietotājvārds. Vērtībai jābūt unikālai."),
@@ -31,6 +31,7 @@
       (n: "pilseta", pg: "VARCHAR(100)", nn: false, d: "Lietotāja pilsēta."),
       (n: "platums", pg: "NUMERIC(9,6)", nn: false, d: "Lietotāja atrašanās vietas ģeogrāfiskais platums; NULL, ja nav zināms."),
       (n: "garums", pg: "NUMERIC(9,6)", nn: false, d: "Lietotāja atrašanās vietas ģeogrāfiskais garums; NULL, ja nav zināms."),
+      (n: "intereses_atjauninatas", pg: "TIMESTAMP", nn: false, d: "Datums un laiks, kad lietotājs pēdējo reizi mainījis savas intereses; NULL, ja intereses nav mainītas."),
       (n: "statuss", pg: "SMALLINT", nn: true, codes: ("0 – bloķēts", "1 – aktīvs", "2 – uz laiku deaktivizēts"), d: "Konta statuss."),
       (n: "deaktivizets_lidz", pg: "TIMESTAMP", nn: false, d: "Datums un laiks, līdz kuram konts ir deaktivizēts; NULL, ja konts nav deaktivizēts."),
       (n: "aktivs_no", pg: "TIMESTAMP", nn: false, d: "Virslietotāja konta aktīvā perioda sākums; NULL, ja konta lietošana nav ierobežota."),
@@ -98,7 +99,7 @@
   (
     t: "saderiba",
     purpose: "satur aprēķinātos saderības rezultātus starp diviem lietotājiem. Ieraksts rodas, sistēmai aprēķinot saderību (SM_02, SM_03)",
-    fn: (C: "SM_02, SM_03", R: "SM_02, SM_03", U: NP, D: NP),
+    fn: (C: "SM_02, SM_03", R: "SM_02, SM_03", U: "SM_02, SM_03", D: NP),
     cols: (
       (n: "saderibas_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls saderības identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "vertetaja_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kam saderība tiek aprēķināta (attiecība „vērtē”)."),
@@ -233,6 +234,7 @@
       (n: "veids", pg: "VARCHAR(60)", nn: true, d: "Aktivitātes veids vai kategorija."),
       (n: "apraksts", pg: "VARCHAR(1000)", nn: true, d: "Tikšanās apraksts."),
       (n: "dalibnieku_limits", pg: "INTEGER", nn: false, d: "Maksimālais dalībnieku skaits; NULL, ja ierobežojuma nav."),
+      (n: "izveides_datums", pg: "TIMESTAMP", nn: true, d: "Tikšanās izveides datums un laiks."),
     ),
   ),
   (
@@ -247,7 +249,7 @@
   (
     t: "celojuma_grupa",
     purpose: "satur lietotāju izveidotās ceļojumu grupas. Ieraksts rodas, lietotājam izveidojot ceļojuma grupu (ET_03)",
-    fn: (C: "ET_03", R: "ET_04", U: NP, D: "MD_04"),
+    fn: (C: "ET_03", R: "ET_04", U: "MD_04", D: NP),
     cols: (
       (n: "grupas_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls ceļojuma grupas identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "veidotaja_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Grupas izveidotājs (attiecība „veido”)."),
@@ -256,6 +258,9 @@
       (n: "apraksts", pg: "VARCHAR(1000)", nn: false, d: "Grupas apraksts un mērķi; NULL, ja nav norādīts."),
       (n: "sakuma_datums", pg: "DATE", nn: true, d: "Ceļojuma sākuma datums."),
       (n: "beigu_datums", pg: "DATE", nn: true, d: "Ceļojuma beigu datums."),
+      (n: "dalibnieku_limits", pg: "INTEGER", nn: false, d: "Maksimālais dalībnieku skaits; NULL, ja ierobežojuma nav."),
+      (n: "arhivets", pg: "BOOLEAN", nn: true, d: "Vai grupa ir arhivēta. Noklusējuma vērtība ir FALSE."),
+      (n: "izveides_datums", pg: "TIMESTAMP", nn: true, d: "Grupas izveides datums un laiks."),
     ),
   ),
   (

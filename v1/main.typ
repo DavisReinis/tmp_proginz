@@ -545,7 +545,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs veic izmaiņas profila laukos un nospiež saglabāšanas pogu.
     + Sistēma pārbauda, vai obligātie profila lauki ir aizpildīti. Ja kāds no tiem nav aizpildīts, tiek izvadīts EMSG_04. Ja tiek mainīta e-pasta adrese vai lietotājvārds, sistēma pārbauda to unikālumu, neņemot vērā paša lietotāja esošo ierakstu. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23. Ja tiek mainīta parole, sistēma pārbauda tās atbilstību drošības prasībām. Neatbilstības gadījumā tiek izvadīts EMSG_06.
-    + Ja ievadītie dati ir korekti, sistēma atjaunina lietotāja profila datus, izvēlētās intereses un valodas datubāzē. Ja tiek mainīta parole, tās jaunā jaucējvērtība tiek saglabāta, izmantojot Argon2id algoritmu. Ja izmaiņas neizdodas saglabāt, tiek izvadīts EMSG_09.
+    + Ja ievadītie dati ir korekti, sistēma atjaunina lietotāja profila datus, izvēlētās intereses un valodas datubāzē. Ja tiek mainītas intereses, sistēma laukā intereses_atjauninatas saglabā izmaiņu datumu un laiku. Ja tiek mainīta parole, tās jaunā jaucējvērtība tiek saglabāta, izmantojot Argon2id algoritmu. Ja izmaiņas neizdodas saglabāt, tiek izvadīts EMSG_09.
     + Veiksmīgas saglabāšanas gadījumā lietotājs saņem apstiprinājuma paziņojumu SMSG_02.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -781,7 +781,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs izvēlas apskatīt saderību ar konkrētu lietotāju vai saderības pārskatu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Sistēma nolasa attiecīgā lietotāju pāra saderības rezultātu no tabulas saderiba. Ja rezultāts neeksistē vai kopš pēdējā aprēķina ir mainījušās lietotāju intereses vai MBTI personības tips, sistēma veic saderības aprēķinu atbilstoši funkcijā SM_02 definētajam algoritmam un saglabā vai atjaunina rezultātu datubāzē. Ja kādam lietotājam nav MBTI testa rezultāta, sistēma norāda, ka pilnais saderības rezultāts nav pieejams.
+    + Sistēma nolasa attiecīgā lietotāju pāra saderības rezultātu no tabulas saderiba. Ja rezultāts neeksistē vai pēc pēdējā aprēķina (aprekina_laiks) kādam no abiem lietotājiem ir mainītas intereses (tabulas lietotajs lauks intereses_atjauninatas) vai saglabāts jauns MBTI testa rezultāts (tabulas mbti_rezultats lauks izpildes_datums), sistēma veic saderības aprēķinu atbilstoši funkcijā SM_02 definētajam algoritmam un saglabā vai atjaunina rezultātu datubāzē. Ja kādam lietotājam nav MBTI testa rezultāta, sistēma norāda, ka pilnais saderības rezultāts nav pieejams.
     + Sistēma attēlo rezultātu vizuālā pārskatā (saderības %, kopīgās intereses un MBTI tipu aprakstu).
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1150,7 +1150,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs izvēlas ceļojuma grupu un nospiež pogu "Pievienoties".
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Sistēma pārbauda, vai izvēlētā ceļojuma grupa eksistē un vai lietotājs jau nav tās dalībnieks. Ja lietotājs jau ir grupas dalībnieks, tiek izvadīts EMSG_28. Sistēma nosaka grupas stāvokli pēc ceļojuma datumiem, dalībnieku skaita, dalībnieku limita un arhivēšanas pazīmes. Ja grupa nav atvērta jauniem dalībniekiem, tiek izvadīts EMSG_22. //todo: Arhivešanas pazīme
+    + Sistēma pārbauda, vai izvēlētā ceļojuma grupa eksistē un vai lietotājs jau nav tās dalībnieks. Ja lietotājs jau ir grupas dalībnieks, tiek izvadīts EMSG_28. Sistēma nosaka grupas stāvokli pēc ceļojuma datumiem, dalībnieku skaita, dalībnieku limita un arhivēšanas pazīmes. Ja grupa nav atvērta jauniem dalībniekiem, tiek izvadīts EMSG_22.
     + Ja visas pārbaudes ir veiksmīgas, sistēma pievieno lietotāju grupas dalībnieku sarakstam, izveidojot ierakstu tabulā grupas_dalibnieks.
     + Sistēma attēlo paziņojumu SMSG_27.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -1242,7 +1242,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Virslietotājs vai administrators izvēlas konkrētu saturu un atver satura dzēšanas formu.
     + Sistēma pārbauda lietotāja piekļuves tiesības (MOD vai ADM lomu). Ja tiesības nav pietiekamas, piekļuve tiek liegta un tiek izvadīts EMSG_26.
     + Izpildītājs norāda pārkāptā noteikuma numuru, pēc nepieciešamības pievieno paskaidrojumu un apstiprina dzēšanu. Ja pārkāptā noteikuma numurs nav norādīts, tiek izvadīts EMSG_04.
-    + Sistēma dzēš izvēlēto saturu no datubāzes. Ja izvēlētais saturs ir ceļojuma grupa, sistēma to arhivē, iestatot arhivēšanas pazīmi uz TRUE. Sistēma reģistrē veikto darbību auditācijas žurnālā, saglabājot izpildītāja identifikatoru, darbības veidu, satura identifikatoru, pārkāptā noteikuma numuru un darbības veikšanas datumu un laiku. //todoL iepriekš arhivēšana bija statuss filed, taga izskatas pec bool field
+    + Sistēma dzēš izvēlēto saturu no datubāzes. Ja izvēlētais saturs ir ceļojuma grupa, sistēma to arhivē, iestatot arhivēšanas pazīmi uz TRUE. Sistēma reģistrē veikto darbību auditācijas žurnālā, saglabājot izpildītāja identifikatoru, darbības veidu, satura identifikatoru, pārkāptā noteikuma numuru un darbības veikšanas datumu un laiku. //todo: auditācijas žurnāls
     + Sistēma izsauc CH_04 ar paziņojumu SMSG_22, lai informētu satura autoru par veikto moderācijas darbību.
     + Sistēma parāda izpildītājam apstiprinājuma paziņojumu SMSG_29.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -1569,9 +1569,11 @@ Personu apliecinošā dokumenta dati un sejas skenējums tiek nodoti tieši Sums
 
 Ceļojuma grupas objekta stāvokļu pārejas diagramma ir redzama 3.4. attēlā. Objektu izveido verificēts lietotājs, izveidojot ceļojuma grupu (ET_03), un izveidotājs kļūst par grupas vadītāju. Jaunizveidotā grupa nonāk stāvoklī "Atvērta grupa", kurā citi verificēti lietotāji var tai pievienoties.
 
-Ja organizators ir norādījis maksimālo dalībnieku skaitu un tas tiek sasniegts, grupa nonāk stāvoklī "Pilna grupa" un jauni pievienošanās mēģinājumi tiek noraidīti. Kad pienāk ceļojuma sākuma datums, grupa gan no stāvokļa "Atvērta grupa", gan no stāvokļa "Pilna grupa" nonāk stāvoklī "Ceļojums norisē". Pēc ceļojuma beigu datuma grupa nonāk stāvoklī "Pabeigts ceļojums" un pēc tam tiek pārvietota arhīvā, stāvoklī "Arhivēta grupa".
+Ja organizators ir norādījis maksimālo dalībnieku skaitu un tas tiek sasniegts, grupa nonāk stāvoklī "Pilna grupa" un jauni pievienošanās mēģinājumi tiek noraidīti. Kad pienāk ceļojuma sākuma datums, grupa gan no stāvokļa "Atvērta grupa", gan no stāvokļa "Pilna grupa" nonāk stāvoklī "Ceļojums norisē". Pēc ceļojuma beigu datuma grupa nonāk stāvoklī "Pabeigts ceļojums" un pēc tam tiek pārvietota arhīvā, stāvoklī "Arhivēta grupa". Pēc ceļojuma beigu datuma sistēma automātiski iestata lauku arhivets uz TRUE.
 
 Virslietotājs vai administrators grupu var dzēst kā noteikumus pārkāpošu saturu, un tad tā no iepriekšējiem stāvokļiem arī nonāk stāvoklī "Arhivēta grupa". Arhivētai grupai vairs nav iespējamu turpmāku stāvokļu izmaiņu, tāpēc objekts uzreiz nonāk beigu stāvoklī, bet ieraksts datubāzē tiek saglabāts kā arhīvs.
+
+Grupas stāvoklis datubāzē netiek glabāts atsevišķā laukā. Sistēma to nosaka pēc tabulas celojuma_grupa laukiem arhivets, sakuma_datums, beigu_datums un dalibnieku_limits, kā arī pēc dalībnieku skaita tabulā grupas_dalibnieks. Vispirms tiek pārbaudīts lauks arhivets: ja tā vērtība ir TRUE, grupa ir arhivēta.
 
 === "Sūtīt ziņu" diagramma
 
