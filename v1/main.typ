@@ -175,21 +175,21 @@ Lietotne ir patstāvīga mobilā platforma Android un iOS viedtālruņiem, kas n
 - Iespēja veidot savu saturu (ierakstus, jaunas tikšanās, u.c.).
 - Iespēja atrast un iepazīt jaunus cilvēkus pirms ceļojuma.
 - Iespēja atrast un piebiedroties kādai esošai grupai.
-- Iespēja nosūtīt ziņojumu virslietotājiem par kādu profilu vai saturu.
+- Iespēja nosūtīt ziņojumu virslietotājiem par kādu profilu vai saturu. // TODO
 === Virslietotāja iespējas
-- Iespēja apskatīties verificēto lietotāju ziņojumus.
+- Iespēja apskatīties verificēto lietotāju ziņojumus. // TODO: kas ir ziņojumi?
 - Iespēja apskatīt visu saturu, kas tika publicēts platformā.
 - Iespēja apskatīt citu lietotāju profilus.
 - Iespēja dzēst citu lietotāju veidoto saturu.
-- Iespēja dot lietotājiem brīdinājumus par noteikumu pārkāpšanu.
+- Iespēja dot lietotājiem brīdinājumus par noteikumu pārkāpšanu.// TODO: kā tas notiek?
 - Iespēja bloķēt lietotājus no aplikācijas.
 - Iespēja rediģēt citu lietotāju profilus.
 - Iespēja uz laiku deaktivizēt lietotāju kontus.
 === Administratora iespējas
 - Visas iespējas, kas ir virslietotājam.
 - Iespēja izveidot jaunus virslietotāja kontus.
-- Iespēja norādīt virslietotāju kontu deaktivizācijas un aktivizācijas laikus.
-- Iespēja redzēt virslietotāju jaunākās veiktās darbības.
+- Iespēja norādīt virslietotāju kontu deaktivizācijas un aktivizācijas laikus. // TODO: vai nevaig atsevišķu tabulu???
+- Iespēja redzēt virslietotāju jaunākās veiktās darbības. // TODO: kā???
 - Iespēja ātri deaktivizēt virslietotāju kontus.
 - Iespēja dzēst virslietotāja kontus.
 
@@ -198,13 +198,13 @@ Vieslietotājs, parastais reģistrētais lietotājs, verificētais reģistrētai
 
 Vieslietotāji var apskatīt vispārīgo informāciju par aplikāciju, tajā informācija ietilpst aplikācijas reklāmas materiāls, kas izskaidro platformas priekšrocības salīdzinājumā ar citām lietotnēm, populāru cilvēku viedokļi par šo aplikāciju un citu cilvēku nesenās labās atsauksmes. Tajā pašā lapā būs parādīta statistika par aplikāciju - reģistrēto lietotāju skaits, krāsu karte, kurā tiek parādīts no kurām valstīm/pilsētām cilvēki visvairāk izmanto šo aplikāciju. Vieslietotājiem arī tiks piedāvāts iepazīties ar aplikācijas GDPR regulu un aplikācijas noteikumiem, lai turpmāk būtu iespējams izmantot šo aplikāciju. Tāpat arī tiks piedāvāts reģistrēties jauniem klientiem vai autorizēties jau esošiem lietotājiem. 
 
-Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar platformas noteikumiem un GDPR regulu. Šiem lietotājiem būs pieeja pie aplikācijas iebūvētā čata. Tiem ir iespēja rakstīt visiem cilvēkiem, kurus atradīs uz platformas, bet gadījumā, ja ziņas saņēmējs savos privātuma iestatījumos norādījis, lai neziņotu par ziņām no neverificētiem lietotājiem, tad to ziņas tiek piegādātas bez notifikācijas un atsevišķā sadaļā no citām ziņām. Tie varēs pārskatīt un dalīties ar citu lietotāju izveidotiem ierakstiem, bet nebūs iespēja novērtēt vai komentēt rakstu. Nebūs iespējas izmantot daudzas citas aplikācijas funkcijas, jo tie nav verificējuši savu identitāti, tāpēc jebkurā laikā parastie lietotāji varēs apstiprināt savu identitāti, lai izmantotu visas aplikācijas funkcijas. Šo lietotāju grupa varēs brīvi rediģēt profila noteiktos datus - profila bildi, vārdu, uzvārdu, dzimšanas datumu, intereses, hobijus, valodas.
+Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar platformas noteikumiem un GDPR regulu. Šiem lietotājiem būs pieeja pie aplikācijas iebūvētā čata. Tiem ir iespēja rakstīt visiem cilvēkiem, kurus atradīs uz platformas, bet gadījumā, ja ziņas saņēmējs savos privātuma iestatījumos norādījis, lai neziņotu par ziņām no neverificētiem lietotājiem, tad to ziņas tiek piegādātas bez notifikācijas un atsevišķā sadaļā no citām ziņām. Tie varēs pārskatīt un dalīties ar citu lietotāju izveidotiem ierakstiem, bet nebūs iespēja novērtēt vai komentēt rakstu. Nebūs iespējas izmantot daudzas citas aplikācijas funkcijas, jo tie nav verificējuši savu identitāti, tāpēc jebkurā laikā parastie lietotāji varēs apstiprināt savu identitāti, lai izmantotu visas aplikācijas funkcijas. Šo lietotāju grupa varēs brīvi rediģēt profila noteiktos datus - profila bildi, vārdu, uzvārdu, dzimšanas datumu, intereses, hobijus, valodas. // TODO: setting: silence messages from not verified users.
 
-Verificētajiem reģistrētiem lietotājiem būs pieejamas visas iespējas kā parastiem reģistrētiem lietotājiem. Atšķirībā no neverificētiem lietotājiem, verificētajiem kontiem noņemas ierobežojumi uz aplikāciju funkcijām. Tie var brīvi komentēt un vērtēt citu lietotāju rakstus. Šo lietotāju grupa var izpildīt MBTI testu, kura rezultāti parādīsies profila, kas ļaus izmantot papildus algoritmus saderīgo cilvēku atrašanai. Ierobežojumi no ziņu sūtīšanas tiek noņemti un pilnīgi visas ziņas tiek piegādātas pie adresāta, ja iepriekš nebija aizbloķējuši. Arī ir iespēja izmantot aplikācijas interaktīvo karti, kurā varēs atrast citus cilvēkus. Šai lietotāju grupai ir noņemts ierobežojums no satura veidošanas. Var veidot jaunas tikšanās, ierakstus un grupas. Var arī brīvi piebiedroties kādai esošai grupai. Drošas platformas realizēšanai, verificētiem lietotājiem būs iespēja nosūtīt ziņojumu virslietotājam par kādu profilu vai saturu, kas pārkāpj platformas noteikumus.
+Verificētajiem reģistrētiem lietotājiem būs pieejamas visas iespējas kā parastiem reģistrētiem lietotājiem. Atšķirībā no neverificētiem lietotājiem, verificētajiem kontiem noņemas ierobežojumi uz aplikāciju funkcijām. Tie var brīvi komentēt un vērtēt citu lietotāju rakstus. Šo lietotāju grupa var izpildīt MBTI testu, kura rezultāti parādīsies profilā, kas ļaus izmantot papildus algoritmus saderīgo cilvēku atrašanai. Ierobežojumi no ziņu sūtīšanas tiek noņemti un pilnīgi visas ziņas tiek piegādātas pie adresāta, ja iepriekš nebija aizbloķējuši. Arī ir iespēja izmantot aplikācijas interaktīvo karti, kurā varēs atrast citus cilvēkus. Šai lietotāju grupai ir noņemts ierobežojums no satura veidošanas. Var veidot jaunas tikšanās, ierakstus un grupas. Var arī brīvi piebiedroties kādai esošai grupai. Drošas platformas realizēšanai, verificētiem lietotājiem būs iespēja nosūtīt ziņojumu virslietotājam par kādu profilu vai saturu, kas pārkāpj platformas noteikumus. // TODO: nosūta ziņu virslietotājam.
 
-Virslietotājiem būs atsevišķie konti, tāpēc visas iepriekšminētās tiesības uz virslietotāju neattiecas. Virslietotājiem ir iespēja ērti apskatīties visu saturu, kas tika publicēts aplikācijā. Tāpat būs iespēja apskatīties verificēto lietotāju ziņojumus par kādu profilu vai saturu, kas neatbilst platformas noteikumiem. Noteikumu pārkāpuma konstatēšanas gadījumā, šo lietotāju grupai būs iespēja dot brīdinājumus par noteikumu pārkāpšanu, bloķēt lietotājus no platformas, deaktivizēt lietotāju kontus uz noteiktu laiku, dzēst lietotāju veidoto saturu un rediģēt lietotāju profilus.
+Virslietotājiem būs atsevišķie konti, tāpēc visas iepriekšminētās tiesības uz virslietotāju neattiecas. Virslietotājiem ir iespēja ērti apskatīties visu saturu, kas tika publicēts aplikācijā. Tāpat būs iespēja apskatīties verificēto lietotāju ziņojumus par kādu profilu vai saturu, kas neatbilst platformas noteikumiem. Noteikumu pārkāpuma konstatēšanas gadījumā, šo lietotāju grupai būs iespēja dot brīdinājumus par noteikumu pārkāpšanu, bloķēt lietotājus no platformas, deaktivizēt lietotāju kontus uz noteiktu laiku, dzēst lietotāju veidoto saturu un rediģēt lietotāju profilus. //todo: apskatit ziņojumus par lietotaju vai saturu: kāt tas ir panakts? ; sutit bridinajumus:email?
 
-Administratoriem būs pieejamas visas virslietotāja tiesības un papildus tie pēc vajadzības varēs izveidot jaunus virslietotāju kontus, kuriem būs norādīti deaktivizācijas un aktivizācijas laiki un datumi, balstoties uz virslietotāja darba laiku. Administratoriem būs iespēja redzēt visas jaunākas darbības, kuras veica virslietotāji savā darba laikā. Gadījumā, ja tiek konstatēts pārkāpums virslietotāja darbībā, administratori var ātri deaktivizēt virslietotāja kontu. Tāpat arī šo lietotāju grupa pēc vajadzības var dzēst ārā virslietotāju kontus.
+Administratoriem būs pieejamas visas virslietotāja tiesības un papildus tie pēc vajadzības varēs izveidot jaunus virslietotāju kontus, kuriem būs norādīti deaktivizācijas un aktivizācijas laiki un datumi, balstoties uz virslietotāja darba laiku. Administratoriem būs iespēja redzēt visas jaunākas darbības, kuras veica virslietotāji savā darba laikā. Gadījumā, ja tiek konstatēts pārkāpums virslietotāja darbībā, administratori var ātri deaktivizēt virslietotāja kontu. Tāpat arī šo lietotāju grupa pēc vajadzības var dzēst ārā virslietotāju kontus. // Todo: fn un proportie par aktivizacijas laiku un jasakarto deaktivizacijas laiks.
 
 Visa informācija, ko var veikt lietotāji, shematiski parādīta 1.1. Attēlā.
 #figure( image("assets/DPD0.png", width: 110%), caption: [Programmatūras 0.līmeņa DPD], )
