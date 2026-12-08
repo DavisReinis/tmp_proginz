@@ -294,7 +294,7 @@ Lietotāju tipu saīsinājumi, kuri izmantoti @function-modules[tabulā]: ADM - 
     [Pieslēgties OAuth2], [LM_06], [x], [], [], [], [],
     [Atslēgties], [LM_07], [], [x], [x], [x], [x],
     [Verificēt kontu], [LM_08], [], [x], [], [], [],
-    [Mainīt privātuma iestatījumus], [LM_09], [], [x], [x], [], [],
+    [Mainīt privātuma iestatījumus], [LM_09], [], [x], [x], [], [], // Todo: kā tas notiks?
 
     //Matchmaking modulis
     table.cell(rowspan: 4)[Saderības modulis],
@@ -328,18 +328,18 @@ Lietotāju tipu saīsinājumi, kuri izmantoti @function-modules[tabulā]: ADM - 
     //Notikumu modulis
     table.cell(rowspan: 4)[Notikumu modulis],
     [Izveidot tikšanos vai aktivitāti], [ET_01], [], [], [x], [], [],
-    [Pieteikties tikšanās vai aktivitātei], [ET_02], [], [], [x], [], [],
+    [Pieteikties tikšanās vai aktivitātei], [ET_02], [], [], [x], [], [], //Todo: japaskatas vai nav statusi un info ko saglabāt
     [Izveidot ceļojuma grupu], [ET_03], [], [], [x], [], [],
     [Pievienoties grupai], [ET_04], [], [], [x], [], [],
 
     //Moderāciju modulis
     table.cell(rowspan: 8)[Moderāciju modulis],
-    [Ziņot par profilu vai saturu], [MD_01], [], [], [x], [], [],
-    [Apskatīt ziņojumus], [MD_02], [], [], [], [x], [x],
+    [Ziņot par profilu vai saturu], [MD_01], [], [], [x], [], [], //Todo: kur saglabajas ziņa?
+    [Apskatīt ziņojumus], [MD_02], [], [], [], [x], [x], // TODO: vajag saglabat, izskatas pec vismaz vienas tabulas un fn parskata
     [Apskatīt visu publicēto saturu], [MD_03], [], [], [], [x], [x],
     [Dzēst lietotāja saturu], [MD_04], [], [], [], [x], [x],
-    [Izdot brīdinājumu], [MD_05], [], [], [], [x], [x],
-    [Bloķēt lietotāju], [MD_06], [], [], [], [x], [x],
+    [Izdot brīdinājumu], [MD_05], [], [], [], [x], [x], // TODO: kur glabajas?
+    [Bloķēt lietotāju], [MD_06], [], [], [], [x], [x], // TODO: kada ir atskiriba no deaktivizacijas? kur tas tiek saglabats? japaskatas fn
     [Uz laiku deaktivizēt kontu], [MD_07], [], [], [], [x], [x],
     [Rediģēt lietotāja profilu], [MD_08], [], [], [], [x], [x],
 
@@ -348,7 +348,7 @@ Lietotāju tipu saīsinājumi, kuri izmantoti @function-modules[tabulā]: ADM - 
     [Izveidot virslietotāja kontu], [AM_01], [], [], [], [], [x],
     [Norādīt virslietotāja konta aktivizācijas un deaktivizācijas laikus], [AM_02], [], [], [], [], [x],
     [Apskatīt virslietotāju jaunākās darbības], [AM_03], [], [], [], [], [x],
-    [Ātri deaktivizēt virslietotāja kontu], [AM_04], [], [], [], [], [x],
+    [Ātri deaktivizēt virslietotāja kontu], [AM_04], [], [], [], [], [x],// TODO: see fn, make possible
     [Dzēst virslietotāja kontu], [AM_05], [], [], [], [], [x],
   ),
 ) <function-modules>
@@ -370,7 +370,7 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
     [SMSG_05], [LM_07], [Jūs esat veiksmīgi atslēdzies no lietotnes.],
     [SMSG_06], [LM_08], [Verifikācijas dati nosūtīti pārbaudei.],
     [SMSG_07], [LM_08], [Jūsu profils ir veiksmīgi verificēts!],
-    [SMSG_08], [LM_09], [Privātuma iestatījumi saglabāti.],
+    [SMSG_08], [LM_09], [Privātuma iestatījumi saglabāti.], // TODO: see fn
     [SMSG_09], [SM_01], [MBTI tests pabeigts. Rezultāts pievienots profilam.],
     [SMSG_10], [SM_02, SM_04], [Pēc norādītajiem kritērijiem lietotāji netika atrasti.],
     [SMSG_11], [SP_01], [Pagaidām nav neviena ieraksta, ko attēlot.],
@@ -383,19 +383,19 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
     [SMSG_18], [CH_04], [Lietotājs {lietotājvārds} atzīmēja vai komentēja Jūsu ierakstu.],
     [SMSG_19], [CH_04, ET_01], [Lietotājs {lietotājvārds} uzaicināja Jūs uz tikšanos {tikšanās nosaukums}.],
     [SMSG_20], [CH_04, SM_02], [Tuvumā ir atrasts saderīgs lietotājs.],
-    [SMSG_21], [CH_04, MD_05], [Jūs saņēmāt brīdinājumu par platformas noteikumu pārkāpšanu. Tika pārkāpts {noteikuma numurs}.],
-    [SMSG_22], [CH_04, MD_04], [Jūsu saturs tika dzēsts, jo tas pārkāpa platformas noteikumus. Tika pārkāpts {noteikuma numurs}. ],
+    [SMSG_21], [CH_04, MD_05], [Jūs saņēmāt brīdinājumu par platformas noteikumu pārkāpšanu. Tika pārkāpts {noteikuma numurs}.], //todo: izskatas aizdomigs
+    [SMSG_22], [CH_04, MD_04], [Jūsu saturs tika dzēsts, jo tas pārkāpa platformas noteikumus. Tika pārkāpts {noteikuma numurs}. ], // todo: izskatas aizdomigs...
     [SMSG_24], [ET_01], [Tikšanās vai aktivitāte ir izveidota.],
     [SMSG_25], [ET_02], [Jūs esat pieteicies tikšanās vai aktivitātei {tikšanās/aktivitātes nosaukums}.],
     [SMSG_26], [ET_03], [Ceļojuma grupa ir izveidota.],
     [SMSG_27], [ET_04], [Jūs esat pievienojies grupai {nosaukums}.],
-    [SMSG_28], [MD_01], [Ziņojums nosūtīts virslietotājam. Paldies!],
+    [SMSG_28], [MD_01], [Ziņojums nosūtīts virslietotājam. Paldies!],// todo: check fn
     [SMSG_29], [MD_04], [Lietotāja saturs ir dzēsts.],
-    [SMSG_30], [MD_05], [Brīdinājums ir nosūtīts lietotājam.],
+    [SMSG_30], [MD_05], [Brīdinājums ir nosūtīts lietotājam.],//todo: check fn
     [SMSG_31], [MD_06], [Lietotājs ir bloķēts.],
     [SMSG_32], [MD_07], [Lietotāja konts uz laiku ir deaktivizēts.],
     [SMSG_33], [AM_01], [Virslietotāja konts ir izveidots.],
-    [SMSG_34], [AM_02], [Konta aktivizācijas un deaktivizācijas laiki ir saglabāti.],
+    [SMSG_34], [AM_02], [Konta aktivizācijas un deaktivizācijas laiki ir saglabāti.], //TODo: check fn make it work
     [SMSG_35], [AM_04], [Virslietotāja konts ir deaktivizēts.],
     [SMSG_36], [AM_05], [Vai tiešām vēlaties dzēst virslietotāja kontu?],
     [SMSG_37], [AM_05], [Virslietotāja konts ir dzēsts.],
@@ -411,7 +411,7 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
     [EMSG_10], [LM_05], [Nepareizs e-pasts vai parole.],
     [EMSG_11], [LM_05, LM_06], [Jūsu konts ir bloķēts.],
     [EMSG_12], [LM_05, LM_06], [Jūsu konts ir deaktivizēts līdz {datums}.],
-    [EMSG_13], [LM_05], [Konts šobrīd nav aktīvs atbilstošajam darba laikam.],
+    [EMSG_13], [LM_05], [Konts šobrīd nav aktīvs atbilstošajam darba laikam.], // todo: check fn
     [EMSG_14], [LM_08], [Verifikācija neizdevās. Pārbaudiet dokumenta datus un mēģiniet vēlreiz.],
     [EMSG_15], [LM_08], [Verifikācijas pakalpojums šobrīd nav pieejams.],
     [EMSG_16], [SM_01-SM_04, SP_03-SP_05, MP_01, MP_02, ET_01-ET_04, MD_01], [Šī funkcija ir pieejama tikai verificētiem lietotājiem.],
