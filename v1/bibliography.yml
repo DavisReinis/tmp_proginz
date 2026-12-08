@@ -7,7 +7,7 @@ typst:
     - Haug
     - Martin
     - Typst Projekta Izstrādātāji
-  url: {value: "https://typst.app/", date: 2025-01-01}
+  url: {value: "https://typst.app/", date: 2026-09-21}
 
 LVS68:
   type: Web
@@ -19,4 +19,34 @@ LVS72:
   type: Web
   title: LVS 72:1996 “Ieteicamā prakse programmatūras projektējuma aprakstīšanai”
   author: SIA „Latvijas standarts” (LVS); (1996)
-  url: {value: "https://www.lvs.lv/products/89", date: 2026-09-21}
+  url: {value: "https://www.lvs.lv/products/89", date: 2026-09-25}
+
+GDPR:
+  type: Web
+  title: "Regula (ES) 2016/679 (Vispārīgā datu aizsardzības regula)"
+  author: Eiropas Parlaments un Padome (2016)
+  url: {value: "https://eur-lex.europa.eu/eli/reg/2016/679/oj", date: 2026-12-05}
+
+GoogleMaps:
+  type: Web
+  title: Google Maps Platform Documentation
+  author: Google LLC
+  url: {value: "https://developers.google.com/maps/documentation", date: 2026-12-05}
+
+FCM:
+  type: Web
+  title: Firebase Cloud Messaging
+  author: Google LLC
+  url: {value: "https://firebase.google.com/docs/cloud-messaging", date: 2026-12-05}
+
+Sumsub:
+  type: Web
+  title: Sumsub API Documentation
+  author: Sum and Substance Ltd
+  url: {value: "https://docs.sumsub.com", date: 2026-12-05}
+
+OAuth2:
+  type: Web
+  title: "RFC 6749: The OAuth 2.0 Authorization Framework"
+  author: IETF
+  url: {value: "https://datatracker.ietf.org/doc/html/rfc6749", date: 2026-12-05}

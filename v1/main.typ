@@ -1,6 +1,6 @@
-#import "@preview/solo-lu-df:2.1.0": *
+//#import "@preview/solo-lu-df:2.1.0": *
 #import "db.typ": *
-//#import "template-fork/src/lib.typ": *
+#import "assets/template-fork/src/lib.typ": *
 #show table: set text(size: 10pt)
 #show table: set par(leading: 0.5em)
 
@@ -87,7 +87,7 @@
 
 
 
-       keywords: ( "Mobilā lietotne", "MBTI personības tests",
+       keywords: ( "Mobilā lietotne", "MBTI personības tests", "Sociālā lietotne", "Ceļošana",
     ),
     
     ),
@@ -97,11 +97,11 @@
       ],
 
       
-      keywords: ( "Mobile application", "MBTI test",
+      keywords: ( "Mobile application", "MBTI test", "Social app", "Travel"
     ),
       ),
   ),
-  description: [Dome randam dokument deskriptors harta till ne sensibls un te metadati],
+  description: [Programminženierijas praktiskais darbs: starptautiskas sociālās mobilās lietotnes (iOS un Android) ceļojumu plānošanai un ceļabiedru meklēšanai programmatūras prasību specifikācija un projektējuma apraksts.],
 )
 
 
@@ -147,7 +147,7 @@ Mūsdienās sociālo tīklu lietotājiem un ceļotājiem ir grūti atrast reālu
 Platforma aprakstīta pēc studentu grupas iniciatīvas programminženierijas kursa ietvaros.
 
 == Produkta perspektīva
-Lietotne ir patstāvīga mobilā platforma Android un iOS viedtālruņiem, kas nebūs daļa no citas sistēmas. Tomēr platforma nebūs neatkarīga, jo pilnvērtīgai funkcionalitātei tajā tiks integrēti vairāki ārējie servisi: karšu un ģeoplānošanas API (Google Maps), kas tiks izmantots lietotāju un notikumu attēlošanai interaktīvajā kartē; sociālo tīklu un kontu autentifikācijas servisi (Google/Apple Sign-In), lai nodrošinātu ātru un drošu lietotāju pieteikšanos; kā arī izlecošo paziņojumu serviss (Firebase Cloud Messaging), kas nodrošinās operatīvu paziņojumu sūtīšanu par jaunām ziņām, uzaicinājumiem uz pasākumiem un saderīgiem lietotājiem tuvumā; Lietotāju verifikācijas serviss(Sumsub), lai veidotu uzticamību starp reģistrētajiem lietotājiem un lai paaugstinātu lietotāju drošību.
+Lietotne ir patstāvīga mobilā platforma Android un iOS viedtālruņiem, kas nebūs daļa no citas sistēmas. Tomēr platforma nebūs neatkarīga, jo pilnvērtīgai funkcionalitātei tajā tiks integrēti vairāki ārējie servisi: karšu un ģeoplānošanas API (Google Maps) @GoogleMaps, kas tiks izmantots lietotāju un notikumu attēlošanai interaktīvajā kartē; sociālo tīklu un kontu autentifikācijas servisi (Google/Apple Sign-In) @OAuth2, lai nodrošinātu ātru un drošu lietotāju pieteikšanos; kā arī izlecošo paziņojumu serviss (Firebase Cloud Messaging) @FCM, kas nodrošinās operatīvu paziņojumu sūtīšanu par jaunām ziņām, uzaicinājumiem uz pasākumiem un saderīgiem lietotājiem tuvumā; lietotāju verifikācijas serviss (Sumsub) @Sumsub, lai veidotu uzticamību starp reģistrētajiem lietotājiem un lai paaugstinātu lietotāju drošību.
 
 
 == Darījumprasības
@@ -155,7 +155,7 @@ Lietotne ir patstāvīga mobilā platforma Android un iOS viedtālruņiem, kas n
 - Iespēja apskatīt vispārīgo informāciju par aplikāciju.
 - Iespēja reģistrēties/autorizēties.
 - Iespēja redzēt statistiku par aplikāciju.
-- Iespēja izlasīt aplikācijas noteikumus, GDPR regulu un citu svarīgo informāciju.
+- Iespēja izlasīt aplikācijas noteikumus, GDPR regulu @GDPR un citu svarīgo informāciju.
 
 
 
@@ -163,9 +163,9 @@ Lietotne ir patstāvīga mobilā platforma Android un iOS viedtālruņiem, kas n
 - Iespēja vēlreiz iepazīties ar aplikācijas noteikumiem un GDPR regulu.
 - Iespēja pārskatīt citu lietotāju veidotos ierakstus.
 - Iespēja dalīties ar citu lietotāju veidotiem ierakstiem.
-- Iespēja verificēt savu profilu, izmantojot (ID dokumentu).
+- Iespēja verificēt savu profilu, izmantojot ID dokumentu.
 - Iespēja rediģēt savu profilu.
-- Iespēja izmantot saraksti sarunai ar citiem lietotājiem.
+- Iespēja izmantot sarakstes funkciju sarunai ar citiem lietotājiem.
 === Verificētā reģistrētā lietotāja iespējas
 - Visas iespējas, kas ir parastajam reģistrētajam lietotājam.
 - Iespēja izpildīt MBTI testu, kura rezultāti pievienosies pie profila.
@@ -196,11 +196,11 @@ Lietotne ir patstāvīga mobilā platforma Android un iOS viedtālruņiem, kas n
 == Sistēmas lietotāji
 Vieslietotājs, parastais reģistrētais lietotājs, verificētais reģistrētais lietotājs, virslietotājs, administrators.
 
-Vieslietotāji var apskatīt vispārīgo informāciju par aplikāciju, tajā informācija ietilpst aplikācijas reklāma, kas pamatos kāpēc šī aplikācija ir labāka nekā citiem, populāru cilvēku viedokļi par šo aplikāciju un citu cilvēku nesenās labās atsauksmes. Tajā pašā lapā būs parādīta statistika par aplikāciju - reģistrēto lietotāju skaits, krāsu karte, kurā tiek parādīts no kurām valstīm/pilsētām cilvēki visvairāk izmanto šo aplikāciju. Vieslietotājiem arī tiks piedāvāts iepazīties ar aplikācijas GDPR regulu un aplikācijas noteikumiem, lai turpmāk būtu iespējams izmantot šo aplikāciju. Tāpat arī tiks piedāvāts reģistrēties jauniem klientiem vai autorizēties jau esošiem lietotājiem. 
+Vieslietotāji var apskatīt vispārīgo informāciju par aplikāciju, tajā informācija ietilpst aplikācijas reklāmas materiāls, kas izskaidro platformas priekšrocības salīdzinājumā ar citām lietotnēm, populāru cilvēku viedokļi par šo aplikāciju un citu cilvēku nesenās labās atsauksmes. Tajā pašā lapā būs parādīta statistika par aplikāciju - reģistrēto lietotāju skaits, krāsu karte, kurā tiek parādīts no kurām valstīm/pilsētām cilvēki visvairāk izmanto šo aplikāciju. Vieslietotājiem arī tiks piedāvāts iepazīties ar aplikācijas GDPR regulu un aplikācijas noteikumiem, lai turpmāk būtu iespējams izmantot šo aplikāciju. Tāpat arī tiks piedāvāts reģistrēties jauniem klientiem vai autorizēties jau esošiem lietotājiem. 
 
-Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar platformas noteikumiem un GDPR regulu. Šiem lietotājiem būs pieeja pie aplikācijas iebūvētā čata. Tie ir iespēja rakstīt visiem cilvēkiem, kurus atradīs uz platformas, bet gadījumā, ja ziņas saņēmējs savos privātuma iestatījumos norādīja, lai neziņo par ziņām no neverificētiem lietotājiem, tad to ziņas tiek piegādātas bez notifikācijas un atsevišķā sadaļā no citām ziņām. Tie varēs pārskatīt un dalīties ar citu lietotāju izveidotiem ierakstiem, bet nebūs iespēja novērtēt vai komentēt rakstu. Nebūs iespējas izmantot daudzas citas aplikācijas funkcijas, jo tie nav verificējuši savu identitāti, tāpēc jebkurā laikā parastie lietotāji varēs apstiprināt savu identitāti, lai izmantotu visas aplikācijas funkcijas. Šo lietotāju grupa varēs brīvi rediģēt profila noteiktos datus - profila bildi, vārdu, uzvārdu, dzimšanas datumu, intereses, hobijus, valodas.
+Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar platformas noteikumiem un GDPR regulu. Šiem lietotājiem būs pieeja pie aplikācijas iebūvētā čata. Tiem ir iespēja rakstīt visiem cilvēkiem, kurus atradīs uz platformas, bet gadījumā, ja ziņas saņēmējs savos privātuma iestatījumos norādījis, lai neziņotu par ziņām no neverificētiem lietotājiem, tad to ziņas tiek piegādātas bez notifikācijas un atsevišķā sadaļā no citām ziņām. Tie varēs pārskatīt un dalīties ar citu lietotāju izveidotiem ierakstiem, bet nebūs iespēja novērtēt vai komentēt rakstu. Nebūs iespējas izmantot daudzas citas aplikācijas funkcijas, jo tie nav verificējuši savu identitāti, tāpēc jebkurā laikā parastie lietotāji varēs apstiprināt savu identitāti, lai izmantotu visas aplikācijas funkcijas. Šo lietotāju grupa varēs brīvi rediģēt profila noteiktos datus - profila bildi, vārdu, uzvārdu, dzimšanas datumu, intereses, hobijus, valodas.
 
-Verificētajiem reģistrētiem lietotājiem būs pieejamas visas iespējas kā parastiem reģistrētiem lietotājiem. Atšķirībā no neverificētiem lietotājiem, verificētajiem kontiem noņemas ierobežojumi uz aplikāciju funkcijām. Tie var brīvi komentēt un vērtēt citu lietotāju rakstus. Šo lietotāju grupa var izpildīt MBTI testu, kura rezultāti parādīsies profila, kas ļaus izmantot papildus algoritmus saderīgo cilvēku atrašanai. Ierobežojumi no ziņu sūtīšanas tiek noņemti un pilnīgi visas ziņas tiek piegādātas pie adresāta, ja iepriekš nebija aizbloķējuši. Arī ir iespēja izmantot aplikācijas interaktīvo karti, kurā varēs atrast citus cilvēkus. Šai lietotāju grupai ir noņemts ierobežojums no satura veidošanas. Var veidot jaunas tikšanās, ierakstus un grupas. Var arī brīvi piebiedroties kādai esošai grupai. Drošas platformas realizēsanai, verificētiem lietotājiem būs iespēja nosūtīt ziņojumu virslietotājam par kādu profilu vai saturu, kas pārkāpj platformas noteikumus.
+Verificētajiem reģistrētiem lietotājiem būs pieejamas visas iespējas kā parastiem reģistrētiem lietotājiem. Atšķirībā no neverificētiem lietotājiem, verificētajiem kontiem noņemas ierobežojumi uz aplikāciju funkcijām. Tie var brīvi komentēt un vērtēt citu lietotāju rakstus. Šo lietotāju grupa var izpildīt MBTI testu, kura rezultāti parādīsies profila, kas ļaus izmantot papildus algoritmus saderīgo cilvēku atrašanai. Ierobežojumi no ziņu sūtīšanas tiek noņemti un pilnīgi visas ziņas tiek piegādātas pie adresāta, ja iepriekš nebija aizbloķējuši. Arī ir iespēja izmantot aplikācijas interaktīvo karti, kurā varēs atrast citus cilvēkus. Šai lietotāju grupai ir noņemts ierobežojums no satura veidošanas. Var veidot jaunas tikšanās, ierakstus un grupas. Var arī brīvi piebiedroties kādai esošai grupai. Drošas platformas realizēšanai, verificētiem lietotājiem būs iespēja nosūtīt ziņojumu virslietotājam par kādu profilu vai saturu, kas pārkāpj platformas noteikumus.
 
 Virslietotājiem būs atsevišķie konti, tāpēc visas iepriekšminētās tiesības uz virslietotāju neattiecas. Virslietotājiem ir iespēja ērti apskatīties visu saturu, kas tika publicēts aplikācijā. Tāpat būs iespēja apskatīties verificēto lietotāju ziņojumus par kādu profilu vai saturu, kas neatbilst platformas noteikumiem. Noteikumu pārkāpuma konstatēšanas gadījumā, šo lietotāju grupai būs iespēja dot brīdinājumus par noteikumu pārkāpšanu, bloķēt lietotājus no platformas, deaktivizēt lietotāju kontus uz noteiktu laiku, dzēst lietotāju veidoto saturu un rediģēt lietotāju profilus.
 
@@ -230,15 +230,15 @@ lietotāju pieredze citās valodās var tikt ierobežota, jo ne visi lietotāji 
 
 *Datu aizsardzība*: Lietotnes funkcionalitāte, kas balstās uz personīgo datu ievākšanu, 
 piemēram, personalizētie maršruti vai lietotāju atsauksmes, ir ierobežota ar Vispārīgās datu 
-aizsardzības regulas (GDPR) prasībām. Lietotne būs pilnībā atkarīga no lietotāju piekrišanas datu 
+aizsardzības regulas (GDPR) prasībām @GDPR. Lietotne būs pilnībā atkarīga no lietotāju piekrišanas datu 
 apstrādei un iespējām nodrošināt datu drošību.
 
 *Navigācija un kartēšanas pakalpojumi*: Lietotnes navigācijas funkcijas ir atkarīgas no 
-trešo pušu kartēšanas un ģeogrāfisko datu pakalpojumu, piemēram, Google Maps API. Ja šie ārējie 
+trešo pušu kartēšanas un ģeogrāfisko datu pakalpojumu, piemēram, Google Maps API @GoogleMaps. Ja šie ārējie 
 pakalpojumi piedzīvo traucējumus vai kļūmes, lietotne var nebūt spējīga pareizi rādīt maršrutus 
 vai objektu atrašanās vietas.
 
-*Lietotāju verifikācija*: Lietotāju verifikācijas funkcionalitāte ir atkarīga tikai no trešās puses. Datu apstrādi nodrošina ārpakalpojums, kā piemēram Sumsub API.
+*Lietotāju verifikācija*: Lietotāju verifikācijas funkcionalitāte ir atkarīga tikai no trešās puses. Datu apstrādi nodrošina ārpakalpojums, kā piemēram Sumsub API @Sumsub.
 
 
 == Pieņēmumi un atkarības
@@ -246,10 +246,10 @@ vai objektu atrašanās vietas.
 operētājsistēma.
 2. Lietotne darbojas tikai, pie stabila interneta savienojuma, un pietiekama augšuplādes un lejuplādes ātruma, kas atkarīgs no lietojuma.
 3. Ir lietotāji, kas lieto lietotni, nodrošinot informāciju, datus un pieejamību citiem lietotājiem.
-4. karšu serviss (Google Maps) ir visu laiku pieejams.
+4. karšu serviss (Google Maps) @GoogleMaps ir visu laiku pieejams.
 5. Autentifikācijas servisi(Google/Apple Sign-In) uz autentifikācijas brīdi ir pieejami.
 6. Serveris kur glabājas dati ir visu laiku pieejams.
-7. Paziņojumu izsūtīšanas serviss(Firebase Cloud Messaging) ir pieejams uz paziņojuma izsūtīšanas brīdi.
+7. Paziņojumu izsūtīšanas serviss (Firebase Cloud Messaging) @FCM ir pieejams uz paziņojuma izsūtīšanas brīdi.
 8. Lietotāja ierīce ir pietiekami jaudīga.
 9. Serveris uz kura darbina sistēmu ir pietiekami jaudīgs, iekļaujot pietiekamu ātrumu, atmiņu un diska vietu.
 
@@ -425,6 +425,11 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
 ) <system-messages>
 
 === Funkciju sadalījums pa moduļiem
+2.2. attēlā ir parādīta programmatūras 1. līmeņa datu plūsmas diagramma (DPD), kurā attēlots sistēmas sadalījums galvenajos moduļos un datu apmaiņa starp tiem. Sistēmu veido informācijas, lietotāju, saderības, sociālo plūsmu, ziņojumapmaiņas, interaktīvās kartes, notikumu, moderācijas un administrēšanas moduļi. Katrs modulis apstrādā noteikta veida datus un nodrošina attiecīgās sistēmas funkcijas.
+
+Vieslietotāji var iegūt informāciju par lietotni un reģistrēties, savukārt reģistrētie lietotāji var pārvaldīt savu profilu, apskatīt sociālo plūsmu un sazināties ar citiem lietotājiem. Verificētajiem lietotājiem papildus ir pieejams MBTI tests, saderības aprēķināšana, interaktīvā karte un tikšanos vai ceļojumu grupu veidošana. Lietotāju un moduļu darbības laikā dati tiek nolasīti no attiecīgajām datu krātuvēm vai tajās saglabāti. Moderācijas modulis nodrošina lietotāju ziņojumu un satura pārkāpumu apstrādi, bet administrēšanas modulis paredzēts virslietotāju kontu un to darbību pārvaldībai.
+
+Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/Apple Sign-In API tiek izmantots lietotāju autentifikācijai, Sumsub API — identitātes pārbaudei, Google Maps API — kartes datu iegūšanai, bet Firebase Cloud Messaging — push paziņojumu nosūtīšanai. Datu plūsmas diagramma parāda, kā sistēmas moduļi savstarpēji sadarbojas un nodrošina informācijas apmaiņu starp lietotājiem, datu krātuvēm un ārējiem pakalpojumiem.
 //DPD1 laikam te
 #figure( image("assets/DPD1.png", width: 110%), caption: [Programmatūras 1.līmeņa DPD], )
 
@@ -976,7 +981,7 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
 
 === Interaktīvās kartes modulis
 //DPD2 šim modulim
-//#figure( image("assets/ZinojumuDPD2.png", width: 110%), caption: [2.līmeņa DPD interaktīvās kartes modulim], )
+#figure( image("assets/KarteDPD2.png", width: 110%), caption: [2.līmeņa DPD interaktīvās kartes modulim], ) <dpd2-karte>
 
 #function-table(
   "Apskatīt interaktīvo karti",
@@ -1023,7 +1028,7 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
 
 === Notikumu modulis
 //DPD2 šim modulim
-//#figure( image("assets/ZinojumuDPD2.png", width: 110%), caption: [2.līmeņa DPD notikumu modulim], )
+#figure( image("assets/NotikumuDPD2.png", width: 110%), caption: [2.līmeņa DPD notikumu modulim], ) <dpd2-notikumi>
 
 #function-table(
   "Izveidot tikšanos vai aktivitāti",
@@ -1117,7 +1122,7 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
 
 === Moderācijas modulis
 //DPD2 šim modulim
-//#figure( image("assets/ZinojumuDPD2.png", width: 110%), caption: [2.līmeņa DPD moderācijas modulim], )
+#figure( image("assets/ModeracijasDPD2.png", width: 110%), caption: [2.līmeņa DPD moderācijas modulim], ) <dpd2-moderacija>
 
 #function-table(
   "Pievienoties grupai",
@@ -1299,7 +1304,7 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
 
 === Administrēšanas modulis
 //DPD2 šim modulim
-//#figure( image("assets/ZinojumuDPD2.png", width: 110%), caption: [2.līmeņa DPD administrēšanas modulim], )
+#figure( image("assets/AdministresanasDPD2.png", width: 110%), caption: [2.līmeņa DPD administrēšanas modulim], ) <dpd2-administresana>
 
 #function-table(
   "Izveidot virslietotāja kontu",
@@ -1413,50 +1418,58 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
 ) <FT_46>
 
 == Nefunkcionālās prasības
+
 === Veiktspējas prasības
-- Sistēmai jānodrošina normāla darbība vismaz 200 lietotājiem vienlaicīgi.
+
+- Sistēmai jānodrošina vismaz 200 vienlaicīgi aktīvu lietotāju darbība, saglabājot turpmāk norādītos pieprasījumu izpildes laika ierobežojumus.
 - Vismaz 95% no lietotāju autentificēšanas, profilu atvēršanas un sociālās plūsmas ielādes pieprasījumiem jāizpildās ne ilgāk kā 3 sekundēs.
 - Vismaz 95% no lietotāju meklēšanas un MBTI saderības aprēķināšanas pieprasījumiem jāizpildās ne ilgāk kā 5 sekundēs.
-- Vismaz 95% no nosūtītajām čata ziņām jāparādās saņēmējam 3 sekunžu laikā, ja abiem lietotājiem ir stabils interneta savienojums.
-- Sistēmai jāspēj atgriezt interaktīvajā kartē attēlojamos lietotāju un aktivitāšu datus ne ilgāk kā 5 sekundēs vismaz 95% pieprasījumu.
-- Vismaz 95% no automātiski izveidotajiem push paziņojumiem jānodod Firebase Cloud Messaging pakalpojumam 10 sekunžu laikā pēc notikuma reģistrēšanas.
+- Vismaz 95% no nosūtītajām čata ziņām jāparādās saņēmēja atvērtajā sarakstē 3 sekunžu laikā, ja abiem lietotājiem ir aktīvs interneta savienojums un lietotne ir atvērta.
+- Vismaz 95% no interaktīvajā kartē attēlojamo lietotāju datu pieprasījumiem jāizpildās ne ilgāk kā 5 sekundēs, izmantojot lietotāja izvēlēto meklēšanas rādiusu un filtrus.
+- Vismaz 95% no sistēmas ģenerētajiem push paziņojumiem jānodod Firebase Cloud Messaging pakalpojumam 10 sekunžu laikā pēc notikuma reģistrēšanas, ja paziņojuma nosūtīšanu atļauj lietotāja paziņojumu un privātuma iestatījumi.
 
 === Izmantojamība
-- Sistēmai jāatbalsta responsīvs dizains, pielāgojoties dažādiem mobilo ierīču ekrānu izmēriem.
-- Lietotāja saskarnei jābūt pielāgotai portreta orientācijai.
-- Lietotnei jābūt pieejamai latviešu, angļu, krievu un spāņu valodā.
-- Lietotāja saskarnei jābūt viegli uztveramai, lai lietotāji varētu izmantot visas savai lomai pieejamās funkcijas.
-- Lietotājam jāspēj piekļūt savam profilam, privātajām ziņām un aktivitāšu meklēšanai ne vairāk kā 3 darbībās no galvenās navigācijas.
-- Pirms lietotāja konta vai publicētā satura neatgriezeniskas dzēšanas sistēmai jāpieprasa darbības apstiprinājums.
-- Kļūdu gadījumā sistēmai jāattēlo lietotājam saprotami kļūdu paziņojumi.
-- Teksta un fona krāsu kontrastam jābūt vismaz 4,5:1, kā arī jānodrošina operētājsistēmas teksta palielināšanas iespēju atbalsts.
+
+- Lietotnei jānodrošina darbība Android 12 un iOS 15 vai jaunākās operētājsistēmu versijās.
+- Lietotāja saskarnei jānodrošina korekta elementu attēlošana Android un iOS viedtālruņos ar ekrāna loģisko platumu no 320 līdz 480 dp (Android) vai pt (iOS), nepieļaujot teksta, pogu un citu saskarnes elementu pārklāšanos vai pazušanu ārpus ekrāna.
+- Visām lietotnes funkcijām jābūt pieejamām portreta orientācijā (vertikālā ekrāna novietojumā), bez nepieciešamības pagriezt ierīci horizontāli.
+- Lietotnei jābūt pieejamai latviešu, angļu, krievu un spāņu valodā. Visās četrās valodās jābūt pieejamām sistēmas izvēlnēm, pogām, kļūdu paziņojumiem un sistēmas ģenerētajiem paziņojumiem.
+- Lietotāja saskarnei jābūt veidotai tā, lai lietojamības testēšanā vismaz 8 no 10 jauniem lietotājiem, izmantojot verificētus testa kontus, bez papildu palīdzības 3 minūšu laikā izdotos atrast cita lietotāja profilu un nosūtīt viņam privātu ziņu.
+- Lietotājam jāspēj piekļūt savam profilam, privātajām ziņām un lietotāju meklēšanai ne vairāk kā 3 darbībās no lietotnes galvenā ekrāna.
+- Pirms lietotāja konta vai publicētā satura neatgriezeniskas dzēšanas sistēmai jāattēlo apstiprinājuma logs ar iespējām „Dzēst” un „Atcelt”. Dzēšana drīkst notikt tikai pēc lietotāja apstiprinājuma.
+- Interneta savienojuma trūkuma, servera kļūdas, beigušās lietotāja sesijas vai nepietiekamu piekļuves tiesību gadījumā sistēmai jāattēlo attiecīgais kļūdas paziņojums no sistēmas paziņojumu saraksta (EMSG_01, EMSG_02, EMSG_03 vai EMSG_16). Paziņojumā jānorāda kļūdas veids un lietotājam nepieciešamā turpmākā darbība.
+- Teksta un fona krāsu kontrastam jābūt vismaz 4,5:1. Lietotnei jāatbalsta arī operētājsistēmas teksta izmēra palielināšana līdz 200%, saglabājot piekļuvi visām saskarnes funkcijām.
 
 === Drošības prasības
-- Katram lietotājam jānodrošina piekļuve tikai tām funkcijām, kas atbilst viņa lietotāja lomai.
-- Lietotāju paroles jāglabā drošu jaucējvērtību veidā, izmantojot Argon2id vai līdzvērtīgu algoritmu.
+
+- Sistēmai jāpārbauda lietotāja autentifikācija un piekļuves tiesības katrā pieprasījumā aizsargātajām funkcijām. Neautentificētiem lietotājiem jāatgriež HTTP 401 statusa kods, bet autentificētiem lietotājiem bez nepieciešamajām tiesībām — HTTP 403 statusa kods.
+- Lietotāju paroles jāglabā drošu jaucējvērtību veidā, izmantojot Argon2id algoritmu. Paroles nedrīkst glabāt atklātā tekstā.
 - Visai datu pārsūtīšanai starp lietotni un serveri jāizmanto šifrēts HTTPS savienojums ar TLS 1.2 vai jaunāku versiju.
-- Sistēmai jānodrošina aizsardzība pret SQL injekcijām un nesankcionētu piekļuvi lietotāju datiem.
+- SQL datubāzes pieprasījumos, kuros tiek izmantoti lietotāja ievadītie dati, jāizmanto parametrizēti vaicājumi. Lietotāja ievadītos datus nedrīkst tieši pievienot SQL vaicājuma tekstam.
 - Lietotāju identitātes pārbaude jāveic, izmantojot Sumsub pakalpojumu. Sistēmas datubāzē nedrīkst pastāvīgi glabāt personu apliecinošu dokumentu attēlus.
-- Lietotāja precīzu atrašanās vietu drīkst iegūt tikai ar viņa atļauju. Citiem lietotājiem redzamajai atrašanās vietai jāatbilst lietotāja privātuma iestatījumiem.
-- Privātajām sarakstēm un nepubliskajiem profila datiem jābūt pieejamiem tikai lietotājiem ar atbilstošām piekļuves tiesībām.
-- Personas datu apstrādei jāatbilst GDPR prasībām, nodrošinot lietotājiem iespēju pārvaldīt un pieprasīt savu personas datu dzēšanu.
-- Sistēmai jāreģistrē virslietotāju un administratoru veiktās darbības, piemēram, lietotāju bloķēšana, satura dzēšana un kontu deaktivizēšana.
+- Lietotāja precīzu atrašanās vietu drīkst iegūt tikai pēc ierīces atrašanās vietas piekļuves atļaujas saņemšanas. Interaktīvajā kartē drīkst attēlot tikai tos lietotājus, kuru privātuma iestatījumi atļauj atrašanās vietas rādīšanu citiem lietotājiem.
+- Privāto sarunu saturam jābūt pieejamam tikai attiecīgās sarunas dalībniekiem. Nepubliskajiem profila datiem jābūt pieejamiem tikai lietotājiem, kuriem ir atbilstošas piekļuves tiesības.
+- Personas datu apstrādei jāatbilst GDPR prasībām @GDPR. Lietotājam jānodrošina iespēja pieprasīt savu personas datu dzēšanu, un atbilde uz pieprasījumu jāsniedz ne vēlāk kā viena mēneša laikā, ievērojot normatīvajos aktos paredzētos izņēmumus.
+- Sistēmai jāreģistrē visas virslietotāju un administratoru veiktās lietotāju bloķēšanas, satura dzēšanas un kontu deaktivizēšanas darbības. Katrā ierakstā jāsaglabā darbības veids, datums, laiks, darbības veicēja identifikators un attiecīgā lietotāja vai satura identifikators.
 
 === Pieejamības prasības
-- Sistēmai jābūt pieejamai vismaz 99,5% no kalendārā mēneša laika, ieskaitot plānotās apkopes. Ārējo pakalpojumu darbības traucējumi šajā rādītājā netiek iekļauti.
-- Pilnvērtīgai lietotnes darbībai jābūt pieejamam stabilam interneta savienojumam.
-- Interneta savienojuma vai servera darbības traucējumu gadījumā sistēmai jāattēlo atbilstošs kļūdas paziņojums.
-- Ja kāds no ārējiem pakalpojumiem nav pieejams, pārējām neatkarīgajām lietotnes funkcijām jāturpina darboties.
-- Interneta savienojuma pārtraukuma gadījumā serverī saglabātās čata ziņas un lietotāju dati nedrīkst pazust.
+
+- Sistēmas pieejamībai jābūt vismaz 99,5% no kalendārā mēneša laika, ieskaitot plānotās apkopes. Pieejamība jāmēra pēc sistēmas pamatfunkciju darbības, piemēram, lietotāju autentificēšanas, profilu atvēršanas un čata ziņu apstrādes. Ārējo pakalpojumu darbības traucējumi šajā rādītājā netiek iekļauti.
+- Interneta savienojuma neesamības gadījumā lietotnei ne vēlāk kā 10 sekunžu laikā pēc neveiksmīga savienojuma mēģinājuma jāattēlo kļūdas paziņojums EMSG_01.
+- Ja lietotnes serveris nav sasniedzams, sistēmai jāattēlo kļūdas paziņojums EMSG_02 un pēc savienojuma atjaunošanas jānodrošina iespēja atkārtot neizdevušos pieprasījumu.
+- Ja Google Maps pakalpojums nav pieejams, lietotājiem joprojām jāspēj atvērt profilus, izmantot lietotāju meklēšanu un nosūtīt čata ziņas. Ja Firebase Cloud Messaging pakalpojums nav pieejams, čata ziņu nosūtīšanai un saglabāšanai jāturpina darboties bez push paziņojumu piegādes.
+- Interneta savienojuma pārtraukuma gadījumā serverī jau saglabātās čata ziņas un lietotāju dati nedrīkst pazust. Pēc savienojuma atjaunošanas lietotnei atkārtoti jāielādē aktuālie dati no servera.
 
 === Uzturēšanas prasības
-- Sistēmai jābūt sadalītai atsevišķos moduļos, lai izmaiņas vienā modulī pēc iespējas neietekmētu pārējo moduļu darbību.
+
+- Sistēmai jābūt sadalītai atsevišķos moduļos atbilstoši tās funkcionālajam sadalījumam: informācijas, lietotāju, saderības, sociālās plūsmas, ziņojumapmaiņas, interaktīvās kartes, notikumu, moderācijas un administrēšanas modulī. Katram modulim jābūt dokumentētiem ievaddatiem, izvaddatiem un saskarnēm saziņai ar pārējiem moduļiem.
 - Sistēmai automātiski jāveido datubāzes un lietotāju augšupielādēto failu rezerves kopijas vismaz reizi 24 stundās. Rezerves kopijas jāglabā šifrētā veidā atsevišķā krātuvē vismaz 30 dienas.
-- Sistēmas bojājuma gadījumā jānodrošina datu atjaunošana ar ne vairāk kā 24 stundu datu zudumu un pamatfunkciju darbības atjaunošana ne ilgāk kā 8 stundās, ja pieejama rezerves infrastruktūra.
-- Pirms sistēmas atjauninājumu ieviešanas jāveic to pārbaude atsevišķā testēšanas vidē.
-- Sistēmas izmaiņas jāuztur versiju kontroles sistēmā.
-- Sistēmai jāreģistrē servera kļūdas un ārējo pakalpojumu darbības traucējumi, lai administratori varētu tos identificēt un novērst.
-- Google Maps, Firebase Cloud Messaging, Google/Apple Sign-In un Sumsub integrācijām jābūt veidotām tā, lai tās varētu atjaunināt, neietekmējot pārējo sistēmu.
+- Sistēmas bojājuma gadījumā jānodrošina datu atjaunošana ar ne vairāk kā 24 stundu datu zudumu un pamatfunkciju — autentifikācijas, profilu atvēršanas, sociālās plūsmas un ziņojumapmaiņas — darbības atjaunošana ne ilgāk kā 8 stundās pēc bojājuma konstatēšanas, ja pieejama rezerves infrastruktūra.
+- Pirms katra sistēmas atjauninājuma ieviešanas tas jāpārbauda atsevišķā testēšanas vidē. Atjauninājumu drīkst ieviest tikai tad, ja sekmīgi izpildīti autentifikācijas, profilu atvēršanas, lietotāju meklēšanas un čata ziņu nosūtīšanas funkciju testi.
+- Visas sistēmas pirmkoda izmaiņas jāglabā Git versiju kontroles sistēmā. Katrai pirmkoda izmaiņai jābūt atsevišķam versiju kontroles ierakstam ar izmaiņu aprakstu.
+- Sistēmai automātiski jāreģistrē servera kļūdas un ārējo pakalpojumu darbības traucējumi. Katrā kļūdas ierakstā jāsaglabā notikuma datums, laiks, skartais sistēmas modulis un kļūdas identifikators.
+- Google Maps, Firebase Cloud Messaging, Google/Apple Sign-In un Sumsub integrācijām jābūt realizētām atsevišķos integrāciju moduļos. Viena ārējā pakalpojuma API atjaunināšanas gadījumā nedrīkst būt nepieciešams mainīt pārējo integrāciju moduļu pirmkodu.
+
 
 = Programmatūras projektējuma apraksts
 
@@ -1488,12 +1501,150 @@ Katras tabulas aprakstā (@dbt-lietotajs un turpmākajās tabulās) ir norādīt
 
 #for t in db1 { db-table(t) }
 
+
+
+// = Programmas projektējuma apraksts
+// == Datu bāzes projektējums
+// Teksts abcabc
+== Daļējs funkciju projektējums
+Šajā nodaļā detalizētāk aprakstītas sistēmas svarīgākās funkcijas un objektu uzvedība: funkcija LM_08 "Verificēt kontu", kas darbojas sadarbībā ar ārējo pakalpojumu Sumsub @Sumsub, ceļojuma grupas stāvokļu maiņa, kā arī funkcija CH_01 "Sūtīt ziņu".
+
+=== "Verificēt kontu" diagramma
+
+#figure(
+  image("assets/SecibasDiagramma.png", width: 100%),
+  caption: [Konta verifikācijas secības diagramma],
+) <sequence-diagram>
+
+Secības diagrammā ir attēlota funkcijas LM_08 "Verificēt kontu" darbība sistēmā. Procesu uzsāk parasts reģistrēts lietotājs, kurš lietotnē nospiež pogu "Verificēt kontu". Lietotne nosūta verifikācijas pieprasījumu lietotāju modulim kopā ar lietotāja sesijas žetonu. Modulis pārbauda sesijas derīgumu. Ja sesija ir beigusies, lietotājam tiek parādīts kļūdas paziņojums un process tiek pārtraukts.
+
+Ja sesija ir derīga, lietotāju modulis pieprasa Sumsub pakalpojumam verifikācijas SDK autorizācijas žetonu. Ja Sumsub pakalpojums nav pieejams, lietotājam tiek parādīts kļūdas paziņojums. Veiksmīgas atbildes gadījumā modulis atjauno lietotāja verifikācijas statusu datubāzē uz "gaida pārbaudi" un nodod žetonu lietotnei, kas atver Sumsub verifikācijas saskarni.
+
+Personu apliecinošā dokumenta dati un sejas skenējums tiek nodoti tieši Sumsub saskarnē, apejot sistēmas serveri, tāpēc sistēmas datubāzē netiek glabāti dokumentu attēli. Pēc datu nosūtīšanas lietotājam tiek parādīts paziņojums, ka dati nosūtīti pārbaudei. Kad pārbaude ir pabeigta, Sumsub nosūta rezultātu lietotāju modulim. Ja verifikācija ir sekmīga, modulis iestata verifikācijas statusu "verificēts" un saglabā verifikācijas datumu, bet lietotājs saņem paziņojumu par sekmīgu verifikāciju. Ja verifikācija tiek noraidīta, statuss tiek atgriezts uz "nav verificēts" un lietotājs saņem paziņojumu, ka verifikācija neizdevās.
+
+=== Ceļojuma grupas stāvokļu maiņas diagramma
+
+#figure(
+  image("assets/StavokluPareja.png", height: 15cm, fit: "contain"),
+  caption: [Ceļojuma grupas stāvokļu pārejas diagramma],
+) <state-transition-diagram>
+
+Ceļojuma grupas objekta stāvokļu pārejas diagramma ir redzama 3.4. attēlā. Objektu izveido verificēts lietotājs, izveidojot ceļojuma grupu (ET_03), un izveidotājs kļūst par grupas vadītāju. Jaunizveidotā grupa nonāk stāvoklī "Atvērta grupa", kurā citi verificēti lietotāji var tai pievienoties.
+
+Ja organizators ir norādījis maksimālo dalībnieku skaitu un tas tiek sasniegts, grupa nonāk stāvoklī "Pilna grupa" un jauni pievienošanās mēģinājumi tiek noraidīti. Kad pienāk ceļojuma sākuma datums, grupa gan no stāvokļa "Atvērta grupa", gan no stāvokļa "Pilna grupa" nonāk stāvoklī "Ceļojums norisē". Pēc ceļojuma beigu datuma grupa nonāk stāvoklī "Pabeigts ceļojums" un pēc tam tiek pārvietota arhīvā, stāvoklī "Arhivēta grupa".
+
+Virslietotājs vai administrators grupu var dzēst kā noteikumus pārkāpošu saturu, un tad tā no iepriekšējiem stāvokļiem arī nonāk stāvoklī "Arhivēta grupa". Arhivētai grupai vairs nav iespējamu turpmāku stāvokļu izmaiņu, tāpēc objekts uzreiz nonāk beigu stāvoklī, bet ieraksts datubāzē tiek saglabāts kā arhīvs.
+
+=== "Sūtīt ziņu" diagramma
+
+#figure(
+  image("assets/AktivitasuDiagramma.png", height: 15cm, fit: "contain"),
+  caption: [Ziņas nosūtīšanas aktivitāšu diagramma],
+) <activity-diagram>
+
+Ziņas nosūtīšanas aktivitāšu diagramma ir redzama 3.5. attēlā. Šī diagramma apraksta funkciju CH_01 "Sūtīt ziņu". Funkciju uzsāk lietotājs, atverot sarakstes logu ar citu lietotāju, ievadot tekstu un/vai pievienojot failu un nospiežot pogu "Sūtīt".
+
+Vispirms sistēma pārbauda, vai sūtītājs nav bloķēts saņēmēja čatā. Ja sūtītājs ir bloķēts, ziņa netiek nogādāta un sūtītājam tiek parādīts kļūdas paziņojums "Ziņu neizdevās nosūtīt." Pēc tam tiek pārbaudīts, vai sūtītājs ir neverificēts lietotājs un vai saņēmējs savos privātuma iestatījumos ir izvēlējies saņemt šādas ziņas bez paziņojuma. Ja abi nosacījumi ir izpildīti, ziņa tiek saglabāta saņēmēja atsevišķajā sadaļā "Ziņas no neverificētiem lietotājiem" un push paziņojums netiek nosūtīts.
+
+Citos gadījumos ziņa tiek saglabāta saņēmēja galvenajā sadaļā. Ja saņēmējs ir atļāvis paziņojumus par jaunām ziņām, viņam tiek nosūtīts push paziņojums, citādi process beidzas bez paziņojuma.
+
+
+
+#let skats_w = 40%
+
+== Daļējs lietotāja saskarņu projektējums
+Lietotne ir paredzēta viedtālruņiem, tāpēc lietotāja saskarni veido mobilās lietotnes skati. Šajā nodaļā aprakstīti galvenie skati, kuros tiek realizētas 2.2. nodaļā definētās funkcijas. Skati, kas atšķiras tikai ar stāvokli vai apstiprinājumu (piemēram, verifikācijas gaita vai iestatījumu saglabāšana), ir apvienoti ar to galveno skatu. Skatu piemēros attēlots saskarnes angļu valodas variants.
+
+#figure( image("assets/navkarte.png", width: 80%), caption: [Navigācijas karte], ) <nav_karte>
+
+Navigācijas kartē @nav_karte. ir parādītas pārejas starp skatiem. Ar krāsām norādīts, kam skats ir pieejams: baltā krāsā ir skati vieslietotājam, dzeltenā krāsā skati reģistrētam lietotājam, bet zaļā krāsā skati verificētam lietotājam. Skati, kas atveras kā apakšējā izvēlne (komentāri, kopīgošana, paziņojumi un sarunas opcijas), kartē nav iekļauti.
+
+=== Sākumlapas skats
+Sākumlapas skats ir pirmais skats, ko redz vieslietotājs. Tajā tiek realizētas funkcijas IN_01 "Apskatīt vispārīgo informāciju par lietotni" un IN_02 "Apskatīt lietotnes statistiku". Skatā redzams lietotnes nosaukums "roamie", sauklis, platformas ieguvumi un reģistrēto lietotāju, valstu un pilsētu skaits. Pogas "Sign up" un "Log in" ved uz reģistrācijas un pieslēgšanās skatu. Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
+
+#figure( image("assets/skati/extr/image17.png", width: skats_w), caption: [Sākumlapas skats], )
+
+=== Reģistrācijas skats
+Reģistrācijas skatā tiek realizētas funkcijas LM_01 "Izveidot profilu" un LM_02 "Izveidot profilu OAuth2". Lietotājs aizpilda laukus "Username", "Email" un "Password", piekrīt lietošanas noteikumiem un GDPR un nospiež pogu "Create account" vai izvēlas reģistrāciju ar Google vai Apple kontu. Kļūdu gadījumos tiek parādīti paziņojumi EMSG_04–EMSG_08. Pēc sekmīgas reģistrācijas tiek parādīts paziņojums SMSG_01 "Profils veiksmīgi izveidots", un lietotājs var turpināt uz verifikāciju vai apskatīt sākuma skatu bez tās.
+
+#figure( image("assets/skati/extr/image13.png", width: skats_w), caption: [Reģistrācijas skats], )
+
+=== Pieslēgšanās skats
+Pieslēgšanās skatā tiek realizētas funkcijas LM_05 "Pieslēgties" un LM_06 "Pieslēgties OAuth2". Lietotājs ievada e-pastu un paroli vai izvēlas pieslēgšanos ar Google vai Apple kontu. Ja dati ir nepareizi, konts ir bloķēts vai deaktivizēts, tiek parādīts attiecīgi EMSG_10, EMSG_11 vai EMSG_12, bet ārējās autentifikācijas kļūdas gadījumā EMSG_08. Pēc sekmīgas pārbaudes tiek izveidota sesija un lietotājs tiek pārvirzīts uz sākuma skatu.
+
+#figure( image("assets/skati/extr/skats_3_3_3_1.png", width: skats_w), caption: [Pieslēgšanās skats], )
+
+=== Verifikācijas skats
+Verifikācijas skatā tiek realizēta funkcija LM_08 "Verificēt kontu". Identitāte tiek apstiprināta ar personu apliecinošu dokumentu un sejas skenējumu, izmantojot pakalpojumu Sumsub. Poga "Verify account" atver Sumsub saskarni, bet poga "Explore home for now" ļauj verifikāciju atlikt. Pēc datu nosūtīšanas tiek parādīts paziņojums SMSG_06, bet pēc sekmīgas pārbaudes lietotājs saņem verificēta lietotāja statusu un paziņojumu SMSG_07. Ja Sumsub noraida verifikāciju, tiek parādīts EMSG_14, bet, ja pakalpojums nav pieejams, EMSG_15. Neverificēts lietotājs, mēģinot izmantot kartes, saderības, ceļojumu, tikšanās vai ierakstu funkcijas, saņem paziņojumu EMSG_16.
+
+#figure( image("assets/skati/extr/skats_3_3_5_1.png", width: skats_w), caption: [Verifikācijas skats], )
+
+=== MBTI testa skats
+MBTI testa skatā tiek realizēta funkcija SM_01 "Izpildīt MBTI testu". Katrā skatā tiek attēlots viens apgalvojums, progresa josla un atbilžu skala no 1 (pilnīga nepiekrišana) līdz 5 (pilnīga piekrišana). Pēdējā apgalvojumā poga "Next" tiek aizstāta ar pogu "See my result", kas atver rezultāta skatu ar MBTI tipu un īsu skaidrojumu. Rezultāts tiek saglabāts datu bāzē un lietotājs saņem paziņojumu SMSG_09. Poga "Add to profile" pievieno rezultātu profilam, bet "Retake the test" ļauj testu izpildīt vēlreiz. Rezultāts tiek izmantots saderības procenta aprēķinam.
+
+#figure( image("assets/skati/extr/skats_3_3_8_1.png", width: skats_w), caption: [MBTI testa skats], )
+
+=== Sākuma skats
+Sākuma skats ir lietotnes galvenais skats pēc pieslēgšanās, un tajā tiek realizēta funkcija SP_01 "Apskatīt sociālo plūsmu". Plūsmā citu lietotāju ieraksti tiek attēloti kartītēs ar fotogrāfiju, tekstu, atzīmju "patīk" un komentāru skaitu. Pogas zem ieraksta realizē funkcijas SP_02 "Dalīties ar ierakstu", SP_04 "Atzīmēt ierakstu patīk" un SP_05 "Komentēt ierakstu", un komentāri un kopīgošana tiek atvērti kā apakšējās izvēlnes. Paziņojumu poga atver paziņojumu sarakstu (CH_04). Apakšējā navigācijas josla ved uz skatiem "Explore", "Trips", "Chats" un "Profile". Ja plūsmā nav ierakstu, tiek parādīts SMSG_11, bet ielādes kļūdas gadījumā EMSG_18.
+
+#figure( image("assets/skati/extr/skats_3_3_10_1.png", width: skats_w), caption: [Sākuma skats], )
+
+=== Interaktīvās kartes skats
+Interaktīvās kartes skatā tiek realizētas funkcijas MP_01 "Apskatīt interaktīvo karti" un MP_02 "Apskatīt lietotājus kartē". Karte tiek centrēta uz lietotāja atrašanās vietu, un uz tās ar marķieriem tiek attēloti tuvumā notiekošie pasākumi, kurus var filtrēt ar pogām "All events", "Today" un "My interests". Poga "Create meetup" atver tikšanās izveides skatu, bet izvēlētā pasākuma kartītē poga "View meetup" atver tikšanās detaļas. Tur poga "Join meetup" realizē funkciju ET_02 "Pieteikties tikšanās vai aktivitātei" un tiek parādīts SMSG_25, bet, ja tikšanās ir atcelta vai pilna, tiek parādīts EMSG_22. Ja nav piekļuves atrašanās vietai, tiek parādīts EMSG_20, bet, ja kartes datus neizdodas ielādēt, EMSG_21.
+
+#figure( image("assets/skati/extr/skats_3_3_14_1.png", width: skats_w), caption: [Interaktīvās kartes skats], )
+
+=== Tikšanās izveides skats
+Tikšanās izveides skatā tiek realizēta funkcija ET_01 "Izveidot tikšanos vai aktivitāti". Lietotājs aizpilda laukus "Title", "Description", "Category", "Date" un "Time", kā arī neobligāto lauku "Maximum participants". Skatā norādīts, ka tikšanās notiek publiskā vietā un tajā var piedalīties tikai verificēti lietotāji. Poga "Create" saglabā tikšanos datu bāzē un parāda paziņojumu SMSG_24.
+
+#figure( image("assets/skati/extr/skats_3_3_15_1.png", width: skats_w), caption: [Tikšanās izveides skats], )
+
+=== Saderības skats
+Saderības skats attēlo ieteikto lietotāju un viņa saderību ar pašreizējo lietotāju, realizējot funkcijas SM_02 "Meklēt lietotājus pēc interesēm" un SM_03 "Apskatīt saderības rezultātu". Skatā redzama lietotāja fotogrāfija ar atzīmi "Verified local", saderības procents, abu lietotāju MBTI tipi, intereses un valodas. Poga "Say hello" atver sarunu ar šo lietotāju. Ja pēc kritērijiem lietotāji netiek atrasti, tiek parādīts SMSG_10.
+
+#figure( image("assets/skati/extr/skats_3_3_17_1.png", width: skats_w), caption: [Saderības skats], )
+
+=== Cita lietotāja profila skats
+Cita lietotāja profila skatā tiek realizēta funkcija SP_07 "Apskatīt cita lietotāja profilu". Skatā redzama lietotāja fotogrāfija, vārds, verifikācijas atzīme, apraksts, MBTI tips, intereses un valodas, kā arī viņa publicētie ieraksti. Poga "Follow" realizē funkciju SP_06 "Sekot lietotājam", pēc kuras tā maina uzrakstu uz "Following" un tiek parādīts SMSG_14, bet otrs lietotājs saņem paziņojumu SMSG_17. Poga "Message" atver sarunu, bet izvēlne ar trim punktiem ļauj ziņot par lietotāju vai viņu bloķēt. Ja saturu neizdodas ielādēt, tiek parādīts EMSG_18.
+
+#figure( image("assets/skati/extr/skats_3_3_18_1.png", width: skats_w), caption: [Cita lietotāja profila skats], )
+
+=== Ceļojumu skats
+Ceļojumu skatā ir apvienota ceļojumu plānošana un vietējo cilvēku atrašana. Augšdaļā tiek attēlots plānotā ceļojuma bloks ar galamērķi un datumiem, bet poga "Add a trip" ved uz ceļojuma grupas izveides skatu. Sadaļā "Feel at home, before you land" tiek rādīti vietējie lietotāji, kuri atbilst lietotāja interesēm, ar saderības procentu, bet poga "Discover locals" realizē funkciju SM_04 "Atrast vietējos cilvēkus pirms ceļojuma". Ja lietotāji netiek atrasti, tiek parādīts SMSG_10.
+
+#figure( image("assets/skati/extr/skats_3_3_19_1.png", width: skats_w), caption: [Ceļojumu skats], )
+
+=== Ceļojuma grupas izveides skats
+Ceļojuma grupas izveides skatā tiek realizēta funkcija ET_03 "Izveidot ceļojuma grupu". Lietotājs aizpilda laukus "Group name", "Destination or route" un "Travel dates", kā arī neobligātos laukus "Description", "Goals" un "Maximum participants". Poga "Create travel group" saglabā grupu un parāda paziņojumu SMSG_26, un lietotājs kļūst par grupas vadītāju. Citam verificētam lietotājam grupas detaļu skatā ir poga "Join group", kas realizē funkciju ET_04 "Pievienoties grupai" un parāda SMSG_27, bet, ja grupa ir dzēsta, arhivēta vai pilna, tiek parādīts EMSG_22.
+
+#figure( image("assets/skati/extr/skats_3_3_20_1.png", width: skats_w), caption: [Ceļojuma grupas izveides skats], )
+
+=== Sarunas skats
+Sarunas skatā tiek realizētas funkcijas CH_01 "Sūtīt ziņu" un CH_02 "Lasīt ziņas". Skatā redzams sarunu biedra vārds, ziņu burbuļi ar laiku un izlasīšanas statusu, kā arī ziņas ievades lauks. Sarunu sarakstu var atvērt ar navigācijas joslas pogu "Chats", un tajā katrai sarunai redzama pēdējā ziņa un nelasīto ziņu skaits. Izvēlne sarunas skatā piedāvā apskatīt profilu, ziņot par lietotāju vai realizēt funkciju CH_03 "Bloķēt lietotāju čatā" ar paziņojumu SMSG_15. Ja ziņas neizdodas ielādēt vai nosūtīt, tiek parādīts EMSG_18 vai EMSG_19.
+
+#figure( image("assets/skati/extr/skats_3_3_24_1.png", width: skats_w), caption: [Sarunas skats], )
+
+=== Ziņošanas skats
+Ziņošanas skatā tiek realizēta funkcija MD_01, ar kuru lietotājs var ziņot virslietotājiem par citu lietotāju vai viņa publicēto saturu. Lietotājs izvēlas ziņošanas iemeslu un neobligātā laukā var pievienot aprakstu. Skatā norādīts, ka ziņojums ir konfidenciāls. Poga "Send report" nosūta ziņojumu moderācijas rindai un parāda paziņojumu SMSG_28.
+
+#figure( image("assets/skati/extr/skats_3_3_26_1.png", width: skats_w), caption: [Ziņošanas skats], )
+
+=== Mans profils skats
+Mans profils skats ir lietotāja personīgā profila galvenais skats. Tajā tiek attēlots profila attēls, vārds, verifikācijas atzīme, apraksts, MBTI rezultāts, intereses un lietotāja saturs. Poga "Edit profile" atver profila rediģēšanu, kurā tiek realizēta funkcija LM_03 "Rediģēt profilu", un pēc saglabāšanas tiek parādīts SMSG_02 (kļūdas EMSG_04 un EMSG_09). Poga "New post" realizē funkciju SP_03 "Izveidot ierakstu" ar paziņojumu SMSG_13, bet nederīgu failu gadījumā tiek parādīts EMSG_17. Ierakstu izveide ir pieejama tikai verificētiem lietotājiem (EMSG_16). Iestatījumu poga atver iestatījumu skatu.
+
+#figure( image("assets/skati/extr/skats_3_3_27_1.png", width: skats_w), caption: [Mans profils skats], )
+
+=== Iestatījumu skats
+Sadaļā "Privacy and security" ir slēdži "Messages from other travelers" un "Push notifications", ar kuriem lietotājs nosaka ziņu un paziņojumu saņemšanas preferences. Poga "Save privacy settings" realizē funkciju LM_09 "Mainīt privātuma iestatījumus" un parāda SMSG_08. Pogas "Verify account" un "Travel personality test" atver verifikācijas un MBTI testa skatu, poga "Log out" realizē funkciju LM_07 "Atslēgties", bet poga "Delete account" realizē funkciju LM_04 "Dzēst profilu". Pēc tās tiek parādīts apstiprinājuma dialogs (SMSG_03), un pēc apstiprināšanas profils un ar to saistītie dati tiek dzēsti vai anonimizēti un tiek parādīts SMSG_04.
+
+#figure( image("assets/skati/extr/skats_3_3_30_1.png", width: skats_w), caption: [Iestatījumu skats], )
+
 #set heading(numbering: none)
 #heading(level: 1, outlined: false)[Dokumentārā lapa]
 
 #bibliography-here()
 
-= Pielikumi
+//= Pielikumi
 // #appendix(
 //   caption: "Appendix table",
 //   label: <table-1>,
