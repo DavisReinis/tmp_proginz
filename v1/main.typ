@@ -1171,7 +1171,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     Ziņojuma objekta ID (lietotāja ID vai satura ID, tiek iegūts automātiski) \ //todo: vajag tabulu...
     Ziņojuma iemesls / kategorija - izvēle no saraksta - obligāts lauks \ //todo: no kurienes nāk saraksts?
     Papildu apraksts - teksts - neobligāts lauks \
-    Lietotāja konta statuss (tiek iegūts automātiski no lietotāja profila datubāzē) \ //todo: remove, jo vai to tiešām vaig?
+    Lietotāja konta statuss (tiek iegūts automātiski no lietotāja profila datubāzē) \
     Ziņojuma objekta veids (lietotāja profils, ieraksts, komentārs, tikšanās vai ceļojuma grupa) – sistēmas noteikts lauks.
   ],
   [
