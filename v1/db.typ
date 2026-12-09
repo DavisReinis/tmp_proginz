@@ -250,7 +250,7 @@
   (
     t: "celojuma_grupa",
     purpose: "satur lietotāju izveidotās ceļojumu grupas. Ieraksts rodas, lietotājam izveidojot ceļojuma grupu (ET_03)",
-    fn: (C: "ET_03", R: "ET_04", U: "MD_04", D: NP),
+    fn: (C: "ET_03", R: "ET_04, MD_01, MD_03", U: "MD_04", D: NP),
     cols: (
       (n: "grupas_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls ceļojuma grupas identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "veidotaja_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Grupas izveidotājs (attiecība „veido”)."),
@@ -266,8 +266,8 @@
   ),
   (
     t: "grupas_dalibnieks",
-    purpose: "saglabā, kuri lietotāji ir pievienojušies kurām ceļojumu grupām (attiecība „pievienojas”, m:n). Ieraksti rodas, lietotājam pievienojoties grupai (ET_04)",
-    fn: (C: "ET_04", R: "ET_04", U: NP, D: NP),
+    purpose: "saglabā, kuri lietotāji ir pievienojušies kurām ceļojumu grupām (attiecība „pievienojas”, m:n). Ieraksti rodas, lietotājam pievienojoties grupai (ET_04) vai izveidojot grupu (ET_03)",
+    fn: (C: "ET_03, ET_04", R: "ET_04", U: NP, D: NP),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kas pievienojies grupai."),
       (n: "grupas_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("celojuma_grupa", "grupas_id"), del: "CASCADE", d: "Ceļojuma grupa, kurai lietotājs pievienojies."),
@@ -282,7 +282,7 @@
       (n: "iesniedzeja_id", pg: "INTEGER", nn: false, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "SET NULL", d: "Lietotājs, kas iesniedzis ziņojumu (attiecība „iesniedz”)."),
       (n: "merka_lietotaja_id", pg: "INTEGER", nn: false, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "SET NULL", d: "Lietotājs, par kura profilu vai saturu ziņots (attiecība „ir par”); NULL, ja konts ir dzēsts."),
       (n: "objekta_veids", pg: "SMALLINT", nn: true, codes: ("1 – lietotāja profils", "2 – ieraksts", "3 – komentārs", "4 – tikšanās", "5 – ceļojuma grupa"), d: "Tā objekta veids, par kuru ziņots."),
-      (n: "objekta_id", pg: "INTEGER", nn: false, d: "Objekta identifikators tabulā, kas atbilst objekta veidam; NULL pēc anonimizācijas."),
+      (n: "objekta_id", pg: "INTEGER", nn: false, d: "Objekta identifikators tabulā, kas atbilst objekta veidam; NULL, ja objekts ir dzēstā lietotāja profils."),
       (n: "kategorija", pg: "SMALLINT", nn: true, codes: ("1 – surogātpasts vai krāpniecība", "2 – uzmākšanās vai naida runa", "3 – nepiedienīgs saturs", "4 – viltus profils vai uzdošanās par citu", "5 – drošības apdraudējums", "6 – cits"), d: "Ziņošanas iemesla kategorija."),
       (n: "apraksts", pg: "VARCHAR(500)", nn: false, d: "Iesniedzēja papildu apraksts; NULL, ja nav norādīts vai ieraksts anonimizēts."),
       (n: "statuss", pg: "SMALLINT", nn: true, codes: ("0 – jauns", "1 – izskatīšanā", "2 – izskatīts"), d: "Ziņojuma izskatīšanas statuss. Noklusējuma vērtība ir 0."),

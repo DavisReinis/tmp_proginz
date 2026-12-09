@@ -7,7 +7,7 @@
         <mxCell id="MilgthpWqSPHx-z2B8wM-10" edge="1" parent="1" source="MilgthpWqSPHx-z2B8wM-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="MilgthpWqSPHx-z2B8wM-4">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="MilgthpWqSPHx-z2B8wM-11" connectable="0" parent="MilgthpWqSPHx-z2B8wM-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=15;" value="Grupa izveidota&amp;nbsp; / izveidotājs kļūst par vadītāju" vertex="1">
+        <mxCell id="MilgthpWqSPHx-z2B8wM-11" connectable="0" parent="MilgthpWqSPHx-z2B8wM-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontColor,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=15;" value="Grupa izveidota" vertex="1">
           <mxGeometry relative="1" x="-0.1042" y="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>

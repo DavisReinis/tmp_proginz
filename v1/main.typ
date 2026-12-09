@@ -577,7 +577,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Lietotājs izvēlas dzēst profilu.
     + Sistēma parāda brīdinājuma paziņojumu SMSG_03 ar lūgumu apstiprināt dzēšanu.
     + Ja lietotājs apstiprina dzēšanu, profils un ar to saistītie dati tiek dzēsti no datubāzes atbilstoši ārējo atslēgu dzēšanas nosacījumiem, ievērojot personas datu glabāšanas prasības. Moderācijas ieraksti netiek dzēsti, bet anonimizēti. Ja lietotājs neapstiprina dzēšanu, darbība tiek atcelta.
-    + Pirms dzēšanas sistēma anonimizē ar kontu saistītos ierakstus tabulās moderacijas_zinojums un auditacijas_zurnals: ja konts ir mērķa lietotājs, tiek dzēsti brīvā teksta lauki (apraksts, lēmums, paskaidrojums) un lietotāja profila ID, bet, ja konts ir ziņojuma iesniedzējs, tiek dzēsts apraksts. Saites ar dzēsto kontu iegūst NULL vērtību, un paši ieraksti tiek saglabāti.
+    + Dzēšot profilu, sistēma anonimizē ar kontu saistītos ierakstus tabulās moderacijas_zinojums un auditacijas_zurnals: ja konts ir mērķa lietotājs, tiek dzēsti brīvā teksta lauki (apraksts, lēmums, paskaidrojums) un lietotāja profila ID, bet, ja konts ir ziņojuma iesniedzējs, tiek dzēsts apraksts. Saites ar dzēsto kontu iegūst NULL vērtību, un paši ieraksti tiek saglabāti.
     + Pēc veiksmīgas profila dzēšanas sistēma pārtrauc lietotāja aktīvās autorizācijas sesijas, izvada paziņojumu SMSG_04 un pāradresē lietotāju uz sākumlapu.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1154,7 +1154,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Lietotājs aizpilda grupas datus un apstiprina izveidi.
     + Sistēma pārbauda, vai visi obligātie lauki ir aizpildīti. Ja kāds no laukiem nav aizpildīts, tiek izvadīts EMSG_04. Sistēma pārbauda, vai ceļojuma sākuma datums ir nākotnē un beigu datums nav agrāks par sākuma datumu. Ja datumi nav korekti, tiek izvadīts EMSG_25.
-    + Ja ievadītie dati ir korekti, sistēma atrod vai izveido galamērķa ierakstu tabulā lokacija un saglabā jauno ceļojuma grupu tabulā celojuma_grupa. Sistēma piešķir grupai izveides datumu, saglabā norādīto dalībnieku limitu un iestata arhivēšanas pazīmi uz FALSE. Grupas izveidotājam tiek piešķirtas vadītāja tiesības, un viņš tiek automātiski pievienots grupas dalībnieku sarakstam.
+    + Ja ievadītie dati ir korekti, sistēma pēc ievadītā galamērķa vai kartē izvēlētā punkta, izmantojot Google Maps API, nosaka vietas koordinātas, valsti un pilsētu un atrod tabulā lokacija ierakstu ar šīm koordinātām vai, ja tāda nav, izveido jaunu. Sistēma saglabā jauno ceļojuma grupu tabulā celojuma_grupa. Sistēma piešķir grupai izveides datumu, saglabā norādīto dalībnieku limitu un iestata arhivēšanas pazīmi uz FALSE. Sistēma sasaista grupu ar izveidotāju (veidotaja_id), un izveidotājs tiek automātiski pievienots grupas dalībnieku sarakstam (tabula grupas_dalibnieks).
     + Sistēma parāda paziņojumu SMSG_26.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1268,7 +1268,7 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
     + Virslietotājs vai administrators izvēlas konkrētu saturu un atver satura dzēšanas formu.
     + Sistēma pārbauda lietotāja piekļuves tiesības (MOD vai ADM lomu). Ja tiesības nav pietiekamas, piekļuve tiek liegta un tiek izvadīts EMSG_26.
     + Izpildītājs norāda pārkāptā noteikuma numuru, pēc nepieciešamības pievieno paskaidrojumu un apstiprina dzēšanu. Ja pārkāptā noteikuma numurs nav norādīts, tiek izvadīts EMSG_04.
-    + Sistēma dzēš izvēlēto saturu no datubāzes. Ja izvēlētais saturs ir ceļojuma grupa, sistēma to arhivē, iestatot arhivēšanas pazīmi uz TRUE. Sistēma reģistrē veikto darbību tabulā auditacijas_zurnals, saglabājot izpildītāja identifikatoru, darbības veidu, satura identifikatoru, pārkāptā noteikuma numuru un darbības veikšanas datumu un laiku.
+    + Sistēma dzēš izvēlēto saturu no datubāzes. Ja izvēlētais saturs ir ceļojuma grupa, sistēma to arhivē, iestatot arhivēšanas pazīmi uz TRUE. Sistēma reģistrē veikto darbību tabulā auditacijas_zurnals, saglabājot izpildītāja identifikatoru, darbības veidu, satura veidu un identifikatoru, satura autoru kā mērķa lietotāju, pārkāptā noteikuma numuru, paskaidrojumu un darbības veikšanas datumu un laiku.
     + Sistēma izsauc CH_04 ar paziņojumu SMSG_22, lai informētu satura autoru par veikto moderācijas darbību.
     + Sistēma parāda izpildītājam apstiprinājuma paziņojumu SMSG_29.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -1644,7 +1644,7 @@ Personu apliecinošā dokumenta dati un sejas skenējums tiek nodoti tieši Sums
   caption: [Ceļojuma grupas stāvokļu pārejas diagramma],
 ) <state-transition-diagram>
 
-Ceļojuma grupas objekta stāvokļu pārejas diagramma ir redzama 3.4. attēlā. Objektu izveido verificēts lietotājs, izveidojot ceļojuma grupu (ET_03), un izveidotājs kļūst par grupas vadītāju. Jaunizveidotā grupa nonāk stāvoklī "Atvērta grupa", kurā citi verificēti lietotāji var tai pievienoties.
+Ceļojuma grupas objekta stāvokļu pārejas diagramma ir redzama 3.4. attēlā. Objektu izveido verificēts lietotājs, izveidojot ceļojuma grupu (ET_03); izveidotājs tiek automātiski pievienots grupas dalībniekiem. Jaunizveidotā grupa nonāk stāvoklī "Atvērta grupa", kurā citi verificēti lietotāji var tai pievienoties.
 
 Ja organizators ir norādījis maksimālo dalībnieku skaitu un tas tiek sasniegts, grupa nonāk stāvoklī "Pilna grupa" un jauni pievienošanās mēģinājumi tiek noraidīti. Kad pienāk ceļojuma sākuma datums, grupa gan no stāvokļa "Atvērta grupa", gan no stāvokļa "Pilna grupa" nonāk stāvoklī "Ceļojums norisē". Pēc ceļojuma beigu datuma grupa nonāk stāvoklī "Pabeigts ceļojums". Pabeigta ceļojuma grupa netiek arhivēta, un ar to grupas dzīves cikls beidzas.
 
@@ -1732,7 +1732,7 @@ Ceļojumu skatā ir apvienota ceļojumu plānošana un vietējo cilvēku atraša
 #figure( image("assets/skati/extr/skats_3_3_19_1.png", width: skats_w), caption: [Ceļojumu skats], )
 
 === Ceļojuma grupas izveides skats
-Ceļojuma grupas izveides skatā tiek realizēta funkcija ET_03 "Izveidot ceļojuma grupu". Lietotājs aizpilda laukus "Group name", "Destination or route" un "Travel dates", kā arī neobligātos laukus "Description", "Goals" un "Maximum participants". Poga "Create travel group" saglabā grupu un parāda paziņojumu SMSG_26, un lietotājs kļūst par grupas vadītāju. Citam verificētam lietotājam grupas detaļu skatā ir poga "Join group", kas realizē funkciju ET_04 "Pievienoties grupai" un parāda SMSG_27, bet, ja grupa ir dzēsta, arhivēta vai pilna, tiek parādīts EMSG_22.
+Ceļojuma grupas izveides skatā tiek realizēta funkcija ET_03 "Izveidot ceļojuma grupu". Lietotājs aizpilda laukus "Group name", "Destination" un "Travel dates", kā arī neobligātos laukus "Description", "Goals" un "Maximum participants". Poga "Create travel group" saglabā grupu un parāda paziņojumu SMSG_26. Citam verificētam lietotājam grupas detaļu skatā ir poga "Join group", kas realizē funkciju ET_04 "Pievienoties grupai" un parāda SMSG_27, bet, ja grupa ir arhivēta, pilna vai tās ceļojums jau ir sācies, tiek parādīts EMSG_22.
 
 #figure( image("assets/skati/extr/skats_3_3_20_1.png", width: skats_w), caption: [Ceļojuma grupas izveides skats], )
 

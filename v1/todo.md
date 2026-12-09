@@ -29,8 +29,8 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 - [ ] **Ziņojumapmaiņu moduļa DPD2:** `CH_04` raksta "Paziņojuma vēstures ierakstu", bet paziņojumu vēsture netiek glabāta.
 - [ ] **Lietotāju moduļa DPD2:** `LM_05`–`LM_07` saglabā vai dzēš push žetonu, bet diagrammā tas nav parādīts.
 - [ ] **MBTI rezultātu plūsmas:** `SM_04` un `SP_07` nolasa MBTI rezultātu, bet saderības un sociālo plūsmu DPD2 (un 1. līmeņa DPD sociālo plūsmu modulim) šādas plūsmas nav.
-- [ ] **Saderības DPD2:** `SM_03` saglabā pārrēķināto saderību, bet diagrammā nav bultas uz "Saderības dati".
-- [ ] **Saderības DPD2:** `SM_04` tagad arī nolasa un saglabā saderības rezultātus, bet diagrammā to nav.
+- [ ] **Krātuvju nosaukumi:** 1. līmeņa DPD ir "Pārkāpumu un moderācijas dati", bet 2. līmenī "Moderācijas dati" un "Audita žurnāla dati".
+- [ ] **Saderības DPD2:** `SM_03` un `SM_04` nolasa un saglabā saderības rezultātus, bet diagrammā nav bultu uz "Saderības dati".
 - [ ] **Saderības kārtošana:** vienādu procentu gadījumā nav noteikta secība (`//todo: tiebreaker` `SM_02`).
 - [ ] **Interešu un valodu nolasīšana DPD2:** `LM_03`, `SM_02`, `SM_04`, `SP_07` nolasa interešu un valodu sarakstus, bet bultu nav.
 - [ ] **Čata DPD2:** `CH_02` atjaunina piegādes statusu, bet diagrammā ir tikai lasīšana.
@@ -57,6 +57,11 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 - [ ] **`ET_03`:** neapraksta, kā nosaka galamērķa valsti un pilsētu (kā `ET_01`).
 - [ ] **Mediju faili:** nav pateikts, vai, dzēšot ierakstu vai kontu, tiek dzēsti arī paši faili (GDPR).
 - [ ] **"Mans profils":** 3.3. rāda paša saturu, bet nevienai funkcijai tas nav piešķirts.
+- [ ] **Ceļojuma grupu atrašana:** nav funkcijas, kas rāda vai meklē ceļojuma grupas pirms `ET_04`, un nav funkcijas "mans ceļojums", lai gan 3.3. Ceļojumu skatā ir "plānotā ceļojuma bloks".
+- [ ] **Grupas izveides skats:** UI ir lauki "Description" un "Goals", kā arī "Destination or route", bet tabulā ir viens `apraksts` un viens galamērķis.
+- [ ] **Teksta garums:** `apraksts`, `lemums` un `paskaidrojums` ir līdz 500 rakstzīmēm, bet funkcijas garumu nenorāda.
+- [ ] **`MD_01`:** neliedz ziņot par sevi.
+- [ ] **Žurnāla `satura_veids`:** kods "1 – lietotāja profils" netiek lietots, un 2.3. prasība uzskaita mazāk darbību nekā reāli reģistrē.
 - [ ] **Brīdinājumi:** tos nosūta tikai kā push paziņojumu. Ja lietotājs push paziņojumus ir izslēdzis, par brīdinājumu viņš neuzzina.
 - [ ] **Ziņojumi par komentāriem:** par komentāru var ziņot, bet `MD_03` komentārus neparāda.
 - [ ] **`db.typ` funkciju saraksti (C/R/U/D):** daudz kļūdu, jāpārbauda tabula pa tabulai. Piemēri:
