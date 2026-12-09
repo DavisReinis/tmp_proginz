@@ -20,6 +20,7 @@ POS = {
     "mbti_rezultats": (440, 260), "saderiba": (440, 400),
     "saruna": (440, 580), "seko": (440, 770), "blokesana": (440, 880),
     "zina": (20, 580),
+    "moderacijas_zinojums": (440, 990), "auditacijas_zurnals": (440, 1290),
     "lietotajs": (860, 300),
     "ieraksts": (1280, 20), "komentars": (1280, 170), "medija_fails": (1280, 330),
     "ieraksta_patik": (1280, 520), "kopigosana": (1280, 640),

@@ -499,7 +499,7 @@
             <mxPoint x="965" y="494" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="MECvJSau2l1rffplGgyB-20" connectable="0" parent="MECvJSau2l1rffplGgyB-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Ziņojuma statuss" vertex="1">
+        <mxCell id="MECvJSau2l1rffplGgyB-20" connectable="0" parent="MECvJSau2l1rffplGgyB-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Ziņojuma apstiprinājums" vertex="1">
           <mxGeometry relative="1" x="0.0647" as="geometry">
             <mxPoint x="12" y="1" as="offset" />
           </mxGeometry>

@@ -14,7 +14,7 @@
   (
     t: "lietotajs",
     purpose: "satur visu reģistrēto lietotāju, virslietotāju un administratoru datus. Ieraksts rodas, lietotājam reģistrējoties (LM_01, LM_02) vai administratoram izveidojot virslietotāja kontu (AM_01)",
-    fn: (C: "LM_01, LM_02, AM_01", R: "LM_05, LM_06, SM_03, SP_07, MD_02, MD_09", U: "LM_03, LM_05, LM_06, LM_08, LM_09, MD_06, MD_07, MD_08, MD_09, AM_02, AM_04", D: "LM_04, AM_05"),
+    fn: (C: "LM_01, LM_02, AM_01", R: "LM_05, LM_06, SM_03, SP_07, MD_02, MD_07, MD_09", U: "LM_03, LM_05, LM_06, LM_08, LM_09, MD_06, MD_07, MD_08, MD_09, AM_02, AM_04", D: "LM_04, AM_05"),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls lietotāja identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "lietotajvards", pg: "VARCHAR(40)", nn: true, d: "Lietotāja izvēlētais lietotājvārds. Vērtībai jābūt unikālai."),
@@ -41,7 +41,7 @@
       (n: "verifikacijas_datums", pg: "TIMESTAMP", nn: false, d: "Verifikācijas pabeigšanas datums un laiks; NULL, ja lietotājs nav verificēts."),
       (n: "autentifikacijas_veids", pg: "SMALLINT", nn: true, codes: ("0 – e-pasts un parole", "1 – Google", "2 – Apple"), d: "Veids, kā lietotājs reģistrējies un pieslēdzas."),
       (n: "arejais_konta_id", pg: "VARCHAR(255)", nn: false, d: "Google vai Apple konta unikālais identifikators; NULL, ja lietotājs pieslēdzas ar e-pastu un paroli. Vērtībai jābūt unikālai viena autentifikācijas veida ietvaros."),
-      (n: "piekrisana_gdpr", pg: "BOOLEAN", nn: true, d: "Vai lietotājs ir piekritis lietošanas noteikumiem un GDPR."),
+      (n: "piekrisana_gdpr", pg: "BOOLEAN", nn: true, d: "Vai lietotājs ir piekritis lietošanas noteikumiem un GDPR; virslietotāju kontiem FALSE, jo piekrišana tiem netiek prasīta."),
       (n: "push_pazinojumi", pg: "BOOLEAN", nn: true, d: "Vai lietotājs saņem push paziņojumus. Noklusējuma vērtība ir TRUE."),
       (n: "klusinat_neverificetos", pg: "BOOLEAN", nn: true, d: "Vai paziņojumi par ziņām no neverificētiem lietotājiem tiek klusināti. Noklusējuma vērtība ir FALSE."),
       (n: "publiska_lokacija", pg: "BOOLEAN", nn: true, d: "Vai citi lietotāji var redzēt lietotāja atrašanās vietu. Noklusējuma vērtība ir FALSE."),
@@ -272,6 +272,42 @@
       (n: "grupas_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("celojuma_grupa", "grupas_id"), del: "CASCADE", d: "Ceļojuma grupa, kurai lietotājs pievienojies."),
     ),
   ),
+  (
+    t: "moderacijas_zinojums",
+    purpose: "satur lietotāju iesniegtos ziņojumus (sūdzības) par profiliem un saturu. Ieraksts rodas, lietotājam nosūtot ziņojumu (MD_01), un tiek saglabāts arī pēc iesaistīto kontu dzēšanas anonimizētā veidā",
+    fn: (C: "MD_01", R: "MD_02, MD_10", U: "MD_10, LM_04, AM_05", D: NP),
+    cols: (
+      (n: "zinojuma_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls ziņojuma identifikators. Vērtība tiek ģenerēta automātiski."),
+      (n: "iesniedzeja_id", pg: "INTEGER", nn: false, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "SET NULL", d: "Lietotājs, kas iesniedzis ziņojumu (attiecība „iesniedz”)."),
+      (n: "merka_lietotaja_id", pg: "INTEGER", nn: false, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "SET NULL", d: "Lietotājs, par kura profilu vai saturu ziņots (attiecība „ir par”); NULL, ja konts ir dzēsts."),
+      (n: "objekta_veids", pg: "SMALLINT", nn: true, codes: ("1 – lietotāja profils", "2 – ieraksts", "3 – komentārs", "4 – tikšanās", "5 – ceļojuma grupa"), d: "Tā objekta veids, par kuru ziņots."),
+      (n: "objekta_id", pg: "INTEGER", nn: false, d: "Objekta identifikators tabulā, kas atbilst objekta veidam; NULL pēc anonimizācijas."),
+      (n: "kategorija", pg: "SMALLINT", nn: true, codes: ("1 – surogātpasts vai krāpniecība", "2 – uzmākšanās vai naida runa", "3 – nepiedienīgs saturs", "4 – viltus profils vai uzdošanās par citu", "5 – drošības apdraudējums", "6 – cits"), d: "Ziņošanas iemesla kategorija."),
+      (n: "apraksts", pg: "VARCHAR(500)", nn: false, d: "Iesniedzēja papildu apraksts; NULL, ja nav norādīts vai ieraksts anonimizēts."),
+      (n: "statuss", pg: "SMALLINT", nn: true, codes: ("0 – jauns", "1 – izskatīšanā", "2 – izskatīts"), d: "Ziņojuma izskatīšanas statuss. Noklusējuma vērtība ir 0."),
+      (n: "iesniegsanas_datums", pg: "TIMESTAMP", nn: true, d: "Ziņojuma iesniegšanas datums un laiks."),
+      (n: "izskatitaja_id", pg: "INTEGER", nn: false, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "SET NULL", d: "Virslietotājs vai administrators, kas izskata ziņojumu (attiecība „izskata”)."),
+      (n: "izskatisanas_datums", pg: "TIMESTAMP", nn: false, d: "Datums un laiks, kad ziņojums izskatīts; NULL, ja tas vēl nav izskatīts."),
+      (n: "lemums", pg: "VARCHAR(500)", nn: false, d: "Izskatītāja pieņemtais lēmums; NULL, ja vēl nav pieņemts vai ieraksts anonimizēts."),
+    ),
+  ),
+  (
+    t: "auditacijas_zurnals",
+    purpose: "satur virslietotāju un administratoru veiktās darbības, tostarp izdotos brīdinājumus. Ieraksts rodas, veicot moderācijas vai administrēšanas darbību, un tiek saglabāts arī pēc iesaistīto kontu dzēšanas anonimizētā veidā",
+    fn: (C: "MD_04, MD_05, MD_06, MD_07, MD_08, MD_09, AM_01, AM_02, AM_04, AM_05", R: "AM_03", U: "LM_04, AM_05", D: NP),
+    cols: (
+      (n: "zurnala_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls žurnāla ieraksta identifikators. Vērtība tiek ģenerēta automātiski."),
+      (n: "izpilditaja_id", pg: "INTEGER", nn: false, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "SET NULL", d: "Darbības veicējs (attiecība „veic”); NULL, ja konts ir dzēsts."),
+      (n: "darbibas_veids", pg: "SMALLINT", nn: true, codes: ("1 – satura dzēšana", "2 – brīdinājums", "3 – bloķēšana", "4 – deaktivizēšana", "5 – piekļuves atjaunošana", "6 – profila rediģēšana", "7 – virslietotāja izveide", "8 – aktīvā perioda iestatīšana", "9 – virslietotāja deaktivizēšana", "10 – virslietotāja dzēšana"), d: "Veiktās darbības veids."),
+      (n: "merka_lietotaja_id", pg: "INTEGER", nn: false, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "SET NULL", d: "Lietotājs, uz kuru darbība attiecas (attiecība „attiecas uz”); NULL, ja konts ir dzēsts."),
+      (n: "satura_veids", pg: "SMALLINT", nn: false, codes: ("1 – lietotāja profils", "2 – ieraksts", "3 – komentārs", "4 – tikšanās", "5 – ceļojuma grupa"), d: "Satura veids, ja darbība veikta ar saturu."),
+      (n: "satura_id", pg: "INTEGER", nn: false, d: "Satura identifikators, ja darbība veikta ar saturu."),
+      (n: "noteikuma_numurs", pg: "SMALLINT", nn: false, codes: ("1 – surogātpasts vai krāpniecība", "2 – uzmākšanās vai naida runa", "3 – nepiedienīgs saturs", "4 – viltus profils vai uzdošanās par citu", "5 – drošības apdraudējums", "6 – cits"), d: "Pārkāptā noteikuma numurs; NULL, ja darbība nav saistīta ar pārkāpumu."),
+      (n: "paskaidrojums", pg: "VARCHAR(500)", nn: false, d: "Izpildītāja norādītais iemesls vai paskaidrojums; NULL, ja nav norādīts vai ieraksts anonimizēts."),
+      (n: "zinojuma_id", pg: "INTEGER", nn: false, key: "FK", ref: ("moderacijas_zinojums", "zinojuma_id"), del: "SET NULL", d: "Ziņojums, pēc kura darbība veikta (attiecība „pamato”); NULL, ja darbība veikta bez ziņojuma."),
+      (n: "datums_laiks", pg: "TIMESTAMP", nn: true, d: "Darbības veikšanas datums un laiks."),
+    ),
+  ),
 )
 
 // Datu eksports (tools/gen_db_drawio.py)
@@ -280,6 +316,8 @@
 // ------------------------------------------------ tabulu aprakstu ģenerators
 #let del-note(del) = if del == "CASCADE" {
   " Dzēšot atsauces ierakstu, šis ieraksts tiek dzēsts (ON DELETE CASCADE)."
+} else if del == "SET NULL" {
+  " Dzēšot atsauces ierakstu, vērtība tiek iestatīta uz NULL (ON DELETE SET NULL)."
 } else if del == "RESTRICT" {
   " Atsauces ierakstu nevar dzēst, kamēr uz to atsaucas citi ieraksti (ON DELETE RESTRICT)."
 } else { "" }
