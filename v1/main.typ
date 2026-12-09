@@ -546,8 +546,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     Profila attēls - failu ielāde - neobligāts lauks \
     Vārds, uzvārds - teksta lauki - neobligāti lauki \
     Dzimšanas datums - datums - neobligāts lauks \
-    Intereses, hobiji - izvēles lauki - neobligāti lauki \
-    Valodas - izvēles lauks - neobligāts lauks \
+    Intereses, hobiji - izvēles lauki (sk. @pielikums-intereses) - neobligāti lauki (sākotnēji atzīmētas esošās izvēles) \
+    Valodas - izvēles lauks - neobligāts lauks (sākotnēji atzīmētas esošās izvēles) \
     Valsts – izvēles lauks – neobligāts lauks \
     Pilsēta – teksta vai izvēles lauks – neobligāts lauks \
     Profila apraksts – teksta lauks (līdz 500 rakstzīmēm) – neobligāts lauks \
@@ -557,7 +557,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs veic izmaiņas profila laukos un nospiež saglabāšanas pogu.
     + Sistēma pārbauda, vai obligātie profila lauki ir aizpildīti. Ja kāds no tiem nav aizpildīts, tiek izvadīts EMSG_04. Ja tiek mainīta e-pasta adrese vai lietotājvārds, sistēma pārbauda to unikālumu, neņemot vērā paša lietotāja esošo ierakstu. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23. Ja tiek mainīta parole, sistēma pārbauda tās atbilstību drošības prasībām. Neatbilstības gadījumā tiek izvadīts EMSG_06.
-    + Ja ievadītie dati ir korekti, sistēma atjaunina lietotāja profila datus, izvēlētās intereses un valodas datubāzē. Ja tiek mainītas intereses, sistēma laukā intereses_atjauninatas saglabā izmaiņu datumu un laiku. Ja tiek mainīta parole, tās jaunā jaucējvērtība tiek saglabāta, izmantojot Argon2id algoritmu. Ja izmaiņas neizdodas saglabāt, tiek izvadīts EMSG_09.
+    + Ja ievadītie dati ir korekti, sistēma atjaunina lietotāja profila datus. Izvēlētās intereses un valodas tiek saglabātas tabulās lietotajs_interese un lietotajs_valoda: iepriekš saglabātās, bet vairs neizvēlētās tiek dzēstas, jaunās pievienotas. Ja tiek mainītas intereses, sistēma laukā intereses_atjauninatas saglabā izmaiņu datumu un laiku. Ja tiek mainīta parole, tās jaunā jaucējvērtība tiek saglabāta, izmantojot Argon2id algoritmu. Ja izmaiņas neizdodas saglabāt, tiek izvadīts EMSG_09.
     + Veiksmīgas saglabāšanas gadījumā lietotājs saņem apstiprinājuma paziņojumu SMSG_02.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -746,14 +746,14 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SM_01",
   [Verificēts lietotājs var aizpildīt MBTI personības tipa testu, kura rezultāts tiek saglabāts un pievienots viņa profilam.],
   [
-    MBTI jautājumu atbilžu masīvs (jautājuma ID, izvēlētais skaitlis no 1 līdz 5 Likerta skalā) – obligāti lauki
+    MBTI jautājumu atbilžu masīvs (jautājuma numurs no 1 līdz 20, sk. @pielikums-mbti; izvēlētais skaitlis no 1 līdz 5 Likerta skalā) – obligāti lauki
   ],
   [
     + Lietotājs atver MBTI testa sadaļu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Lietotājs secīgi atbild uz visiem jautājumiem.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
-    + Sistēma pārbauda, vai lietotājs ir sniedzis atbildes uz visiem testa jautājumiem. Ja kāda atbilde nav norādīta, tiek izvadīts EMSG_04. Pēc visu atbilžu saņemšanas sistēma aprēķina lietotāja MBTI personības tipu, saglabā rezultātu un testa izpildes datumu tabulā mbti_rezultats un piesaista rezultātu lietotāja profilam. Ja lietotājam rezultāts jau ir (tests izpildīts atkārtoti), sistēma to atjaunina.
+    + Sistēma pārbauda, vai lietotājs ir sniedzis atbildes uz visiem testa jautājumiem. Ja kāda atbilde nav norādīta, tiek izvadīts EMSG_04. Pēc visu atbilžu saņemšanas sistēma aprēķina lietotāja MBTI personības tipu pēc noteikumiem (sk. @pielikums-mbti), saglabā rezultātu un testa izpildes datumu tabulā mbti_rezultats un piesaista rezultātu lietotāja profilam. Ja lietotājam rezultāts jau ir (tests izpildīts atkārtoti), sistēma to atjaunina.
     + Lietotājs saņem paziņojumu SMSG_09.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
@@ -765,7 +765,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SM_02",
   [Verificēts lietotājs var meklēt citus platformas lietotājus, balstoties uz kopīgām interesēm un MBTI testa rezultātiem.],
   [
-    Meklējamās intereses – viena vai vairākas intereses no datubāzē glabātā interešu klasifikatora – neobligāts lauks\
+    Meklējamās intereses – viena vai vairākas intereses no datubāzē glabātā interešu klasifikatora (sk. @pielikums-intereses) – neobligāts lauks\
     Vecuma diapazons (min./maks.) – skaitļu lauki – neobligāti lauki\
     Meklēšanas rādiuss (km) – skaitļa lauks – neobligāts lauks\
     Dzimums – izvēles lauks – neobligāts lauks\
@@ -776,8 +776,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Lietotājs izvēlas vienu vai vairākas meklējamās intereses no tabulā interese glabātā interešu klasifikatora un pēc nepieciešamības norāda papildu meklēšanas filtrus.
     + Sistēma atlasa aktīvus verificētus lietotājus, kuri atbilst norādītajiem vecuma, dzimuma un meklēšanas rādiusa kritērijiem. Ja ir izvēlētas intereses, atlasītajam lietotājam jābūt vismaz vienai no izvēlētajām interesēm. Nenorādītie filtri netiek izmantoti atlasē. No rezultātiem tiek izslēgts pats meklēšanas veicējs un savstarpēji bloķētie lietotāji.
-    + Sistēma aprēķina kopējo saderības procentu, salīdzinot abu lietotāju MBTI personības tipus un profilā norādītās intereses. Par katru sakrītošo MBTI tipa pozīciju tiek piešķirti 15 procentpunkti. Ja lietotājiem ir vismaz divas kopīgas intereses, par katru kopīgo interesi tiek piešķirti 10 procentpunkti, nepārsniedzot 40 procentpunktus par interesēm. Maksimālais kopējais saderības rezultāts ir 100%. Ja kādam no lietotājiem nav MBTI testa rezultāta, pilnais saderības rezultāts netiek aprēķināts. //todo: japielabo sderibas fn
-    + Par saderīgiem tiek atlasīti tikai tie lietotāji, kuru kopējais saderības rādītājs sasniedz vismaz 50%. Aprēķinātie saderības rezultāti un aprēķina laiks tiek saglabāti tabulā saderiba. Ja attiecīgajam lietotāju pārim rezultāts jau eksistē, tas tiek atjaunināts.
+    + Katram atlasītajam lietotājam sistēma vispirms nolasa saglabāto rezultātu no tabulas saderiba. Ja rezultāta nav vai pēc pēdējā aprēķina (aprekina_laiks) kādam no abiem lietotājiem ir mainītas intereses vai MBTI testa rezultāts, sistēma aprēķina kopējo saderības procentu, salīdzinot abu lietotāju MBTI personības tipus un profilā norādītās intereses. Par katru sakrītošo MBTI tipa pozīciju tiek piešķirti 15 procentpunkti. Ja lietotājiem ir vismaz divas kopīgas intereses, par katru kopīgo interesi tiek piešķirti 10 procentpunkti, nepārsniedzot 40 procentpunktus par interesēm. Maksimālais kopējais saderības rezultāts ir 100%. Ja kādam no lietotājiem nav MBTI testa rezultāta, punkti par MBTI netiek piešķirti, un rezultātu veido tikai punkti par interesēm; ja nav arī kopīgu interešu, rezultāts ir 0%.
+    + Visi aprēķinātie saderības rezultāti un aprēķina laiks tiek saglabāti tabulā saderiba neatkarīgi no to lieluma; ja attiecīgajam lietotāju pārim rezultāts jau eksistē, tas tiek atjaunināts. Par saderīgiem tiek atlasīti tikai tie lietotāji, kuru kopējais saderības rādītājs sasniedz vismaz 50%.
     + Ja pēc norādītajām interesēm un MBTI kritērijiem nevienu lietotāju neatrod, sistēma parāda paziņojumu SMSG_10.
     + Ja rezultāti tiek atrasti, lietotāji tiek sakārtoti dilstošā secībā pēc saderības procenta un attēloti lietotāja saskarnē. //todo: tiebreaker
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -796,12 +796,12 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs izvēlas apskatīt saderību ar konkrētu lietotāju vai saderības pārskatu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Sistēma nolasa attiecīgā lietotāju pāra saderības rezultātu no tabulas saderiba. Ja rezultāts neeksistē vai pēc pēdējā aprēķina (aprekina_laiks) kādam no abiem lietotājiem ir mainītas intereses (tabulas lietotajs lauks intereses_atjauninatas) vai MBTI testa rezultāts (tabulas mbti_rezultats lauks izpildes_datums) ir saglabāts vai atjaunināts, sistēma veic saderības aprēķinu atbilstoši funkcijā SM_02 definētajam algoritmam un saglabā vai atjaunina rezultātu datubāzē. Ja kādam lietotājam nav MBTI testa rezultāta, sistēma norāda, ka pilnais saderības rezultāts nav pieejams.
+    + Sistēma nolasa attiecīgā lietotāju pāra saderības rezultātu no tabulas saderiba. Ja rezultāts neeksistē vai pēc pēdējā aprēķina (aprekina_laiks) kādam no abiem lietotājiem ir mainītas intereses (tabulas lietotajs lauks intereses_atjauninatas) vai MBTI testa rezultāts (tabulas mbti_rezultats lauks izpildes_datums) ir saglabāts vai atjaunināts, sistēma veic saderības aprēķinu atbilstoši funkcijā SM_02 definētajam algoritmam un saglabā vai atjaunina rezultātu datubāzē, arī tad, ja kādam lietotājam nav MBTI testa rezultāta (tad rezultātu veido tikai punkti par interesēm).
     + Sistēma attēlo rezultātu vizuālā pārskatā (saderības %, kopīgās intereses un MBTI tipu aprakstu).
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Lietotāju savstarpējās saderības procents, kopīgās intereses un MBTI personības tipu apraksti vai informācija par rezultāta nepieejamību. Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_16]
+  [Lietotāju savstarpējās saderības procents, kopīgās intereses un MBTI personības tipu apraksti. Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_16]
 ) <FT_15>
 
 #function-table(
@@ -816,7 +816,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Lietotājs atver vietējo cilvēku meklēšanas sadaļu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Lietotājs norāda valsti un pilsētu, kurā vēlas atrast vietējos iedzīvotājus, un pēc nepieciešamības izvēlas intereses no interešu klasifikatora. Ja obligātie lauki nav aizpildīti, tiek izvadīts EMSG_04.
-    + Sistēma atlasa aktīvus verificētus lietotājus pēc viņu profilā norādītās valsts un pilsētas, kā arī pēc interesēm, ja tās ir izvēlētas. Atlasītajiem lietotājiem, kuriem pieejams MBTI testa rezultāts, tiek aprēķināts saderības procents atbilstoši funkcijā SM_02 definētajam algoritmam.
+    + Sistēma atlasa aktīvus verificētus lietotājus pēc viņu profilā norādītās valsts un pilsētas, kā arī pēc interesēm, ja tās ir izvēlētas. Katram atlasītajam lietotājam saderības procents tiek iegūts tāpat kā funkcijā SM_02: tiek nolasīts saglabātais rezultāts vai, ja tā nav vai tas ir novecojis, aprēķināts atbilstoši SM_02 algoritmam un saglabāts tabulā saderiba. Ja kādam lietotājam nav MBTI testa rezultāta, rezultātu veido tikai punkti par interesēm.
     + Ja pēc norādītajiem kritērijiem lietotāji netiek atrasti, tiek parādīts paziņojums SMSG_10.
     + Veiksmīgas meklēšanas gadījumā tiek attēlots atbilstošo lietotāju saraksts turpmākai saziņai.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -973,7 +973,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Lietotājs atver saraksti ar izvēlēto lietotāju, ievada tekstu un/vai pievieno failu un nospiež pogu "Sūtīt".
     + Sistēma pārbauda, vai ziņas teksts vai pielikums ir pievienots. Ja ziņai nav satura, tiek izvadīts EMSG_04. Ja ziņas teksts pārsniedz 1000 rakstzīmes, tiek izvadīts EMSG_27. Sistēma pārbauda, vai sūtītājs nav bloķēts saņēmēja čatā. Ja sūtītājs ir bloķēts, ziņas nosūtīšana tiek pārtraukta un tiek izvadīts EMSG_19.
     + Sistēma pārbauda, vai starp sūtītāju un saņēmēju jau eksistē saruna. Ja saruna neeksistē, sistēma izveido ierakstu tabulā saruna. Ziņa tiek saglabāta tabulā zina un piesaistīta attiecīgajai sarunai.
-    + Sistēma pārbauda saņēmēja privātuma iestatījumus: ja saņēmējs ir iestatījis saņemt ziņas no neverificētiem lietotājiem bez notifikācijas un sūtītājs ir neverificēts (PRL), ziņa tiek nogādāta saņēmēja atsevišķajā ziņu sadaļā un push paziņojums netiek nosūtīts. Pretējā gadījumā sistēma izsauc CH_04, nododot saņēmēja ID un sūtītāja lietotājvārdu, un saņēmējam tiek nosūtīts paziņojums SMSG_16.
+    + Sistēma pārbauda saņēmēja privātuma iestatījumus: ja saņēmējs ir iestatījis saņemt ziņas no neverificētiem lietotājiem bez notifikācijas un sūtītājs ir neverificēts (PRL), ziņa tiek nogādāta saņēmēja atsevišķajā ziņu sadaļā un push paziņojums netiek nosūtīts. Ja saruna tiek izveidota šīs ziņas dēļ, tās laukam sadala tiek piešķirta vērtība 1 (ziņas no neverificētiem lietotājiem), citādi 0 (galvenā sadaļa). Pretējā gadījumā sistēma izsauc CH_04, nododot saņēmēja ID un sūtītāja lietotājvārdu, un saņēmējam tiek nosūtīts paziņojums SMSG_16.
     + Ja radusies kļūda ziņas apstrādē vai nosūtīšanā, tiek izvadīts paziņojums EMSG_19.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -989,7 +989,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     Sarunas ID – int – obligāts lauks (tiek iegūts automātiski, izvēloties konkrētu sarunu).
   ],
   [
-    + Lietotājs atver ziņu / čata sadaļu un izvēlas konkrētu saraksti.
+    + Lietotājs atver ziņu / čata sadaļu, kurā sarunas ir sadalītas pēc lauka sadala, un izvēlas konkrētu saraksti.
     + Sistēma pārbauda, vai lietotājs ir izvēlētās sarunas dalībnieks. Ja lietotājam ir piekļuve sarunai, sistēma nolasa sarakstes datus no datubāzes un attēlo tos lietotāja saskarnē. Pretējā gadījumā piekļuve sarunai tiek liegta.
     + Lietotāja saņemtajām un atvērtajām ziņām datubāzē tiek atjaunināts piegādes statuss uz „Izlasīta”.
     + Ja ziņas neizdodas ielādēt, tiek attēlots paziņojums EMSG_18.
@@ -1761,25 +1761,65 @@ Sadaļā "Privacy and security" ir slēdži "Messages from other travelers" un "
 
 #bibliography-here()
 
-//= Pielikumi
-// #appendix(
-//   caption: "Appendix table",
-//   label: <table-1>,
-// )[
-//   #table(
-//     columns: (1fr, 2fr),
-//     table.header([Foto], [Bar]),
-//     lorem(10), lorem(20),
-//   )
-// ]
+= Pielikumi
 
+@pielikums-mbti satur 20 apgalvojumus, ar kuriem lietotājs izpilda MBTI personības tipa testu (funkcija SM_01). Katram apgalvojumam lietotājs izvēlas skaitli no 1 (pilnīgi nepiekrītu) līdz 5 (pilnīgi piekrītu). Apgalvojumi ir sadalīti četrās grupās, katra grupa nosaka vienu MBTI dimensiju: E vai I (enerģijas avots), S vai N (informācijas uztvere), T vai F (lēmumu pieņemšana), J vai P (dzīves organizēšana).
 
-// #figure(
-//   kind: "appendix",
-//   caption: "Another table",
-//   table(
-//     columns: (1fr, 2fr),
-//     table.header([Foto], [Bar]),
-//     lorem(10), lorem(20),
-//   ),
-// )
+Rezultātu nosaka šādi. Katram apgalvojumam tabulā norādīts burts, par kuru tas liecina, ja lietotājs tam piekrīt. Apgalvojumiem ar punktu aprēķinu "atbilde" punkti ir izvēlētais skaitlis, bet apgalvojumiem ar aprēķinu "6 – atbilde" punkti ir 6 mīnus izvēlētais skaitlis, lai augstāks punktu skaits visās grupās nozīmētu to pašu pirmo burtu (E, S, T, J). Katras grupas piecu apgalvojumu punktus saskaita; summa ir no 5 līdz 25. Ja summa ir 16 vai vairāk, dimensijai piešķir pirmo burtu (E, S, T vai J), bet, ja 15 vai mazāk, otro burtu (I, N, F vai P); summa 15 ir vidusvērtība, un to piešķir otrajam burtam. Četru dimensiju burti kopā veido MBTI tipu, piemēram, INFP. Šis ir vienkāršots paštests, kas tikai tuvina oficiālo MBTI novērtējumu.
+
+#appendix(
+  caption: "MBTI testa apgalvojumi un punktu aprēķins",
+  label: <pielikums-mbti>,
+)[
+  #table(
+    columns: (auto, 1fr, auto, auto),
+    inset: 5pt,
+    table.header([*Nr.*], [*Apgalvojums*], [*Burts*], [*Punkti*]),
+    table.cell(colspan: 4, fill: luma(235))[*1. grupa: Kur tu gūsti enerģiju?*],
+    [1.], [Ballītēs es viegli uzsāku sarunu ar svešiniekiem.], [E], [atbilde],
+    [2.], [Pēc dienas starp cilvēkiem es jūtos enerģijas pilns.], [E], [atbilde],
+    [3.], [Ceļojumā man patīk iepazīties ar jauniem cilvēkiem.], [E], [atbilde],
+    [4.], [Brīvu vakaru es labprātāk pavadu vienatnē.], [I], [6 – atbilde],
+    [5.], [Lielā kompānijā es vairāk klausos nekā runāju.], [I], [6 – atbilde],
+    table.cell(colspan: 4, fill: luma(235))[*2. grupa: Kā tu uztver informāciju?*],
+    [6.], [Es pievēršu uzmanību detaļām un konkrētiem faktiem.], [S], [atbilde],
+    [7.], [Es uzticos pārbaudītiem risinājumiem.], [S], [atbilde],
+    [8.], [Pirms ceļojuma man svarīga ir praktiska informācija: cenas, transports, laiki.], [S], [atbilde],
+    [9.], [Es bieži domāju par nākotnes iespējām un jaunām idejām.], [N], [6 – atbilde],
+    [10.], [Mani vairāk interesē vietas atmosfēra un stāsts nekā fakti par to.], [N], [6 – atbilde],
+    table.cell(colspan: 4, fill: luma(235))[*3. grupa: Kā tu pieņem lēmumus?*],
+    [11.], [Pieņemot lēmumu, es galvenokārt paļaujos uz loģiku.], [T], [atbilde],
+    [12.], [Es dodu priekšroku godīgai kritikai, pat ja tā ir nepatīkama.], [T], [atbilde],
+    [13.], [Strīdā man svarīgāk ir noskaidrot, kam ir taisnība.], [T], [atbilde],
+    [14.], [Es vispirms domāju, kā mans lēmums ietekmēs citu jūtas.], [F], [6 – atbilde],
+    [15.], [Es viegli sajūtu, kā jūtas cilvēki man apkārt.], [F], [6 – atbilde],
+    table.cell(colspan: 4, fill: luma(235))[*4. grupa: Kā tu organizē dzīvi?*],
+    [16.], [Es ceļojumu saplānoju jau iepriekš.], [J], [atbilde],
+    [17.], [Man patīk veidot uzdevumu sarakstus un tos izpildīt.], [J], [atbilde],
+    [18.], [Es darbus pabeidzu laikus, negaidot pēdējo brīdi.], [J], [atbilde],
+    [19.], [Man patīk mainīt plānus atkarībā no noskaņojuma.], [P], [6 – atbilde],
+    [20.], [Es labprāt atstāju vietu spontāniem piedzīvojumiem.], [P], [6 – atbilde],
+  )
+]
+
+@pielikums-intereses satur interešu klasifikatoru, kas sākotnēji tiek ierakstīts tabulā interese. Katra rinda ir viena interešu kategorija (tabulas lauks kategorija) ar tajā ietilpstošajām interesēm (lauks nosaukums). No šī saraksta lietotājs izvēlas intereses profilā (funkcija LM_03) un meklēšanas filtros (funkcijas SM_02, SM_04).
+
+#appendix(
+  caption: "Interešu klasifikators",
+  label: <pielikums-intereses>,
+)[
+  #table(
+    columns: (auto, 1fr),
+    inset: 5pt,
+    table.header([*Kategorija*], [*Intereses*]),
+    [Sports], [Futbols, basketbols, volejbols, teniss, peldēšana, skriešana, riteņbraukšana, fitness, joga, slēpošana],
+    [Aktīvā atpūta], [Pārgājieni, kempings, kāpšana, sērfošana, niršana, laivošana, makšķerēšana],
+    [Māksla un kultūra], [Lasīšana, rakstīšana, zīmēšana, fotografēšana, muzeji, teātris, vēsture, arhitektūra],
+    [Mūzika un dejas], [Koncerti, festivāli, dziedāšana, instrumentu spēle, dejošana],
+    [Izklaide], [Filmas, seriāli, galda spēles, videospēles, karaoke, stand-up],
+    [Ēdiens un dzērieni], [Ēst gatavošana, cepšana, vietējā virtuve, kafejnīcas, vīna degustācijas],
+    [Ceļošana], [Pilsētu apskate, daba, pludmales, kalni, ceļojumi ar auto, ceļošana ar mugursomu],
+    [Mācīšanās], [Svešvalodas, zinātne, tehnoloģijas, programmēšana, uzņēmējdarbība],
+    [Dzīvesstils], [Mode, skaistumkopšana, meditācija, brīvprātīgais darbs, dārzkopība, mājdzīvnieki],
+  )
+]

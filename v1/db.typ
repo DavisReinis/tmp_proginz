@@ -61,8 +61,8 @@
   ),
   (
     t: "interese",
-    purpose: "satur interešu sarakstu, no kura lietotāji izvēlas savas intereses (LM_03)",
-    fn: (C: NP, R: "LM_03, SM_02", U: NP, D: NP),
+    purpose: "satur interešu sarakstu (klasifikatoru), no kura lietotāji izvēlas savas intereses (LM_03) un kuru izmanto lietotāju meklēšanā un saderības pārskatā (SM_02, SM_03, SM_04, SP_07)",
+    fn: (C: NP, R: "LM_03, SM_02, SM_03, SM_04, SP_07", U: NP, D: NP),
     cols: (
       (n: "interese_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls intereses identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "nosaukums", pg: "VARCHAR(60)", nn: true, d: "Intereses nosaukums."),
@@ -72,7 +72,7 @@
   (
     t: "lietotajs_interese",
     purpose: "saista lietotājus ar viņu izvēlētajām interesēm (attiecība „norāda”, m:n)",
-    fn: (C: "LM_03", R: "SM_02, SM_03", U: NP, D: "LM_03"),
+    fn: (C: "LM_03", R: "LM_03, SM_02, SM_03, SM_04, SP_07, MP_02", U: NP, D: "LM_03"),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kas norāda interesi."),
       (n: "interese_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("interese", "interese_id"), del: "CASCADE", d: "Norādītā interese."),
@@ -80,8 +80,8 @@
   ),
   (
     t: "valoda",
-    purpose: "satur valodu sarakstu, no kura lietotāji izvēlas valodas, kurās runā (LM_03)",
-    fn: (C: NP, R: "LM_03", U: NP, D: NP),
+    purpose: "satur valodu sarakstu, no kura lietotāji izvēlas valodas, kurās runā (LM_03), un kuru izmanto cita lietotāja profila skatā (SP_07)",
+    fn: (C: NP, R: "LM_03, SP_07", U: NP, D: NP),
     cols: (
       (n: "valoda_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls valodas identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "nosaukums", pg: "VARCHAR(60)", nn: true, d: "Valodas nosaukums."),
@@ -91,7 +91,7 @@
   (
     t: "lietotajs_valoda",
     purpose: "saista lietotājus ar valodām, kurās viņi runā (attiecība „runā”, m:n)",
-    fn: (C: "LM_03", R: NP, U: NP, D: "LM_03"),
+    fn: (C: "LM_03", R: "LM_03, SP_07", U: NP, D: "LM_03"),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kas runā valodā."),
       (n: "valoda_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("valoda", "valoda_id"), del: "CASCADE", d: "Valoda, kurā lietotājs runā."),
@@ -99,20 +99,20 @@
   ),
   (
     t: "saderiba",
-    purpose: "satur aprēķinātos saderības rezultātus starp diviem lietotājiem. Ieraksts rodas, sistēmai aprēķinot saderību (SM_02, SM_03)",
-    fn: (C: "SM_02, SM_03", R: "SM_02, SM_03", U: "SM_02, SM_03", D: NP),
+    purpose: "satur aprēķinātos saderības rezultātus starp diviem lietotājiem. Ieraksts rodas, sistēmai aprēķinot saderību (SM_02, SM_03, SM_04). Katram lietotāju pārim (vērtētājs, vērtētais) ir ne vairāk kā viens ieraksts, ko atkārtots aprēķins atjaunina",
+    fn: (C: "SM_02, SM_03, SM_04", R: "SM_02, SM_03, SM_04", U: "SM_02, SM_03, SM_04", D: NP),
     cols: (
       (n: "saderibas_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls saderības identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "vertetaja_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kam saderība tiek aprēķināta (attiecība „vērtē”)."),
       (n: "vertetais_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, ar kuru saderība tiek aprēķināta (attiecība „tiek vērtēts”)."),
-      (n: "rezultats", pg: "SMALLINT", nn: true, d: "Saderības rezultāts procentos (0–100)."),
+      (n: "rezultats", pg: "SMALLINT", nn: true, d: "Saderības rezultāts procentos (0–100). Ja kādam lietotājam nav MBTI testa rezultāta, to veido tikai punkti par interesēm."),
       (n: "aprekina_laiks", pg: "TIMESTAMP", nn: true, d: "Rezultāta aprēķina datums un laiks."),
     ),
   ),
   (
     t: "saruna",
     purpose: "satur lietotāju sarunas. Ieraksts rodas, lietotājam nosūtot pirmo ziņu citam lietotājam (CH_01)",
-    fn: (C: "CH_01", R: "CH_02", U: NP, D: NP),
+    fn: (C: "CH_01", R: "CH_01, CH_02", U: NP, D: NP),
     cols: (
       (n: "sarunas_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls sarunas identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "uzsaceja_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kas sarunu uzsācis (attiecība „uzsāk”)."),
@@ -124,7 +124,7 @@
   (
     t: "zina",
     purpose: "satur sarunu ziņas. Ieraksts rodas, lietotājam nosūtot ziņu (CH_01)",
-    fn: (C: "CH_01", R: "CH_02", U: "CH_02 (piegādes statuss)", D: NP),
+    fn: (C: "CH_01", R: "CH_02", U: "CH_02", D: NP),
     cols: (
       (n: "zinas_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls ziņas identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "sarunas_id", pg: "INTEGER", nn: true, key: "FK", ref: ("saruna", "sarunas_id"), del: "CASCADE", d: "Saruna, kurai ziņa pieder (attiecība „satur”)."),
@@ -194,7 +194,7 @@
   (
     t: "seko",
     purpose: "saglabā, kuri lietotāji seko kuriem lietotājiem (attiecība „seko”, m:n). Ieraksti rodas, lietotājam uzsākot sekošanu (SP_06)",
-    fn: (C: "SP_06", R: NP, U: NP, D: NP),
+    fn: (C: "SP_06", R: "SP_01, SP_02, SP_06, SP_07", U: NP, D: NP),
     cols: (
       (n: "sekotaja_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kas seko."),
       (n: "sekojama_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kuram seko."),
@@ -203,7 +203,7 @@
   (
     t: "blokesana",
     purpose: "saglabā, kuri lietotāji ir bloķējuši kuru lietotāju čatā (attiecība „bloķē čatā”, m:n). Ieraksti rodas, lietotājam bloķējot citu lietotāju (CH_03)",
-    fn: (C: "CH_03", R: "CH_01", U: NP, D: NP),
+    fn: (C: "CH_03", R: "CH_01, CH_03, SM_02, MP_02", U: NP, D: NP),
     cols: (
       (n: "bloketaja_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kas veic bloķēšanu."),
       (n: "bloketa_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kuru bloķē."),

@@ -28,6 +28,13 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 - [ ] **Ziņojumapmaiņu moduļa DPD2:** `CH_04` raksta "Paziņojuma vēstures ierakstu", bet paziņojumu vēsture netiek glabāta.
 - [ ] **Lietotāju moduļa DPD2:** `LM_05`–`LM_07` saglabā vai dzēš push žetonu, bet diagrammā tas nav parādīts.
 - [ ] **MBTI rezultātu plūsmas:** `SM_04` un `SP_07` nolasa MBTI rezultātu, bet saderības un sociālo plūsmu DPD2 (un 1. līmeņa DPD sociālo plūsmu modulim) šādas plūsmas nav.
+- [ ] **Saderības DPD2:** `SM_03` saglabā pārrēķināto saderību, bet diagrammā nav bultas uz "Saderības dati".
+- [ ] **Saderības DPD2:** `SM_04` tagad arī nolasa un saglabā saderības rezultātus, bet diagrammā to nav.
+- [ ] **Saderības kārtošana:** vienādu procentu gadījumā nav noteikta secība (`//todo: tiebreaker` `SM_02`).
+- [ ] **Interešu un valodu nolasīšana DPD2:** `LM_03`, `SM_02`, `SM_04`, `SP_07` nolasa interešu un valodu sarakstus, bet bultu nav.
+- [ ] **Čata DPD2:** `CH_02` atjaunina piegādes statusu, bet diagrammā ir tikai lasīšana.
+- [ ] **Sociālo plūsmu DPD2:** `SP_01` un `SP_06` lasa sekošanas saites, bet bultu nav.
+- [ ] **Bloķēto saraksts DPD2:** `SM_02` un `MP_02` lasa čata bloķēšanas sarakstu, bet bultu nav.
 - [ ] **Kartes moduļa DPD2:** `MP_01` saglabā lietotāja koordinātas, bet diagrammā nav plūsmas uz "Lietotāju dati".
 
 
@@ -39,6 +46,8 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 
 - [ ] **Deaktivizācijas termiņa beigas:** statusu atjauno tikai `LM_05` un `LM_06` pieslēdzoties. Līdz tam lietotājs netiek rādīts meklēšanā un kartē.
 - [ ] **Bloķēta lietotāja saturs:** nav aprakstīts, vai tā ieraksti, tikšanās un grupas paliek redzamas.
+- [ ] **Sevis bloķēšana un sekošana:** `CH_03` un `SP_06` nepārbauda, vai lietotājs nebloķē vai neseko pats sev.
+- [ ] **Lietotnes valoda:** 2.3.2. prasa četras lietotnes valodas, bet to izvēle nekur netiek glabāta.
 - [ ] **Brīdinājumi:** tos nosūta tikai kā push paziņojumu. Ja lietotājs push paziņojumus ir izslēdzis, par brīdinājumu viņš neuzzina.
 - [ ] **Ziņojumi par komentāriem:** par komentāru var ziņot, bet `MD_03` komentārus neparāda.
 - [ ] **`db.typ` funkciju saraksti (C/R/U/D):** daudz kļūdu, jāpārbauda tabula pa tabulai. Piemēri:
@@ -50,7 +59,6 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 
 ## Atliktie lielie darbi
 
-- [ ] **Saderības aprēķins (`SM_02`):** kārtošana vienādu procentu gadījumā un lietotāji bez MBTI testa. Nav prioritāte.
 
 ## Jāzina
 
