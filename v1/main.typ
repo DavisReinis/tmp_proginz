@@ -1716,7 +1716,7 @@ Interaktīvās kartes skatā tiek realizētas funkcijas MP_01 "Apskatīt interak
 #figure( image("assets/skati/extr/skats_3_3_14_1.png", width: skats_w), caption: [Interaktīvās kartes skats], )
 
 === Tikšanās izveides skats
-Tikšanās izveides skatā tiek realizēta funkcija ET_01 "Izveidot tikšanos vai aktivitāti". Lietotājs aizpilda laukus "Title", "Description", "Category", "Date" un "Time", kā arī neobligāto lauku "Maximum participants". Skatā norādīts, ka tikšanās notiek publiskā vietā un tajā var piedalīties tikai verificēti lietotāji. Poga "Create" saglabā tikšanos datu bāzē un parāda paziņojumu SMSG_24.
+Tikšanās izveides skatā tiek realizēta funkcija ET_01 "Izveidot tikšanos vai aktivitāti". Lietotājs aizpilda laukus "Title", "Description", "Category", "Date", "Time" un "Location", kā arī neobligāto lauku "Maximum participants". Skatā norādīts, ka tikšanās notiek publiskā vietā un tajā var piedalīties tikai verificēti lietotāji. Poga "Create" saglabā tikšanos datu bāzē un parāda paziņojumu SMSG_24.
 
 #figure( image("assets/skati/extr/skats_3_3_15_1.png", width: skats_w), caption: [Tikšanās izveides skats], )
 
@@ -1756,7 +1756,7 @@ Mans profils skats ir lietotāja personīgā profila galvenais skats. Tajā tiek
 #figure( image("assets/skati/extr/skats_3_3_27_1.png", width: skats_w), caption: [Mans profils skats], )
 
 === Iestatījumu skats
-Sadaļā "Privacy and security" ir slēdži "Messages from other travelers" un "Push notifications", ar kuriem lietotājs nosaka ziņu un paziņojumu saņemšanas preferences. Poga "Save privacy settings" realizē funkciju LM_09 "Mainīt privātuma iestatījumus" un parāda SMSG_08. Pogas "Verify account" un "Travel personality test" atver verifikācijas un MBTI testa skatu, poga "Log out" realizē funkciju LM_07 "Atslēgties", bet poga "Delete account" realizē funkciju LM_04 "Dzēst profilu". Pēc tās tiek parādīts apstiprinājuma dialogs (SMSG_03), un pēc apstiprināšanas profils un ar to saistītie dati tiek dzēsti vai anonimizēti un tiek parādīts SMSG_04.
+Sadaļā "Privacy and security" ir slēdži "Messages from other travelers", "Push notifications" un "Show my location on map", ar kuriem lietotājs nosaka ziņu un paziņojumu saņemšanas preferences un to, vai citi redz viņa atrašanās vietu kartē. Poga "Save privacy settings" realizē funkciju LM_09 "Mainīt privātuma iestatījumus" un parāda SMSG_08. Pogas "Verify account" un "Travel personality test" atver verifikācijas un MBTI testa skatu, poga "Log out" realizē funkciju LM_07 "Atslēgties", bet poga "Delete account" realizē funkciju LM_04 "Dzēst profilu". Pēc tās tiek parādīts apstiprinājuma dialogs (SMSG_03), un pēc apstiprināšanas profils un ar to saistītie dati tiek dzēsti vai anonimizēti un tiek parādīts SMSG_04.
 
 #figure( image("assets/skati/extr/skats_3_3_30_1.png", width: skats_w), caption: [Iestatījumu skats], )
 
