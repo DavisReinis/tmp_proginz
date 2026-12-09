@@ -14,7 +14,7 @@
   (
     t: "lietotajs",
     purpose: "satur visu reģistrēto lietotāju, virslietotāju un administratoru datus. Ieraksts rodas, lietotājam reģistrējoties (LM_01, LM_02) vai administratoram izveidojot virslietotāja kontu (AM_01)",
-    fn: (C: "LM_01, LM_02, AM_01", R: "IN_02, LM_01, LM_02, LM_03, LM_05, LM_06, LM_09, SM_02, SM_03, SM_04, SP_07, CH_01, CH_04, MP_01, MP_02, MD_03, MD_05, MD_06, MD_07, MD_08, MD_09, AM_01, AM_02, AM_04, AM_05", U: "LM_03, LM_05, LM_06, LM_07, LM_08, LM_09, MP_01, MD_06, MD_07, MD_08, MD_09, AM_02, AM_04", D: "LM_04, AM_05"),
+    fn: (C: "LM_01, LM_02, AM_01", R: "IN_02, LM_01, LM_02, LM_03, LM_05, LM_06, LM_09, SM_02, SM_03, SM_04, SP_06, SP_07, CH_01, CH_03, CH_04, MP_01, MP_02, MD_03, MD_05, MD_06, MD_07, MD_08, MD_09, AM_01, AM_02, AM_03, AM_04, AM_05", U: "LM_03, LM_05, LM_06, LM_07, LM_08, LM_09, MP_01, MD_06, MD_07, MD_08, MD_09, AM_02, AM_04", D: "LM_04, AM_05"),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls lietotāja identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "lietotajvards", pg: "VARCHAR(40)", nn: true, d: "Lietotāja izvēlētais lietotājvārds. Vērtībai jābūt unikālai."),
