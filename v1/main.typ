@@ -443,11 +443,12 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
     [EMSG_24], [LM_06], [Lietotāja konts nav atrasts.],
     [EMSG_25], [ET_01, ET_03, AM_02], [Ievadītie datumi nav korekti.],
     [EMSG_26], [MD_02, MD_03, MD_04, MD_05, MD_06, MD_07, MD_08, MD_09, MD_10, AM_01, AM_02, AM_03, AM_04, AM_05],[Jums nav nepieciešamo piekļuves tiesību.],
-    [EMSG_27], [SP_02, SP_03, SP_05, CH_01], [Ievadītā teksta garums pārsniedz atļauto.],
+    [EMSG_27], [LM_01, LM_02, LM_03, SP_02, SP_03, SP_05, CH_01, ET_01, ET_03, MD_01, MD_04, MD_05, MD_06, MD_07, MD_08, MD_09, MD_10, AM_01, AM_04, AM_05], [Ievadītā teksta garums pārsniedz atļauto.],
     [EMSG_28], [ET_02, ET_04], [Jūs jau esat pieteicies šim notikumam vai grupai.],
     [EMSG_29], [MD_09], [Konts nav bloķēts vai deaktivizēts.],
     [EMSG_30], [MD_10], [Šis ziņojums jau ir izskatīts.],
     [EMSG_31], [MD_07], [Konts ir bloķēts, tāpēc to nevar deaktivizēt uz laiku.],
+    [EMSG_32], [LM_01, LM_03, AM_01, ET_01, ET_03, MD_07], [Ievadītā vērtība nav korekta.],
   ),
 ) <system-messages>
 
@@ -492,26 +493,26 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "LM_01",
   [Vieslietotājs var izveidot jaunu lietotāja profilu sistēmā.],
   [
-    Lietotāja ID - int - obligāts lauks (automātiski ģenerē sistēma) \
-    Reģistrācijas datums – datums/laiks – obligāts lauks (automātiski piešķir sistēma) \
-    Lietotājvārds - teksta lauks - obligāts lauks \
-    E-pasts - teksta lauks - obligāts lauks \
-    Parole - teksta lauks - obligāts lauks \
-    Piekrišana lietošanas noteikumiem un GDPR - izvēles rūtiņa - obligāts lauks \
-    Profila apraksts - teksta lauks (līdz 500 rakstzīmēm) - neobligāts lauks \
-    Atrašanās vieta (platums un garums) - izvēle kartē - neobligāts lauks \
+    Lietotāja ID - vesels skaitlis - obligāts lauks (automātiski ģenerē sistēma) \
+    Reģistrācijas datums - datums un laiks - obligāts lauks (automātiski piešķir sistēma) \
+    Lietotājvārds - teksts (līdz 40 rakstzīmēm, unikāls) - obligāts lauks \
+    E-pasts - teksts (līdz 140 rakstzīmēm, unikāls) - obligāts lauks \
+    Parole - teksts (vismaz 12 rakstzīmes, ar lielo burtu, mazo burtu, ciparu un simbolu) - obligāts lauks \
+    Piekrišana lietošanas noteikumiem un GDPR - loģiskā vērtība (izvēles rūtiņa) - obligāts lauks \
+    Profila apraksts - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Atrašanās vieta - platums (decimālskaitlis no -90 līdz 90) un garums (decimālskaitlis no -180 līdz 180), izvēle kartē - neobligāts lauks \
     Dzimšanas datums - datums - neobligāts lauks \
-    Dzimums - izvēles lauks - neobligāts lauks
+    Dzimums - izvēle no saraksta (sieviete, vīrietis) - neobligāts lauks
   ],
   [
-    + Tiek validēti lietotāja ievadītie dati. Ja kāds no lietotāja aizpildāmajiem obligātajiem laukiem nav aizpildīts, tiek parādīts kļūdas paziņojums EMSG_04.
+    + Tiek validēti lietotāja ievadītie dati. Ja kāds no lietotāja aizpildāmajiem obligātajiem laukiem nav aizpildīts, tiek parādīts kļūdas paziņojums EMSG_04. Ja kāda lauka garums pārsniedz atļauto (lietotājvārds - 40, e-pasts - 140, profila apraksts - 500 rakstzīmes), tiek parādīts EMSG_27. Ja e-pasta adrese neatbilst e-pasta formātam, tiek parādīts EMSG_32.
     + Ja nav atzīmēta piekrišana lietošanas noteikumiem un GDPR, tiek parādīts paziņojums EMSG_07.
     + Tiek pārbaudīta paroles atbilstība minimālajām drošības prasībām. Ja neatbilst, tiek izvadīta kļūda EMSG_06.
     + Sistēma pārbauda e-pasta adreses un lietotājvārda unikālumu datubāzē. Ja konts ar norādīto e-pasta adresi jau eksistē, tiek izvadīts EMSG_05. Ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23.
     + Ja kļūdu nav, sistēma automātiski ģenerē lietotāja ID un piešķir reģistrācijas datumu. Konta statuss tiek iestatīts uz 1 (aktīvs), loma uz 0 (parasts reģistrēts lietotājs), verifikācijas statuss uz 0 (nav verificēts) un autentifikācijas veids uz 0 (e-pasts un parole). Push paziņojumu saņemšana tiek ieslēgta, bet neverificētu lietotāju paziņojumu klusināšana un atrašanās vietas redzamība citiem lietotājiem tiek izslēgta. Neaizpildītie neobligātie lauki tiek saglabāti ar NULL vērtību. Parole tiek saglabāta jaucējvērtības veidā, izmantojot Argon2id algoritmu. Profils tiek saglabāts datubāzē, un lietotājs saņem paziņojumu SMSG_01.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
-  [Paziņojumi: SMSG_01; Kļūdas: EMSG_01, EMSG_02, EMSG_04, EMSG_05, EMSG_06, EMSG_07, EMSG_23],
+  [Paziņojumi: SMSG_01; Kļūdas: EMSG_01, EMSG_02, EMSG_04, EMSG_05, EMSG_06, EMSG_07, EMSG_23, EMSG_27, EMSG_32],
 ) <FT_1> //Tabulas id arī obligāti jāinkrementē. Next būs FT_2, utt.
 
 #function-table(
@@ -519,19 +520,19 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "LM_02",
   [Vieslietotājs var reģistrēties un izveidot profilu, izmantojot ārējos autorizācijas pakalpojumus.],
   [
-    Ārējā autentifikācijas pakalpojuma dati (unikālais konta identifikators, e-pasts un pieejamie profila dati)\
-    Lietotājvārds – teksta lauks – obligāts lauks\
-    Piekrišana lietošanas noteikumiem un GDPR – izvēles rūtiņa – obligāts lauks
+    Ārējā autentifikācijas pakalpojuma dati - unikālais konta identifikators (teksts, līdz 255 rakstzīmēm) un e-pasts (teksts, līdz 140 rakstzīmēm) - obligāti lauki (tiek iegūti automātiski no ārējā pakalpojuma) \
+    Lietotājvārds - teksts (līdz 40 rakstzīmēm, unikāls) - obligāts lauks \
+    Piekrišana lietošanas noteikumiem un GDPR - loģiskā vērtība (izvēles rūtiņa) - obligāts lauks
   ],
   [
     + Lietotājs izvēlas reģistrēties ar ārējo pakalpojumu (piem., Google vai Apple) un apstiprina piekļuvi ārējā pakalpojumā.
     + Ja lietotājs neapstiprina noteikumus vai GDPR regulu, tiek parādīts kļūdas paziņojums EMSG_07.
     + Ja autentifikācija ar ārējo pakalpojumu nav veiksmīga, tiek parādīta kļūda EMSG_08.
-    + Pēc veiksmīgas autentifikācijas lietotājs norāda vēlamo lietotājvārdu. Sistēma pārbauda, vai obligātie lauki ir aizpildīti, un pārbauda e-pasta adreses un lietotājvārda unikālumu. Ja obligātie lauki nav aizpildīti, tiek izvadīts EMSG_04. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23.
+    + Pēc veiksmīgas autentifikācijas lietotājs norāda vēlamo lietotājvārdu. Sistēma pārbauda, vai obligātie lauki ir aizpildīti, un pārbauda e-pasta adreses un lietotājvārda unikālumu. Ja obligātie lauki nav aizpildīti, tiek izvadīts EMSG_04. Ja lietotājvārds pārsniedz 40 rakstzīmes, tiek izvadīts EMSG_27. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23.
     + Ja kļūdu nav, sistēma ģenerē lietotāja ID, piešķir reģistrācijas datumu un saglabā ārējā pakalpojuma konta identifikatoru. Konta statuss tiek iestatīts uz 1 (aktīvs), loma uz 0 (parasts reģistrēts lietotājs), verifikācijas statuss uz 0 (nav verificēts) un autentifikācijas veids uz 1 (Google) vai 2 (Apple). Paroles jaucējvērtībai tiek piešķirta NULL vērtība. Push paziņojumu saņemšana tiek ieslēgta, bet neverificētu lietotāju paziņojumu klusināšana un atrašanās vietas redzamība citiem lietotājiem tiek izslēgta. Profils tiek saglabāts datubāzē, un tiek parādīts paziņojums SMSG_01.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
-  [Paziņojumi: SMSG_01; Kļūdas: EMSG_01, EMSG_02, EMSG_04, EMSG_05, EMSG_07, EMSG_08, EMSG_23],
+  [Paziņojumi: SMSG_01; Kļūdas: EMSG_01, EMSG_02, EMSG_04, EMSG_05, EMSG_07, EMSG_08, EMSG_23, EMSG_27],
 ) <FT_2>
 
 #function-table(
@@ -539,30 +540,30 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "LM_03",
   [Lietotājs var rediģēt esošā profila datus.],
   [
-    Lietotāja ID – int – obligāts lauks (sistēmas noteikts) \
-    Lietotājvārds - teksta lauks - obligāts lauks (sākotnēji aizpildīts ar esošo vērtību) \
-    E-pasts - teksta lauks - obligāts lauks (sākotnēji aizpildīts ar esošo vērtību) \
-    Parole - teksta lauks - neobligāts lauks (aizpilda tikai tad, ja vēlas mainīt paroli) \
-    Profila attēls - failu ielāde - neobligāts lauks \
-    Vārds, uzvārds - teksta lauki - neobligāti lauki \
+    Lietotāja ID - vesels skaitlis - obligāts lauks (sistēmas noteikts) \
+    Lietotājvārds - teksts (līdz 40 rakstzīmēm, unikāls) - obligāts lauks (sākotnēji aizpildīts ar esošo vērtību) \
+    E-pasts - teksts (līdz 140 rakstzīmēm, unikāls) - obligāts lauks (sākotnēji aizpildīts ar esošo vērtību) \
+    Parole - teksts (vismaz 12 rakstzīmes, ar lielo burtu, mazo burtu, ciparu un simbolu) - neobligāts lauks (aizpilda tikai tad, ja vēlas mainīt paroli) \
+    Profila attēls - fails - neobligāts lauks \
+    Vārds, uzvārds - teksti (līdz 100 rakstzīmēm katrs) - neobligāti lauki \
     Dzimšanas datums - datums - neobligāts lauks \
-    Intereses, hobiji - izvēles lauki (sk. @pielikums-intereses) - neobligāti lauki (sākotnēji atzīmētas esošās izvēles) \
-    Valodas - izvēles lauks - neobligāts lauks (sākotnēji atzīmētas esošās izvēles) \
-    Valsts – izvēles lauks – neobligāts lauks \
-    Pilsēta – teksta vai izvēles lauks – neobligāts lauks \
-    Profila apraksts – teksta lauks (līdz 500 rakstzīmēm) – neobligāts lauks \
-    Dzimums – izvēles lauks – neobligāts lauks \
-    Atrašanās vieta (platums un garums) – izvēle kartē – neobligāts lauks
+    Intereses, hobiji - izvēle no saraksta, var izvēlēties vairākas (sk. @pielikums-intereses) - neobligāti lauki (sākotnēji atzīmētas esošās izvēles) \
+    Valodas - izvēle no saraksta, var izvēlēties vairākas - neobligāts lauks (sākotnēji atzīmētas esošās izvēles) \
+    Valsts - teksts (līdz 100 rakstzīmēm) - neobligāts lauks \
+    Pilsēta - teksts (līdz 100 rakstzīmēm) - neobligāts lauks \
+    Profila apraksts - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Dzimums - izvēle no saraksta (sieviete, vīrietis) - neobligāts lauks \
+    Atrašanās vieta - platums (decimālskaitlis no -90 līdz 90) un garums (decimālskaitlis no -180 līdz 180), izvēle kartē - neobligāts lauks
   ],
   [
     + Lietotājs veic izmaiņas profila laukos un nospiež saglabāšanas pogu.
-    + Sistēma pārbauda, vai obligātie profila lauki ir aizpildīti. Ja kāds no tiem nav aizpildīts, tiek izvadīts EMSG_04. Ja tiek mainīta e-pasta adrese vai lietotājvārds, sistēma pārbauda to unikālumu, neņemot vērā paša lietotāja esošo ierakstu. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23. Ja tiek mainīta parole, sistēma pārbauda tās atbilstību drošības prasībām. Neatbilstības gadījumā tiek izvadīts EMSG_06.
+    + Sistēma pārbauda, vai obligātie profila lauki ir aizpildīti. Ja kāds no tiem nav aizpildīts, tiek izvadīts EMSG_04. Ja kāda lauka garums pārsniedz atļauto (lietotājvārds - 40, e-pasts - 140, vārds, uzvārds, valsts, pilsēta - 100, profila apraksts - 500 rakstzīmes), tiek izvadīts EMSG_27. Ja e-pasta adrese neatbilst e-pasta formātam, tiek izvadīts EMSG_32. Ja tiek mainīta e-pasta adrese vai lietotājvārds, sistēma pārbauda to unikālumu, neņemot vērā paša lietotāja esošo ierakstu. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23. Ja tiek mainīta parole, sistēma pārbauda tās atbilstību drošības prasībām. Neatbilstības gadījumā tiek izvadīts EMSG_06.
     + Ja ievadītie dati ir korekti, sistēma atjaunina lietotāja profila datus. Izvēlētās intereses un valodas tiek saglabātas tabulās lietotajs_interese un lietotajs_valoda: iepriekš saglabātās, bet vairs neizvēlētās tiek dzēstas, jaunās pievienotas. Ja tiek mainītas intereses, sistēma laukā intereses_atjauninatas saglabā izmaiņu datumu un laiku. Ja tiek mainīta parole, tās jaunā jaucējvērtība tiek saglabāta, izmantojot Argon2id algoritmu. Ja izmaiņas neizdodas saglabāt, tiek izvadīts EMSG_09.
     + Veiksmīgas saglabāšanas gadījumā lietotājs saņem apstiprinājuma paziņojumu SMSG_02.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_02; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_05, EMSG_06, EMSG_09, EMSG_23],
+  [Paziņojumi: SMSG_02; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_05, EMSG_06, EMSG_09, EMSG_23, EMSG_27, EMSG_32],
 ) <FT_3>
 
 #function-table(
@@ -570,8 +571,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "LM_04",
   [Lietotājs var dzēst esošo profilu no sistēmas.],
   [
-    Lietotāja ID – int – obligāts lauks \
-    Dzēšanas apstiprinājums – bool
+    Lietotāja ID - vesels skaitlis - obligāts lauks (sistēmas noteikts) \
+    Dzēšanas apstiprinājums - loģiskā vērtība - obligāts lauks
   ],
   [
     + Lietotājs izvēlas dzēst profilu.
@@ -590,9 +591,9 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "LM_05",
   [Lietotājs pieslēdzas sistēmai, lai iegūtu savam kontam atbilstošās piekļuves tiesības.],
   [
-    E-pasts – teksta lauks – obligāts lauks \
-    Parole – teksta lauks – obligāts lauks \
-    Ierīces push žetons (lietotne to automātiski iegūst no Firebase Cloud Messaging)
+    E-pasts - teksts (līdz 140 rakstzīmēm) - obligāts lauks \
+    Parole - teksts - obligāts lauks \
+    Ierīces push žetons - teksts (līdz 255 rakstzīmēm) - neobligāts lauks (lietotne to automātiski iegūst no Firebase Cloud Messaging)
   ],
   [
     + Lietotājs ievada e-pastu un paroli.
@@ -611,8 +612,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "LM_06",
   [Lietotājs pieslēdzas sistēmai, izmantojot savu Google vai Apple kontu.],
   [
-    Ārējā pakalpojuma autorizācijas kods \
-    Ierīces push žetons (lietotne to automātiski iegūst no Firebase Cloud Messaging)
+    Ārējā pakalpojuma autorizācijas kods - teksts - obligāts lauks (tiek iegūts automātiski no ārējā pakalpojuma) \
+    Ierīces push žetons - teksts (līdz 255 rakstzīmēm) - neobligāts lauks (lietotne to automātiski iegūst no Firebase Cloud Messaging)
   ],
   [
     + Lietotājs izvēlas pieslēgties ar ārējo pakalpojumu un tiek pāradresēts uz ārējā pakalpojuma autorizācijas lapu.
@@ -651,8 +652,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "LM_08",
   [Reģistrēts lietotājs veic savas identitātes verifikāciju, izmantojot Sumsub pakalpojumu.],
   [
-    Sumsub SDK autorizācijas žetons \
-    Personu apliecinoša dokumenta dati un sejas biometrija (tiek nodoti tieši Sumsub saskarnē)
+    Sumsub SDK autorizācijas žetons - teksts - obligāts lauks (tiek iegūts automātiski no Sumsub) \
+    Personu apliecinoša dokumenta dati un sejas biometrija - fails - obligāti dati (tiek nodoti tieši Sumsub saskarnē)
   ],
   [
     + Lietotājs nospiež pogu "Verificēt kontu", un sistēma iniciē Sumsub verifikācijas saskarni.
@@ -672,10 +673,10 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "LM_09",
   [Lietotājs var mainīt konta privātuma un drošības iestatījumus.],
   [
-    Lietotāja ID – int – obligāts lauks (sistēmas noteikts) \
-    Push paziņojumu saņemšana – bool – obligāts lauks (sākotnēji aizpildīts ar esošo vērtību) \
-    Neverificētu lietotāju ziņu paziņojumu klusināšana – bool – obligāts lauks (sākotnēji aizpildīts ar esošo vērtību) \
-    Atrašanās vietas redzamība citiem lietotājiem interaktīvajā kartē – bool – obligāts lauks (sākotnēji aizpildīts ar esošo vērtību)
+    Lietotāja ID - vesels skaitlis - obligāts lauks (sistēmas noteikts) \
+    Push paziņojumu saņemšana - loģiskā vērtība - obligāts lauks (sākotnēji aizpildīts ar esošo vērtību) \
+    Neverificētu lietotāju ziņu paziņojumu klusināšana - loģiskā vērtība - obligāts lauks (sākotnēji aizpildīts ar esošo vērtību) \
+    Atrašanās vietas redzamība citiem lietotājiem interaktīvajā kartē - loģiskā vērtība - obligāts lauks (sākotnēji aizpildīts ar esošo vērtību)
   ],
   [
     + Lietotājs atver privātuma iestatījumu sadaļu un veic izmaiņas savās preferencēs.
@@ -746,7 +747,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SM_01",
   [Verificēts lietotājs var aizpildīt MBTI personības tipa testu, kura rezultāts tiek saglabāts un pievienots viņa profilam.],
   [
-    MBTI jautājumu atbilžu masīvs (jautājuma numurs no 1 līdz 20, sk. @pielikums-mbti; izvēlētais skaitlis no 1 līdz 5 Likerta skalā) – obligāti lauki
+    MBTI jautājumu atbildes - 20 atbildes, katra ir vesels skaitlis no 1 līdz 5 Likerta skalā (jautājuma numurs no 1 līdz 20, sk. @pielikums-mbti) - obligāti lauki
   ],
   [
     + Lietotājs atver MBTI testa sadaļu.
@@ -765,11 +766,11 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SM_02",
   [Verificēts lietotājs var meklēt citus platformas lietotājus, balstoties uz kopīgām interesēm un MBTI testa rezultātiem.],
   [
-    Meklējamās intereses – viena vai vairākas intereses no datubāzē glabātā interešu klasifikatora (sk. @pielikums-intereses) – neobligāts lauks\
-    Vecuma diapazons (min./maks.) – skaitļu lauki – neobligāti lauki\
-    Meklēšanas rādiuss (km) – skaitļa lauks – neobligāts lauks\
-    Dzimums – izvēles lauks – neobligāts lauks\
-    Lietotāja MBTI personības tips un profilā norādītās intereses (tiek iegūti automātiski no datubāzes)
+    Meklējamās intereses - izvēle no saraksta, viena vai vairākas intereses no datubāzē glabātā interešu klasifikatora (sk. @pielikums-intereses) - neobligāts lauks \
+    Vecuma diapazons (min./maks.) - veseli skaitļi (gadi) - neobligāti lauki \
+    Meklēšanas rādiuss (km) - vesels skaitlis - neobligāts lauks \
+    Dzimums - izvēle no saraksta (sieviete, vīrietis) - neobligāts lauks \
+    Lietotāja MBTI personības tips (teksts, 4 burti) un profilā norādītās intereses - neobligāti lauki (tiek iegūti automātiski no datubāzes)
   ],
   [
     + Lietotājs atver meklēšanas sadaļu.
@@ -791,7 +792,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SM_03",
   [Verificēts lietotājs var apskatīt savu saderības pakāpi un rezultātus ar citiem lietotājiem.],
   [
-    Mērķa lietotāja ID vai references dati – sistēmas padoti lauki
+    Mērķa lietotāja ID - vesels skaitlis - obligāts lauks (sistēmas noteikts)
   ],
   [
     + Lietotājs izvēlas apskatīt saderību ar konkrētu lietotāju vai saderības pārskatu.
@@ -809,8 +810,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SM_04",
   [Verificēts lietotājs var atrast un sazināties ar vietējiem iedzīvotājiem un domubiedriem izvēlētajā pilsētā vai teritorijā pasākumu, aktivitāšu vai braucienu plānošanai.],
   [
-    Valsts un pilsēta – teksta vai izvēles lauki – obligāti lauki \
-    Intereses – izvēles lauks – neobligāts lauks
+    Valsts un pilsēta - teksti - obligāti lauki \
+    Intereses - izvēle no saraksta, viena vai vairākas (sk. @pielikums-intereses) - neobligāts lauks
   ],
   [
     + Lietotājs atver vietējo cilvēku meklēšanas sadaļu.
@@ -851,8 +852,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SP_02",
   [Lietotājs var dalīties (kopīgot) ar plūsmā esošu ierakstu.],
   [
-    Ieraksta ID – sistēmas noteikts – obligāts lauks \
-    Papildu teksts – teksta lauks, maksimāli 500 rakstzīmes – neobligāts lauks, pieejams tikai verificētiem lietotājiem.
+    Ieraksta ID - vesels skaitlis (sistēmas noteikts) - obligāts lauks \
+    Papildu teksts - teksts (līdz 500 rakstzīmēm) - neobligāts lauks, pieejams tikai verificētiem lietotājiem.
   ],
   [
     + Lietotājs pie izvēlētā ieraksta nospiež pogu "Dalīties".
@@ -869,10 +870,10 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SP_03",
   [Verificēts lietotājs var izveidot un publicēt jaunu ierakstu (tekstu, attēlus vai video) sociālajā plūsmā.],
   [
-    Ieraksta teksts – teksta lauks, maksimāli 2000 rakstzīmes – neobligāts lauks \
-    Pievienotie attēli vai video – failu ielāde – neobligāts lauks \
+    Ieraksta teksts - teksts (līdz 2000 rakstzīmēm) - neobligāts lauks \
+    Pievienotie attēli vai video - fails - neobligāts lauks \
     Vismaz vienam no abiem iepriekš minētajiem laukiem jābūt aizpildītam. \
-    Ieraksta redzamība – izvēles lauks (publisks vai tikai sekotājiem) – obligāts lauks.
+    Ieraksta redzamība - izvēle no saraksta (publisks vai tikai sekotājiem) - obligāts lauks.
   ],
   [
     + Lietotājs atver ieraksta izveides logu un pievieno tekstveida saturu, attēlu vai video, vai abus kopā.
@@ -891,7 +892,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SP_04",
   [Verificēts lietotājs var atzīmēt cita lietotāja ierakstu ar "patīk" (like).],
   [
-    Ieraksta ID – sistēmas noteikts – obligāts lauks
+    Ieraksta ID - vesels skaitlis (sistēmas noteikts) - obligāts lauks
   ],
   [
     + Lietotājs nospiež pogu "Patīk" zem izvēlētā ieraksta.
@@ -908,8 +909,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SP_05",
   [Verificēts lietotājs var pievienot komentāru zem publicēta ieraksta.],
   [
-    Ieraksta ID – sistēmas noteikts – obligāts lauks \
-    Komentāra teksts – teksta lauks, maksimāli 500 rakstzīmes – obligāts lauks.
+    Ieraksta ID - vesels skaitlis (sistēmas noteikts) - obligāts lauks \
+    Komentāra teksts - teksts (līdz 500 rakstzīmēm) - obligāts lauks.
   ],
   [
     + Lietotājs atver ieraksta komentārus, kurus sistēma nolasa no tabulas komentars un attēlo, ievada komentāra tekstu un nospiež pogu "Komentēt".
@@ -926,7 +927,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SP_06",
   [Lietotājs var piesekot citam platformas lietotājam, lai redzētu viņa aktivitātes.],
   [
-    Mērķa lietotāja ID – sistēmas noteikts – obligāts lauks
+    Mērķa lietotāja ID - vesels skaitlis (sistēmas noteikts) - obligāts lauks
   ],
   [
     + Lietotājs cita lietotāja profilā vai plūsmā nospiež pogu "Sekot".
@@ -943,7 +944,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "SP_07",
   [Lietotājs var apskatīt cita platformas lietotāja publisko profilu un viņa publicēto saturu.],
   [
-    Mērķa lietotāja ID vai profila saite – sistēmas noteikts – obligāts lauks
+    Mērķa lietotāja ID vai profila saite - vesels skaitlis vai teksts (sistēmas noteikts) - obligāts lauks
   ],
   [
     + Lietotājs izvēlas un atver cita lietotāja profilu.
@@ -964,15 +965,15 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "CH_01",
   [Lietotājs var nosūtīt privātu ziņu citam platformas lietotājam.],
   [
-    Saņēmēja lietotāja ID – sistēmas noteikts – obligāts lauks \
-    Ziņas teksts – teksta lauks, maksimāli 1000 rakstzīmes – neobligāts lauks \
-    Ziņas pielikums – failu ielāde – neobligāts lauks \
+    Saņēmēja lietotāja ID - vesels skaitlis (sistēmas noteikts) - obligāts lauks \
+    Ziņas teksts - teksts (līdz 1000 rakstzīmēm) - neobligāts lauks \
+    Ziņas pielikums - fails - neobligāts lauks \
     Vismaz vienam no ziņas satura laukiem jābūt aizpildītam.
   ],
   [
     + Lietotājs atver saraksti ar izvēlēto lietotāju, ievada tekstu un/vai pievieno failu un nospiež pogu "Sūtīt".
     + Sistēma pārbauda, vai ziņas teksts vai pielikums ir pievienots. Ja ziņai nav satura, tiek izvadīts EMSG_04. Ja ziņas teksts pārsniedz 1000 rakstzīmes, tiek izvadīts EMSG_27. Sistēma pārbauda, vai sūtītājs nav bloķēts saņēmēja čatā. Ja sūtītājs ir bloķēts, ziņas nosūtīšana tiek pārtraukta un tiek izvadīts EMSG_19.
-    + Sistēma pārbauda, vai starp sūtītāju un saņēmēju jau eksistē saruna. Ja saruna neeksistē, sistēma izveido ierakstu tabulā saruna. Ziņa tiek saglabāta tabulā zina un piesaistīta attiecīgajai sarunai.
+    + Sistēma pārbauda, vai starp sūtītāju un saņēmēju jau eksistē saruna. Ja saruna neeksistē, sistēma izveido ierakstu tabulā saruna ar uzsācēju (sūtītāju), saņēmēju un izveides datumu un laiku. Ziņa tiek saglabāta tabulā zina kopā ar sūtītāju, nosūtīšanas datumu un laiku un piegādes statusu 0 (nosūtīta) un piesaistīta attiecīgajai sarunai.
     + Sistēma pārbauda saņēmēja privātuma iestatījumus: ja saņēmējs ir iestatījis saņemt ziņas no neverificētiem lietotājiem bez notifikācijas un sūtītājs ir neverificēts (PRL), ziņa tiek nogādāta saņēmēja atsevišķajā ziņu sadaļā un push paziņojums netiek nosūtīts. Ja saruna tiek izveidota šīs ziņas dēļ, tās laukam sadala tiek piešķirta vērtība 1 (ziņas no neverificētiem lietotājiem), citādi 0 (galvenā sadaļa). Pretējā gadījumā sistēma izsauc CH_04, nododot saņēmēja ID un sūtītāja lietotājvārdu, un saņēmējam tiek nosūtīts paziņojums SMSG_16.
     + Ja radusies kļūda ziņas apstrādē vai nosūtīšanā, tiek izvadīts paziņojums EMSG_19.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -986,7 +987,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "CH_02",
   [Lietotājs var aplūkot saņemtās un nosūtītās ziņas, kā arī sarakstu vēsturi.],
   [
-    Sarunas ID – int – obligāts lauks (tiek iegūts automātiski, izvēloties konkrētu sarunu).
+    Sarunas ID - vesels skaitlis (tiek iegūts automātiski, izvēloties konkrētu sarunu) - obligāts lauks.
   ],
   [
     + Lietotājs atver ziņu / čata sadaļu, kurā sarunas ir sadalītas pēc lauka sadala, un izvēlas konkrētu saraksti.
@@ -1004,7 +1005,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "CH_03",
   [Lietotājs var nobloķēt citu lietotāju čatā, lai pārtrauktu jebkādu turpmāko ziņu saņemšanu no viņa.],
   [
-    Bloķējamā lietotāja ID – sistēmas noteikts – obligāts lauks
+    Bloķējamā lietotāja ID - vesels skaitlis (sistēmas noteikts) - obligāts lauks
   ],
   [
     + Lietotājs sarakstes logā vai profila opcijās izvēlas "Bloķēt lietotāju čatā".
@@ -1021,17 +1022,18 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "CH_04",
   [Lietotājs saņem sistēmas un citu moduļu ģenerētos reāllaika (push) paziņojumus ierīces ekrānā vai aplikācijā.],
   [
-    Paziņojuma saņēmēja ID – int – obligāts lauks (sistēmas noteikts) \
-    Paziņojuma tips un saistītie dati (sistēmas nodoti lauki).
+    Paziņojuma saņēmēja ID - vesels skaitlis (sistēmas noteikts) - obligāts lauks \
+    Paziņojuma tips - izvēle no saraksta (SMSG_16, SMSG_17, SMSG_18, SMSG_21, SMSG_22; sistēmas nodots) - obligāts lauks \
+    Saistītie dati - lietotājvārds (teksts līdz 40 rakstzīmēm) vai pārkāptā noteikuma numurs (vesels skaitlis no 1 līdz 6) (sistēmas nodoti) - obligāti lauki
   ],
   [
     + Cita funkcija izsauc CH_04, nododot saņēmēja ID, notikuma veidu un saistītos datus.
     + Sistēma pēc notikuma veida sagatavo paziņojuma tekstu:
-      - par jaunu čata ziņu (CH_01) – SMSG_16 ar sūtītāja lietotājvārdu;
-      - par jaunu sekotāju (SP_06) – SMSG_17 ar sekotāja lietotājvārdu;
-      - par atzīmi „patīk” vai komentāru (SP_04, SP_05) – SMSG_18 ar attiecīgā lietotāja lietotājvārdu;
-      - par izdotu brīdinājumu (MD_05) – SMSG_21 ar pārkāptā noteikuma numuru;
-      - par dzēstu saturu (MD_04) – SMSG_22 ar pārkāptā noteikuma numuru.
+      - par jaunu čata ziņu (CH_01) - SMSG_16 ar sūtītāja lietotājvārdu;
+      - par jaunu sekotāju (SP_06) - SMSG_17 ar sekotāja lietotājvārdu;
+      - par atzīmi „patīk” vai komentāru (SP_04, SP_05) - SMSG_18 ar attiecīgā lietotāja lietotājvārdu;
+      - par izdotu brīdinājumu (MD_05) - SMSG_21 ar pārkāptā noteikuma numuru;
+      - par dzēstu saturu (MD_04) - SMSG_22 ar pārkāptā noteikuma numuru.
     + Sistēma nolasa saņēmēja iestatījumu push_pazinojumi. Ja tā vērtība ir FALSE, paziņojums netiek nosūtīts un funkcija beidz darbu.
     + Sistēma nolasa saņēmēja ierīces žetonu no lauka push_zetons. Ja tā vērtība ir NULL, paziņojums netiek nosūtīts.
     + Sistēma nosūta sagatavoto paziņojumu uz ierīci ar šo žetonu, izmantojot Firebase Cloud Messaging pakalpojumu, un saņēmējs to redz ierīces ekrānā vai lietotnē. Ja pakalpojums nav pieejams, paziņojums netiek piegādāts, bet izsaucošās funkcijas darbība netiek pārtraukta.
@@ -1049,7 +1051,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "MP_01",
   [Verificēts lietotājs var atvērt un apskatīt interaktīvo karti ar savu pašreizējo atrašanās vietu.],
   [
-    Lietotāja ģeolokācijas koordinātas (tiek iegūtas automātiski no ierīces GPS tūlīt pēc piekļuves atļaušanas) \
+    Lietotāja ģeolokācijas koordinātas - platums (decimālskaitlis no −90 līdz 90) un garums (decimālskaitlis no −180 līdz 180) (tiek iegūtas automātiski no ierīces GPS tūlīt pēc piekļuves atļaušanas) - obligāti lauki \
     Kartes slāņu pieprasījums (tiek pieprasīts automātiski no Google Maps API)
   ],
   [
@@ -1069,10 +1071,10 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "MP_02",
   [Verificēts lietotājs var redzēt citus lietotājus uz interaktīvās kartes savā tuvumā.],
   [
-    Lietotāja konta statuss (tiek iegūts automātiski no lietotāja profila) \ 
-    Meklēšanas rādiuss kartē - neobligāts lauks — ja nav norādīts, tiek izmantots noklusējuma rādiuss 5 km, ar iespēju saskarnē to mainīt \
-    Profilu filtrēšanas kritēriji (piem., vecums, intereses) - neobligāti lauki \
-    Citu lietotāju ģeolokācijas koordinātas un konfidencialitātes iestatījumi (tiek nolasīti automātiski no datubāzes)
+    Lietotāja konta statuss - izvēle no saraksta (0 - bloķēts, 1 - aktīvs, 2 - deaktivizēts) (tiek iegūts automātiski no lietotāja profila) - obligāts lauks \
+    Meklēšanas rādiuss kartē - decimālskaitlis (kilometros) - neobligāts lauks (ja nav norādīts, tiek izmantots noklusējuma rādiuss 5 km, ar iespēju saskarnē to mainīt) \
+    Profilu filtrēšanas kritēriji - vecums (vesels skaitlis) un intereses (izvēle no interešu saraksta) - neobligāti lauki \
+    Citu lietotāju koordinātas - platums un garums (decimālskaitļi) - un atrašanās vietas redzamības iestatījums (loģiskā vērtība) (tiek nolasīti automātiski no datubāzes)
   ],
   [
     + Lietotājs kartes saskarnē aktivizē citu lietotāju attēlošanas slāni.
@@ -1096,25 +1098,25 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "ET_01",
   [Verificēts lietotājs var izveidot jaunu tikšanos vai aktivitāti.],
   [
-    Nosaukums - teksts - obligāts lauks \ 
-    Apraksts - teksts - obligāts lauks \
-    Kategorija - izvēle no interešu kategorijām (sk. @pielikums-intereses) - obligāts lauks \
-    Datums un laiks - datuma/laika izvēle - obligāts lauks \
-    Maksimālais dalībnieku skaits - skaitlis - neobligāts lauks \
-    Lietotāja konta statuss (tiek iegūts automātiski no lietotāja profila datubāzē) \
-    Tikšanās norises vieta – adreses ievade vai vietas izvēle kartē – obligāts lauks.
+    Nosaukums - teksts (līdz 100 rakstzīmēm) - obligāts lauks \
+    Apraksts - teksts (līdz 1000 rakstzīmēm) - obligāts lauks \
+    Kategorija - izvēle no saraksta (interešu kategorijas, sk. @pielikums-intereses) - obligāts lauks \
+    Datums un laiks - datums un laiks (nākotnē) - obligāts lauks \
+    Maksimālais dalībnieku skaits - vesels skaitlis (vismaz 1) - neobligāts lauks \
+    Lietotāja konta statuss - vesels skaitlis (tiek iegūts automātiski no lietotāja profila datubāzē) \
+    Tikšanās norises vieta - adrese (teksts līdz 200 rakstzīmēm) vai vieta kartē (platums −90…90 un garums −180…180, decimālskaitļi) - obligāts lauks.
   ],
   [
     + Lietotājs atver jaunas tikšanās/aktivitātes izveides formu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Lietotājs aizpilda vajadzīgos laukus un apstiprina izveidi.
-    + Sistēma pārbauda ievadītos datus. Ja kāds no obligātajiem laukiem nav aizpildīts, tiek izvadīts EMSG_04. Ja norādītais tikšanās datums un laiks nav nākotnē, tiek izvadīts EMSG_25.
+    + Sistēma pārbauda ievadītos datus. Ja kāds no obligātajiem laukiem nav aizpildīts, tiek izvadīts EMSG_04. Ja norādītais tikšanās datums un laiks nav nākotnē, tiek izvadīts EMSG_25. Ja nosaukums pārsniedz 100, apraksts 1000 vai adrese 200 rakstzīmes, tiek izvadīts EMSG_27. Ja norādītais maksimālais dalībnieku skaits ir mazāks par 1, tiek izvadīts EMSG_32.
     + Ja ievadītie dati ir korekti, sistēma pēc ievadītās adreses vai kartē izvēlētā punkta, izmantojot Google Maps API, nosaka vietas koordinātas, valsti un pilsētu un atrod tabulā lokacija ierakstu ar šīm koordinātām vai, ja tāda nav, izveido jaunu. Sistēma saglabā jauno tikšanos vai aktivitāti tabulā tiksanas, piešķir izveides datumu un sasaista tikšanos ar norises vietu un tās izveidotāja profilu.
     + Pēc veiksmīgas saglabāšanas sistēma attēlo paziņojumu SMSG_24.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_24; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_16, EMSG_25.]
+  [Paziņojumi: SMSG_24; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_16, EMSG_25, EMSG_27, EMSG_32.]
 ) <FT_30>
 
 #function-table(
@@ -1122,8 +1124,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "ET_02",
   [Verificēts lietotājs var pieteikties citu lietotāju izveidotai tikšanās reizei vai aktivitātei.],
   [
-    Izvēlētās tikšanās/aktivitātes ID (tiek nodots automātiski, nospiežot pogu "Pieteikties") \ 
-    Lietotāja konta statuss (tiek iegūts automātiski no lietotāja profila datubāzē)
+    Izvēlētās tikšanās/aktivitātes ID - vesels skaitlis (tiek nodots automātiski, nospiežot pogu "Pieteikties") \
+    Lietotāja konta statuss - vesels skaitlis (tiek iegūts automātiski no lietotāja profila datubāzē)
   ],
   [
     + Lietotājs izvēlas konkrētu tikšanos/aktivitāti un pieprasa pieteikšanos.
@@ -1142,24 +1144,24 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "ET_03",
   [Verificēts lietotājs var izveidot jaunu ceļojuma grupu.],
   [
-    Grupas nosaukums - teksts - obligāts lauks \ 
-    Galamērķis – adreses ievade vai vietas izvēle kartē – obligāts lauks \
-    Ceļojuma laika periods / datumi - datumu izvēle - obligāts lauks \
-    Grupas apraksts un mērķi - teksts - neobligāts lauks \
-    Maksimālais dalībnieku skaits - skaitlis - neobligāts lauks \
-    Lietotāja konta statuss (tiek iegūts automātiski no lietotāja profila datubāzē)
+    Grupas nosaukums - teksts (līdz 100 rakstzīmēm) - obligāts lauks \
+    Galamērķis - adrese (teksts līdz 200 rakstzīmēm) vai vieta kartē (platums −90…90 un garums −180…180, decimālskaitļi) - obligāts lauks \
+    Ceļojuma laika periods / datumi - sākuma un beigu datums (datums; sākuma datums nākotnē, beigu datums ne agrāk par sākuma datumu) - obligāts lauks \
+    Grupas apraksts un mērķi - teksts (līdz 1000 rakstzīmēm) - neobligāts lauks \
+    Maksimālais dalībnieku skaits - vesels skaitlis (vismaz 1) - neobligāts lauks \
+    Lietotāja konta statuss - vesels skaitlis (tiek iegūts automātiski no lietotāja profila datubāzē)
   ],
   [
     + Lietotājs atver ceļojuma grupas izveides logu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Lietotājs aizpilda grupas datus un apstiprina izveidi.
-    + Sistēma pārbauda, vai visi obligātie lauki ir aizpildīti. Ja kāds no laukiem nav aizpildīts, tiek izvadīts EMSG_04. Sistēma pārbauda, vai ceļojuma sākuma datums ir nākotnē un beigu datums nav agrāks par sākuma datumu. Ja datumi nav korekti, tiek izvadīts EMSG_25.
+    + Sistēma pārbauda, vai visi obligātie lauki ir aizpildīti. Ja kāds no laukiem nav aizpildīts, tiek izvadīts EMSG_04. Ja nosaukums pārsniedz 100, apraksts 1000 vai adrese 200 rakstzīmes, tiek izvadīts EMSG_27. Ja norādītais maksimālais dalībnieku skaits ir mazāks par 1, tiek izvadīts EMSG_32. Sistēma pārbauda, vai ceļojuma sākuma datums ir nākotnē un beigu datums nav agrāks par sākuma datumu. Ja datumi nav korekti, tiek izvadīts EMSG_25.
     + Ja ievadītie dati ir korekti, sistēma pēc ievadītā galamērķa vai kartē izvēlētā punkta, izmantojot Google Maps API, nosaka vietas koordinātas, valsti un pilsētu un atrod tabulā lokacija ierakstu ar šīm koordinātām vai, ja tāda nav, izveido jaunu. Sistēma saglabā jauno ceļojuma grupu tabulā celojuma_grupa. Sistēma piešķir grupai izveides datumu, saglabā norādīto dalībnieku limitu un iestata arhivēšanas pazīmi uz FALSE. Sistēma sasaista grupu ar izveidotāju (veidotaja_id), un izveidotājs tiek automātiski pievienots grupas dalībnieku sarakstam (tabula grupas_dalibnieks).
     + Sistēma parāda paziņojumu SMSG_26.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_26; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_16, EMSG_25]
+  [Paziņojumi: SMSG_26; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_16, EMSG_25, EMSG_27, EMSG_32]
 ) <FT_32>
 
 #function-table(
@@ -1167,8 +1169,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "ET_04",
   [Verificēts lietotājs var pievienoties esošai ceļojuma grupai.],
   [
-    Izvēlētās ceļojuma grupas ID (tiek nodots automātiski, izvēloties grupu) \ 
-    Lietotāja konta statuss (tiek iegūts automātiski no lietotāja profila datubāzē)
+    Izvēlētās ceļojuma grupas ID - vesels skaitlis (tiek nodots automātiski, izvēloties grupu) \
+    Lietotāja konta statuss - vesels skaitlis (tiek iegūts automātiski no lietotāja profila datubāzē)
   ],
   [
     + Lietotājs izvēlas ceļojuma grupu un nospiež pogu "Pievienoties".
@@ -1186,29 +1188,29 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
 //DPD2 šim modulim
 #figure( image("assets/ModeracijasDPD2.png", width: 110%), caption: [2.līmeņa DPD moderācijas modulim], ) <dpd2-moderacija>
 
-Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals tiek saglabāts izpildītājs, darbības veids, mērķa lietotājs, datums un laiks, kā arī, ja attiecināms, satura veids un ID, pārkāptā noteikuma numurs un paskaidrojums. Darbību var veikt gan pēc ziņojuma, gan bez tā (piemēram, virslietotājam pašam pamanot pārkāpumu publicētajā saturā). Ja darbība uzsākta no ziņojuma par to pašu lietotāju, žurnāla ierakstā tiek saglabāts arī ziņojuma ID, citādi šis lauks paliek tukšs (NULL). Brīdinājumi atsevišķā tabulā netiek glabāti, tie ir žurnāla ieraksti. Noteikumu numuri sakrīt ar ziņojumu kategorijām: 1 – surogātpasts vai krāpniecība, 2 – uzmākšanās vai naida runa, 3 – nepiedienīgs saturs, 4 – viltus profils vai uzdošanās par citu, 5 – drošības apdraudējums, 6 – cits.
+Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals tiek saglabāts izpildītājs, darbības veids, mērķa lietotājs, datums un laiks, kā arī, ja attiecināms, satura veids un ID, pārkāptā noteikuma numurs un paskaidrojums. Darbību var veikt gan pēc ziņojuma, gan bez tā (piemēram, virslietotājam pašam pamanot pārkāpumu publicētajā saturā). Ja darbība uzsākta no ziņojuma par to pašu lietotāju, žurnāla ierakstā tiek saglabāts arī ziņojuma ID, citādi šis lauks paliek tukšs (NULL). Brīdinājumi atsevišķā tabulā netiek glabāti, tie ir žurnāla ieraksti. Noteikumu numuri sakrīt ar ziņojumu kategorijām: 1 - surogātpasts vai krāpniecība, 2 - uzmākšanās vai naida runa, 3 - nepiedienīgs saturs, 4 - viltus profils vai uzdošanās par citu, 5 - drošības apdraudējums, 6 - cits.
 
 #function-table(
   "Ziņot par profilu vai saturu",
   "MD_01",
   [Verificēts lietotājs var nosūtīt ziņojumu (sūdzību) par cita lietotāja profilu vai publicēto saturu.],
   [
-    Ziņojuma objekta ID (lietotāja ID vai satura ID, tiek iegūts automātiski) \
+    Ziņojuma objekta ID - vesels skaitlis (lietotāja ID vai satura ID, tiek iegūts automātiski) \
     Ziņojuma kategorija - izvēle no saraksta (surogātpasts vai krāpniecība; uzmākšanās vai naida runa; nepiedienīgs saturs; viltus profils vai uzdošanās par citu; drošības apdraudējums; cits) - obligāts lauks \
-    Papildu apraksts - teksts - neobligāts lauks \
-    Lietotāja konta statuss (tiek iegūts automātiski no lietotāja profila datubāzē) \
-    Ziņojuma objekta veids (lietotāja profils, ieraksts, komentārs, tikšanās vai ceļojuma grupa) – sistēmas noteikts lauks.
+    Papildu apraksts - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Lietotāja konta statuss - vesels skaitlis (tiek iegūts automātiski no lietotāja profila datubāzē) \
+    Ziņojuma objekta veids - izvēle no saraksta (lietotāja profils, ieraksts, komentārs, tikšanās vai ceļojuma grupa) - sistēmas noteikts lauks.
   ],
   [
     + Lietotājs izvēlas opciju ziņot par profilu vai konkrētu saturu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Lietotājs norāda ziņošanas iemeslu, pēc nepieciešamības pievieno aprakstu un nosūta ziņojumu. Ja obligātais ziņošanas iemesls nav norādīts, tiek izvadīts EMSG_04.
+    + Lietotājs norāda ziņošanas iemeslu, pēc nepieciešamības pievieno aprakstu un nosūta ziņojumu. Ja obligātais ziņošanas iemesls nav norādīts, tiek izvadīts EMSG_04. Ja apraksts pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27.
     + Sistēma saglabā ziņojumu tabulā moderacijas_zinojums: iesniedzēju, mērķa lietotāju, objekta veidu un ID, kategoriju un aprakstu. Ziņojumam tiek piešķirts iesniegšanas datums un statuss 0 (jauns). Ziņojums kļūst pieejams virslietotājiem un administratoriem.
     + Sistēma parāda apstiprinājuma paziņojumu SMSG_28.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_28; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_16]
+  [Paziņojumi: SMSG_28; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_16, EMSG_27]
 ) <FT_34>
 
 #function-table(
@@ -1216,10 +1218,10 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "MD_02",
   [Virslietotājs un administrators var apskatīt iesniegto ziņojumu (sūdzību) sarakstu un to detaļas.],
   [
-    Izpildītāja loma un autorizācijas sesija (tiek iegūta automātiski) \ 
-    Ziņojuma statuss – izvēle no saraksta (jauns, izskatīšanā, izskatīts) – neobligāts lauks \
-    Ziņojuma kategorija / iemesls - izvēle no saraksta - neobligāts lauks \
-    Sākuma un beigu datums laika filtram - datumu izvēle - neobligāti lauki
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski) un autorizācijas sesija \
+    Ziņojuma statuss - izvēle no saraksta (jauns, izskatīšanā, izskatīts) - neobligāts lauks \
+    Ziņojuma kategorija / iemesls - izvēle no saraksta (kā funkcijā MD_01) - neobligāts lauks \
+    Sākuma un beigu datums laika filtram - datums - neobligāti lauki
   ],
   [
     + Virslietotājs vai administrators atver moderācijas sadaļu.
@@ -1237,10 +1239,10 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "MD_03",
   [Virslietotājs un administrators var pārraudzīt un apskatīt visu platformā publicēto saturu.],
   [
-    Izpildītāja loma un autorizācijas sesija (tiek iegūta automātiski) \ 
-    Satura veids - izvēle no saraksta - neobligāts lauks \
-    Lietotāja identifikators vai vārds - teksta meklēšanas lauks - neobligāts lauks \
-    Publicēšanas sākuma un beigu datums - datumu izvēle - neobligāti lauki
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski) un autorizācijas sesija \
+    Satura veids - izvēle no saraksta (ieraksts, tikšanās, ceļojuma grupa) - neobligāts lauks \
+    Lietotāja identifikators vai vārds - teksts (lietotājvārds līdz 40 rakstzīmēm vai lietotāja ID kā vesels skaitlis) - neobligāts lauks \
+    Publicēšanas sākuma un beigu datums - datums - neobligāti lauki
   ],
   [
     + Virslietotājs vai administrators pieprasa publicētā satura pārraudzības skatu.
@@ -1258,23 +1260,23 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "MD_04",
   [Virslietotājs un administrators var dzēst noteikumus pārkāpjošu lietotāja saturu.],
   [
-    Dzēšamā satura ID (tiek iegūts automātiski izvēloties saturu) \ 
-    Pārkāptā noteikuma numurs - izvēle no saraksta - obligāts lauks \
-    Dzēšanas iemesls / paskaidrojums - teksts - neobligāts lauks) \
-    Saistītā ziņojuma ID - neobligāts lauks (aizpildās automātiski, ja darbība uzsākta no ziņojuma; tukšs, ja darbība veikta bez ziņojuma) \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Dzēšamā satura ID - vesels skaitlis (tiek iegūts automātiski izvēloties saturu) \
+    Pārkāptā noteikuma numurs - izvēle no saraksta (kodi 1-6, tie paši kā ziņojumu kategorijām) - obligāts lauks \
+    Dzēšanas iemesls / paskaidrojums - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Saistītā ziņojuma ID - vesels skaitlis - neobligāts lauks (aizpildās automātiski, ja darbība uzsākta no ziņojuma; tukšs, ja darbība veikta bez ziņojuma) \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Virslietotājs vai administrators izvēlas konkrētu saturu un atver satura dzēšanas formu.
     + Sistēma pārbauda lietotāja piekļuves tiesības (MOD vai ADM lomu). Ja tiesības nav pietiekamas, piekļuve tiek liegta un tiek izvadīts EMSG_26.
-    + Izpildītājs norāda pārkāptā noteikuma numuru, pēc nepieciešamības pievieno paskaidrojumu un apstiprina dzēšanu. Ja pārkāptā noteikuma numurs nav norādīts, tiek izvadīts EMSG_04.
+    + Izpildītājs norāda pārkāptā noteikuma numuru, pēc nepieciešamības pievieno paskaidrojumu un apstiprina dzēšanu. Ja pārkāptā noteikuma numurs nav norādīts, tiek izvadīts EMSG_04. Ja paskaidrojums pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27.
     + Sistēma dzēš izvēlēto saturu no datubāzes. Ja izvēlētais saturs ir ceļojuma grupa, sistēma to arhivē, iestatot arhivēšanas pazīmi uz TRUE. Sistēma reģistrē veikto darbību tabulā auditacijas_zurnals, saglabājot izpildītāja identifikatoru, darbības veidu, satura veidu un identifikatoru, satura autoru kā mērķa lietotāju, pārkāptā noteikuma numuru, paskaidrojumu un darbības veikšanas datumu un laiku.
     + Sistēma izsauc CH_04 ar paziņojumu SMSG_22, lai informētu satura autoru par veikto moderācijas darbību.
     + Sistēma parāda izpildītājam apstiprinājuma paziņojumu SMSG_29.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_22, SMSG_29; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_26]
+  [Paziņojumi: SMSG_22, SMSG_29; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_26, EMSG_27]
 ) <FT_37>
 
 #function-table(
@@ -1282,23 +1284,23 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "MD_05",
   [Virslietotājs un administrators var izdot oficiālu brīdinājumu lietotājam par noteikumu pārkāpumu.],
   [
-    Mērķa lietotāja ID (tiek iegūts automātiski) \ 
-    Pārkāptā noteikuma numurs - izvēle no saraksta - obligāts lauks \
-    Brīdinājuma paskaidrojums - teksts - neobligāts lauks) \
-    Saistītā ziņojuma ID - neobligāts lauks (aizpildās automātiski, ja darbība uzsākta no ziņojuma; tukšs, ja darbība veikta bez ziņojuma) \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Mērķa lietotāja ID - vesels skaitlis (tiek iegūts automātiski) \
+    Pārkāptā noteikuma numurs - izvēle no saraksta (kodi 1-6, tie paši kā ziņojumu kategorijām) - obligāts lauks \
+    Brīdinājuma paskaidrojums - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Saistītā ziņojuma ID - vesels skaitlis - neobligāts lauks (aizpildās automātiski, ja darbība uzsākta no ziņojuma; tukšs, ja darbība veikta bez ziņojuma) \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Virslietotājs vai administrators izvēlas lietotāja profilu un pieprasa brīdinājuma izdošanu.
     + Sistēma pārbauda izpildītāja piekļuves tiesības un mērķa lietotāja lomu. Brīdinājumu var izdot MOD vai ADM lietotājs parastajam vai verificētajam reģistrētajam lietotājam. Ja tiesības nav pietiekamas, tiek izvadīts EMSG_26.
-    + Izpildītājs izvēlas pārkāptā noteikuma numuru, pēc nepieciešamības norāda iemeslu un apstiprina brīdinājuma sūtīšanu. Ja pārkāptā noteikuma numurs nav norādīts, tiek izvadīts EMSG_04.
+    + Izpildītājs izvēlas pārkāptā noteikuma numuru, pēc nepieciešamības norāda iemeslu un apstiprina brīdinājuma sūtīšanu. Ja pārkāptā noteikuma numurs nav norādīts, tiek izvadīts EMSG_04. Ja paskaidrojums pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27.
     + Sistēma reģistrē brīdinājumu tabulā auditacijas_zurnals, saglabājot izpildītāja identifikatoru, mērķa lietotāja identifikatoru, pārkāptā noteikuma numuru, paskaidrojumu un brīdinājuma izdošanas datumu un laiku.
     + Sistēma izsauc CH_04 ar brīdinājuma paziņojumu SMSG_21.
     + Sistēma parāda izpildītājam apstiprinājumu SMSG_30.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_21, SMSG_30; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_26]
+  [Paziņojumi: SMSG_21, SMSG_30; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_26, EMSG_27]
 ) <FT_38>
 
 #function-table(
@@ -1306,22 +1308,22 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "MD_06",
   [Virslietotājs un administrators var pilnībā bloķēt pārkāpēja piekļuvi platformai.],
   [
-    Bloķējamā lietotāja ID (tiek iegūts automātiski) \ 
-    Pārkāptā noteikuma numurs - izvēle no saraksta - obligāts lauks \
-    Bloķēšanas iemesls - teksts - neobligāts lauks) \
-    Saistītā ziņojuma ID - neobligāts lauks (aizpildās automātiski, ja darbība uzsākta no ziņojuma; tukšs, ja darbība veikta bez ziņojuma) \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Bloķējamā lietotāja ID - vesels skaitlis (tiek iegūts automātiski) \
+    Pārkāptā noteikuma numurs - izvēle no saraksta (kodi 1-6, tie paši kā ziņojumu kategorijām) - obligāts lauks \
+    Bloķēšanas iemesls - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Saistītā ziņojuma ID - vesels skaitlis - neobligāts lauks (aizpildās automātiski, ja darbība uzsākta no ziņojuma; tukšs, ja darbība veikta bez ziņojuma) \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Virslietotājs vai administrators izvēlas lietotāja profilu un pieprasa tā bloķēšanu.
     + Sistēma pārbauda izpildītāja piekļuves tiesības un mērķa lietotāja lomu. MOD vai ADM lietotājs var bloķēt parastā vai verificētā reģistrētā lietotāja kontu. Ja tiesības nav pietiekamas, tiek izvadīts EMSG_26.
-    + Izpildītājs izvēlas pārkāptā noteikuma numuru, pēc nepieciešamības norāda bloķēšanas iemeslu un apstiprina darbību. Ja pārkāptā noteikuma numurs nav norādīts, tiek izvadīts EMSG_04.
+    + Izpildītājs izvēlas pārkāptā noteikuma numuru, pēc nepieciešamības norāda bloķēšanas iemeslu un apstiprina darbību. Ja pārkāptā noteikuma numurs nav norādīts, tiek izvadīts EMSG_04. Ja iemesls pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27.
     + Sistēma atjaunina lietotāja konta statusu datubāzē uz 0 (bloķēts), pārtrauc visas lietotāja aktīvās autorizācijas sesijas un laukam push_zetons piešķir NULL vērtību. Bloķējums ir spēkā, līdz virslietotājs vai administrators atjauno piekļuvi (MD_09). Sistēma reģistrē bloķēšanas darbību tabulā auditacijas_zurnals.
     + Sistēma parāda izpildītājam paziņojumu SMSG_31.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_31; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_26]
+  [Paziņojumi: SMSG_31; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_26, EMSG_27]
 ) <FT_39>
 
 #function-table(
@@ -1329,24 +1331,24 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "MD_07",
   [Virslietotājs un administrators var uz noteiktu laika periodu apturēt lietotāja konta darbību.],
   [
-    Mērķa lietotāja ID (tiek iegūts automātiski) \ 
-    Deaktivizācijas ilgums dienās - skaitlis - obligāts lauks \
-    Pārkāptā noteikuma numurs - izvēle no saraksta - obligāts lauks \
-    Deaktivizācijas iemesls - teksts - neobligāts lauks) \
-    Saistītā ziņojuma ID - neobligāts lauks (aizpildās automātiski, ja darbība uzsākta no ziņojuma; tukšs, ja darbība veikta bez ziņojuma) \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Mērķa lietotāja ID - vesels skaitlis (tiek iegūts automātiski) \
+    Deaktivizācijas ilgums dienās - vesels skaitlis (pozitīvs) - obligāts lauks \
+    Pārkāptā noteikuma numurs - izvēle no saraksta (kodi 1-6, tie paši kā ziņojumu kategorijām) - obligāts lauks \
+    Deaktivizācijas iemesls - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Saistītā ziņojuma ID - vesels skaitlis - neobligāts lauks (aizpildās automātiski, ja darbība uzsākta no ziņojuma; tukšs, ja darbība veikta bez ziņojuma) \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Virslietotājs vai administrators norāda lietotāju un izvēlas konta temporāru deaktivizēšanu.
     + Sistēma pārbauda izpildītāja piekļuves tiesības un mērķa lietotāja lomu. MOD vai ADM lietotājs var uz laiku deaktivizēt parastā vai verificētā reģistrētā lietotāja kontu. Ja tiesības nav pietiekamas, tiek izvadīts EMSG_26.
     + Sistēma pārbauda konta statusu. Ja konts ir bloķēts, deaktivizēšana netiek veikta un tiek izvadīts EMSG_31, lai bloķējumu nevarētu aizstāt ar ierobežojumu uz laiku.
-    + Izpildītājs izvēlas pārkāptā noteikuma numuru, norāda deaktivizācijas ilgumu dienās, pēc nepieciešamības pievieno paskaidrojumu un apstiprina darbību. Ja kāds no obligātajiem laukiem nav aizpildīts, tiek izvadīts EMSG_04. Deaktivizācijas ilgumam jābūt pozitīvam veselam skaitlim.
+    + Izpildītājs izvēlas pārkāptā noteikuma numuru, norāda deaktivizācijas ilgumu dienās, pēc nepieciešamības pievieno paskaidrojumu un apstiprina darbību. Ja kāds no obligātajiem laukiem nav aizpildīts, tiek izvadīts EMSG_04. Ja iemesls pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27. Ja deaktivizācijas ilgums nav pozitīvs vesels skaitlis, tiek izvadīts EMSG_32.
     + Sistēma iestata lietotāja konta statusu uz 2 (deaktivizēts) un aprēķina deaktivizācijas beigu datumu, pieskaitot pašreizējam datumam un laikam norādīto dienu skaitu. Iegūtais datums tiek saglabāts laukā deaktivizets_lidz. Sistēma reģistrē darbību tabulā auditacijas_zurnals.
     + Sistēma pārtrauc lietotāja aktīvās sesijas, laukam push_zetons piešķir NULL vērtību un parāda izpildītājam paziņojumu SMSG_32.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_32; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_26, EMSG_31]
+  [Paziņojumi: SMSG_32; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_26, EMSG_27, EMSG_31, EMSG_32]
 ) <FT_40>
 
 #function-table(
@@ -1354,22 +1356,22 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "MD_08",
   [Virslietotājs un administrators var labot vai dzēst neatbilstošu profila informāciju (piemēram, nepienācīgu vārdu, aprakstu vai attēlu).],
   [
-    Mērķa lietotāja ID (tiek iegūts automātiski) \ 
-    Labojamie profila lauki (piem., vārds, apraksts, attēls) - teksts/fails - neobligāti lauki \
-    Pārkāptā noteikuma numurs - izvēle no saraksta - neobligāts lauks \
-    Rediģēšanas iemesls / paskaidrojums - teksts - neobligāts lauks \
-    Saistītā ziņojuma ID - neobligāts lauks (aizpildās automātiski, ja darbība uzsākta no ziņojuma; tukšs, ja darbība veikta bez ziņojuma) \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Mērķa lietotāja ID - vesels skaitlis (tiek iegūts automātiski) \
+    Labojamie profila lauki (piem., vārds un uzvārds - teksts līdz 100 rakstzīmēm katrs, apraksts - teksts līdz 500 rakstzīmēm, attēls - fails) - neobligāti lauki \
+    Pārkāptā noteikuma numurs - izvēle no saraksta (kodi 1-6, tie paši kā ziņojumu kategorijām) - neobligāts lauks \
+    Rediģēšanas iemesls / paskaidrojums - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Saistītā ziņojuma ID - vesels skaitlis - neobligāts lauks (aizpildās automātiski, ja darbība uzsākta no ziņojuma; tukšs, ja darbība veikta bez ziņojuma) \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Virslietotājs vai administrators atver lietotāja profila rediģēšanas formu moderācijas rīkos.
     + Sistēma pārbauda izpildītāja piekļuves tiesības un mērķa lietotāja lomu. MOD vai ADM lietotājs var rediģēt parastā vai verificētā reģistrētā lietotāja profila publisko informāciju. Ja tiesības nav pietiekamas, tiek izvadīts EMSG_26.
     + Izpildītājs veic nepieciešamās izmaiņas profila laukos, norāda iemeslu (un pēc nepieciešamības pārkāptā noteikuma numuru) un apstiprina saglabāšanu.
-    + Sistēma pārbauda ievadītos datus, atjaunina atbilstošos profila laukus datubāzē un reģistrē veikto darbību tabulā auditacijas_zurnals. Pēc veiksmīgas saglabāšanas izpildītājam tiek parādīts SMSG_02.
+    + Sistēma pārbauda ievadītos datus. Ja kāds teksta lauks pārsniedz norādīto garumu, tiek izvadīts EMSG_27. Pēc tam sistēma atjaunina atbilstošos profila laukus datubāzē un reģistrē veikto darbību tabulā auditacijas_zurnals. Pēc veiksmīgas saglabāšanas izpildītājam tiek parādīts SMSG_02.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_02; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_26]
+  [Paziņojumi: SMSG_02; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_26, EMSG_27]
 ) <FT_41>
 
 #function-table(
@@ -1377,21 +1379,21 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "MD_09",
   [Virslietotājs un administrators var atjaunot piekļuvi bloķētam vai deaktivizētam kontam.],
   [
-    Mērķa konta ID (tiek iegūts automātiski, izvēloties kontu) \
-    Atjaunošanas iemesls - teksts - neobligāts lauks \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Mērķa konta ID - vesels skaitlis (tiek iegūts automātiski, izvēloties kontu) \
+    Atjaunošanas iemesls - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Virslietotājs vai administrators izvēlas lietotāja profilu vai kontu virslietotāju sarakstā un pieprasa piekļuves atjaunošanu.
     + Sistēma pārbauda izpildītāja piekļuves tiesības un mērķa konta lomu. Virslietotājs (MOD) var atjaunot tikai parastā vai verificētā reģistrētā lietotāja kontu. Administrators (ADM) var atjaunot parastā vai verificētā reģistrētā lietotāja, kā arī virslietotāja kontu. Savu kontu atjaunot nevar. Ja tiesības nav pietiekamas, darbība netiek veikta un tiek izvadīts EMSG_26.
     + Sistēma pārbauda, vai konts ir bloķēts vai deaktivizēts. Ja konts jau ir aktīvs, tiek izvadīts EMSG_29.
-    + Izpildītājs pēc nepieciešamības norāda atjaunošanas iemeslu un apstiprina darbību.
+    + Izpildītājs pēc nepieciešamības norāda atjaunošanas iemeslu un apstiprina darbību. Ja iemesls pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27.
     + Sistēma iestata konta statusu uz 1 (aktīvs) un laukam deaktivizets_lidz piešķir NULL vērtību. Konta loma un virslietotāja aktīvais periods netiek mainīti. Sistēma reģistrē darbību tabulā auditacijas_zurnals.
     + Sistēma parāda izpildītājam paziņojumu SMSG_38.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_38; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_26, EMSG_29]
+  [Paziņojumi: SMSG_38; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_26, EMSG_27, EMSG_29]
 ) <FT_47>
 
 #function-table(
@@ -1399,22 +1401,22 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "MD_10",
   [Virslietotājs un administrators var izskatīt iesniegto ziņojumu, mainīt tā statusu un pierakstīt lēmumu.],
   [
-    Ziņojuma ID (tiek iegūts automātiski, izvēloties ziņojumu) \
+    Ziņojuma ID - vesels skaitlis (tiek iegūts automātiski, izvēloties ziņojumu) \
     Jaunais statuss - izvēle no saraksta (izskatīšanā, izskatīts) - obligāts lauks \
-    Lēmums - teksts līdz 500 rakstzīmēm - obligāts lauks, ja statuss ir "izskatīts" \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Lēmums - teksts (līdz 500 rakstzīmēm) - obligāts lauks, ja statuss ir "izskatīts" \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Virslietotājs vai administrators ziņojumu sarakstā (MD_02) izvēlas ziņojumu.
     + Sistēma pārbauda izpildītāja piekļuves tiesības (MOD vai ADM lomu). Izpildītājs nevar izskatīt ziņojumu, kurā tas pats ir iesniedzējs vai mērķa lietotājs. Ja tiesības nav pietiekamas, tiek izvadīts EMSG_26.
     + Ja ziņojuma statuss jau ir 2 (izskatīts), tiek izvadīts EMSG_30.
-    + Izpildītājs norāda jauno statusu un, ja ziņojums ir izskatīts, lēmumu. Ja obligātie lauki nav aizpildīti, tiek izvadīts EMSG_04. Ja ziņojumā konstatēts noteikumu pārkāpums, izpildītājs no ziņojuma uzsāk satura dzēšanu (MD_04), brīdinājumu (MD_05), bloķēšanu (MD_06), deaktivizēšanu (MD_07) vai profila rediģēšanu (MD_08), un ziņojuma ID darbības formā tiek aizpildīts automātiski. Ja pārkāpuma nav, izpildītājs ziņojumu atzīmē kā izskatītu un lēmumā norāda, ka pārkāpums nav konstatēts.
+    + Izpildītājs norāda jauno statusu un, ja ziņojums ir izskatīts, lēmumu. Ja obligātie lauki nav aizpildīti, tiek izvadīts EMSG_04. Ja lēmums pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27. Ja ziņojumā konstatēts noteikumu pārkāpums, izpildītājs no ziņojuma uzsāk satura dzēšanu (MD_04), brīdinājumu (MD_05), bloķēšanu (MD_06), deaktivizēšanu (MD_07) vai profila rediģēšanu (MD_08), un ziņojuma ID darbības formā tiek aizpildīts automātiski. Ja pārkāpuma nav, izpildītājs ziņojumu atzīmē kā izskatītu un lēmumā norāda, ka pārkāpums nav konstatēts.
     + Sistēma tabulā moderacijas_zinojums saglabā statusu un izskatītāju, bet izskatītam ziņojumam arī izskatīšanas datumu un lēmumu.
     + Sistēma parāda paziņojumu SMSG_39.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_39; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_26, EMSG_30]
+  [Paziņojumi: SMSG_39; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_26, EMSG_27, EMSG_30]
 ) <FT_48>
 
 === Administrēšanas modulis
@@ -1426,22 +1428,22 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "AM_01",
   [Administrators var izveidot jaunu virslietotāja (MOD) kontu sistēmā.],
   [
-    Lietotājvārds - teksts - obligāts lauks \ 
-    E-pasta adrese - teksts - obligāts lauks \
-    Sākotnējā parole - teksts - obligāts lauks \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Lietotājvārds - teksts (līdz 40 rakstzīmēm) - obligāts lauks \
+    E-pasta adrese - teksts (līdz 140 rakstzīmēm, unikāls) - obligāts lauks \
+    Sākotnējā parole - teksts (vismaz 12 rakstzīmes, ar lielo burtu, mazo burtu, ciparu un simbolu) - obligāts lauks \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Administrators atver virslietotāja konta izveides logu.
     + Sistēma pārbauda izpildītāja lomu. Ja lietotājs nav administrators (ADM), piekļuve tiek liegta un tiek izvadīts EMSG_26.
     + Administrators aizpilda nepieciešamos laukus un apstiprina izveidi.
-    + Sistēma pārbauda, vai visi obligātie lauki ir aizpildīti. Ja kāds no obligātajiem laukiem nav aizpildīts, tiek izvadīts EMSG_04. Sistēma pārbauda e-pasta adreses un lietotājvārda unikālumu. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23. Ja sākotnējā parole neatbilst drošības prasībām, tiek izvadīts EMSG_06.
+    + Sistēma pārbauda, vai visi obligātie lauki ir aizpildīti. Ja kāds no obligātajiem laukiem nav aizpildīts, tiek izvadīts EMSG_04. Ja e-pasta adrese neatbilst e-pasta formātam, tiek izvadīts EMSG_32. Sistēma pārbauda e-pasta adreses un lietotājvārda unikālumu. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23. Ja sākotnējā parole neatbilst drošības prasībām, tiek izvadīts EMSG_06. Ja lietotājvārds pārsniedz 40 vai e-pasta adrese 140 rakstzīmes, tiek izvadīts EMSG_27.
     + Ja ievadītie dati ir korekti, sistēma izveido jaunu virslietotāja kontu datubāzē. Sistēma automātiski ģenerē lietotāja ID, piešķir reģistrācijas datumu, iestata lomu uz 2 (virslietotājs), konta statusu uz 1 (aktīvs), autentifikācijas veidu uz 0 (e-pasts un parole) un verifikācijas statusu uz 0 (nav verificēts). Lauks piekrisana_gdpr tiek iestatīts uz FALSE, jo virslietotājs kontu nereģistrē pats un piekrišana tam netiek prasīta; privātuma iestatījumiem tiek piešķirtas noklusējuma vērtības. Parole tiek saglabāta jaucējvērtības veidā, izmantojot Argon2id algoritmu. Sistēma reģistrē konta izveidi tabulā auditacijas_zurnals.
     + Sistēma attēlo paziņojumu SMSG_33.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_33; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_05, EMSG_06, EMSG_23, EMSG_26]
+  [Paziņojumi: SMSG_33; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_05, EMSG_06, EMSG_23, EMSG_26, EMSG_27, EMSG_32]
 ) <FT_42>
 
 #function-table(
@@ -1449,10 +1451,10 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "AM_02",
   [Administrators var iestatīt konkrētu laika periodu, kurā virslietotāja konts ir aktīvs.],
   [
-    Virslietotāja konta ID (tiek iegūts automātiski, izvēloties kontu) \ 
-    Aktivizācijas datums un laiks - datums/laiks - obligāts lauks \
-    Deaktivizācijas datums un laiks - datums/laiks - obligāts lauks \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Virslietotāja konta ID - vesels skaitlis (tiek iegūts automātiski, izvēloties kontu) \
+    Aktivizācijas datums un laiks - datums un laiks - obligāts lauks \
+    Deaktivizācijas datums un laiks - datums un laiks (vēlāks par aktivizācijas laiku) - obligāts lauks \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Administrators izvēlas virslietotāja kontu un atver laika iestatījumu formu.
@@ -1472,10 +1474,10 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "AM_03",
   [Administrators var pārskatīt virslietotāju veikto darbību auditācijas žurnālu.],
   [
-    Virslietotāja konta ID - skaitlis - neobligāts lauks \ 
-    Darbības veids - izvēle no saraksta - neobligāts lauks \
-    Sākuma un beigu datums - datumu izvēle - neobligāti lauki \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Virslietotāja konta ID - vesels skaitlis - neobligāts lauks \
+    Darbības veids - izvēle no saraksta (satura dzēšana, brīdinājums, bloķēšana, deaktivizēšana, piekļuves atjaunošana, profila rediģēšana, virslietotāja izveide, aktīvā perioda iestatīšana, virslietotāja deaktivizēšana, virslietotāja dzēšana) - neobligāts lauks \
+    Sākuma un beigu datums - datums - neobligāti lauki \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Administrators pieprasa virslietotāju darbību žurnāla skatu.
@@ -1493,19 +1495,20 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "AM_04",
   [Administrators var nekavējoties apturēt virslietotāja konta darbību un piekļuves tiesības.],
   [
-    Virslietotāja konta ID (tiek iegūts automātiski, izvēloties kontu) \ 
-    Deaktivizācijas iemesls - teksts - neobligāts lauks \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Virslietotāja konta ID - vesels skaitlis (tiek iegūts automātiski, izvēloties kontu) \
+    Deaktivizācijas iemesls - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Administrators atver virslietotāju sarakstu un pieprasa konkrēta konta tūlītēju deaktivizēšanu.
     + Sistēma pārbauda izpildītāja lomu. Ja lietotājs nav administrators (ADM), piekļuve tiek liegta un tiek izvadīts EMSG_26.
+    + Sistēma pārbauda iemesla garumu. Ja tas pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27.
     + Sistēma maina izvēlētā virslietotāja konta statusu uz 2 (deaktivizēts), laukam deaktivizets_lidz piešķir NULL vērtību (bez beigu termiņa), pārtrauc visas virslietotāja aktīvās autorizācijas sesijas un laukam push_zetons piešķir NULL vērtību. Konts paliek deaktivizēts, līdz administrators atjauno piekļuvi (MD_09). Sistēma reģistrē darbību tabulā auditacijas_zurnals.
     + Sistēma attēlo paziņojumu SMSG_35.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_35; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_26]
+  [Paziņojumi: SMSG_35; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_26, EMSG_27]
 ) <FT_45>
 
 #function-table(
@@ -1513,22 +1516,22 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   "AM_05",
   [Administrators var pilnībā dzēst virslietotāja kontu no sistēmas.],
   [
-    Virslietotāja konta ID (tiek iegūts automātiski, izvēloties kontu) \ 
-    Dzēšanas iemesls / paskaidrojums - teksts - neobligāts lauks \
-    Dzēšanas apstiprinājuma izvēle - loģiskais tips (Jā/Nē) - obligāts lauks \
-    Izpildītāja loma (tiek iegūta automātiski)
+    Virslietotāja konta ID - vesels skaitlis (tiek iegūts automātiski, izvēloties kontu) \
+    Dzēšanas iemesls / paskaidrojums - teksts (līdz 500 rakstzīmēm) - neobligāts lauks \
+    Dzēšanas apstiprinājuma izvēle - loģiskā vērtība (Jā/Nē) - obligāts lauks \
+    Izpildītāja loma - vesels skaitlis (tiek iegūta automātiski)
   ],
   [
     + Administrators pieprasa virslietotāja konta dzēšanu.
     + Sistēma pārbauda izpildītāja lomu. Ja lietotājs nav administrators (ADM), piekļuve tiek liegta un tiek izvadīts EMSG_26.
-    + Administrators pēc nepieciešamības norāda virslietotāja konta dzēšanas iemeslu.
+    + Administrators pēc nepieciešamības norāda virslietotāja konta dzēšanas iemeslu. Ja iemesls pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27.
     + Sistēma izvada apstiprinājuma paziņojumu SMSG_36 un pieprasa administratoram apstiprināt konta dzēšanu. Ja administrators dzēšanu neapstiprina, darbība tiek atcelta.
     + Ja administrators apstiprina dzēšanu, sistēma reģistrē dzēšanas darbību un tās iemeslu tabulā auditacijas_zurnals, pārtrauc virslietotāja aktīvās autorizācijas sesijas un dzēš virslietotāja konta ierakstu no datubāzes. Auditācijas žurnāla ieraksti tiek saglabāti arī pēc virslietotāja konta dzēšanas, bet anonimizēti tāpat kā funkcijā LM_04.
     + Sistēma attēlo paziņojumu SMSG_37.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_36, SMSG_37; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_26]
+  [Paziņojumi: SMSG_36, SMSG_37; Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_26, EMSG_27]
 ) <FT_46>
 
 == Nefunkcionālās prasības
@@ -1599,10 +1602,10 @@ Loģiskajā modelī katra entitāte ir kļuvusi par tabulu ar primāro atslēgu 
   caption: [Datubāzes loģiskais modelis],
 ) <fig-db-logical>
 
-@fig-db-logical parāda tabulas ar kolonnām un atslēgu apzīmējumiem (PK – primārā atslēga, FK – ārējā atslēga; primārās atslēgas kolonnas ir pasvītrotas). Katra līnija savieno ārējās atslēgas kolonnu (FK) ar tās tabulas primārās atslēgas kolonnu (PK), uz kuru tā atsaucas; simbols „vārna” pie FK apzīmē „daudzi”, dubultā svītra pie PK – „viens”. Divas līnijas starp vienām un tām pašām tabulām nozīmē divas ārējās atslēgas (piemēram, saderības vērtētājs un vērtētais lietotājs).
+@fig-db-logical parāda tabulas ar kolonnām un atslēgu apzīmējumiem (PK - primārā atslēga, FK - ārējā atslēga; primārās atslēgas kolonnas ir pasvītrotas). Katra līnija savieno ārējās atslēgas kolonnu (FK) ar tās tabulas primārās atslēgas kolonnu (PK), uz kuru tā atsaucas; simbols „vārna” pie FK apzīmē „daudzi”, dubultā svītra pie PK - „viens”. Divas līnijas starp vienām un tām pašām tabulām nozīmē divas ārējās atslēgas (piemēram, saderības vērtētājs un vērtētais lietotājs).
 
 === Datubāzes fiziskais modelis
-Fiziskajā modelī katrai kolonnai ir piešķirts datu tips. Primārās atslēgas ir veseli skaitļi (INTEGER), kuru vērtības datubāze ģenerē automātiski. Datumi un laiki glabājas kā TIMESTAMP vai DATE, atzīmes (loma, statuss, redzamība u.c.) – kā SMALLINT ar kodu atšifrējumu tabulu aprakstos (3.1.3).
+Fiziskajā modelī katrai kolonnai ir piešķirts datu tips. Primārās atslēgas ir veseli skaitļi (INTEGER), kuru vērtības datubāze ģenerē automātiski. Datumi un laiki glabājas kā TIMESTAMP vai DATE, atzīmes (loma, statuss, redzamība u.c.) - kā SMALLINT ar kodu atšifrējumu tabulu aprakstos (3.1.3).
 
 #figure(
   image("assets/db_physical.png", width: 100%),
@@ -1682,7 +1685,7 @@ Sākumlapas skats ir pirmais skats, ko redz vieslietotājs. Tajā tiek realizēt
 #figure( image("assets/skati/extr/image17.png", width: skats_w), caption: [Sākumlapas skats], )
 
 === Reģistrācijas skats
-Reģistrācijas skatā tiek realizētas funkcijas LM_01 "Izveidot profilu" un LM_02 "Izveidot profilu OAuth2". Lietotājs aizpilda laukus "Username", "Email" un "Password", piekrīt lietošanas noteikumiem un GDPR un nospiež pogu "Create account" vai izvēlas reģistrāciju ar Google vai Apple kontu. Kļūdu gadījumos tiek parādīti paziņojumi EMSG_04–EMSG_08. Pēc sekmīgas reģistrācijas tiek parādīts paziņojums SMSG_01 "Profils veiksmīgi izveidots", un lietotājs var turpināt uz verifikāciju vai apskatīt sākuma skatu bez tās.
+Reģistrācijas skatā tiek realizētas funkcijas LM_01 "Izveidot profilu" un LM_02 "Izveidot profilu OAuth2". Lietotājs aizpilda laukus "Username", "Email" un "Password", piekrīt lietošanas noteikumiem un GDPR un nospiež pogu "Create account" vai izvēlas reģistrāciju ar Google vai Apple kontu. Kļūdu gadījumos tiek parādīti paziņojumi EMSG_04-EMSG_08. Pēc sekmīgas reģistrācijas tiek parādīts paziņojums SMSG_01 "Profils veiksmīgi izveidots", un lietotājs var turpināt uz verifikāciju vai apskatīt sākuma skatu bez tās.
 
 #figure( image("assets/skati/extr/image13.png", width: skats_w), caption: [Reģistrācijas skats], )
 
@@ -1765,7 +1768,7 @@ Sadaļā "Privacy and security" ir slēdži "Messages from other travelers" un "
 
 @pielikums-mbti satur 20 apgalvojumus, ar kuriem lietotājs izpilda MBTI personības tipa testu (funkcija SM_01). Katram apgalvojumam lietotājs izvēlas skaitli no 1 (pilnīgi nepiekrītu) līdz 5 (pilnīgi piekrītu). Apgalvojumi ir sadalīti četrās grupās, katra grupa nosaka vienu MBTI dimensiju: E vai I (enerģijas avots), S vai N (informācijas uztvere), T vai F (lēmumu pieņemšana), J vai P (dzīves organizēšana).
 
-Rezultātu nosaka šādi. Katram apgalvojumam tabulā norādīts burts, par kuru tas liecina, ja lietotājs tam piekrīt. Apgalvojumiem ar punktu aprēķinu "atbilde" punkti ir izvēlētais skaitlis, bet apgalvojumiem ar aprēķinu "6 – atbilde" punkti ir 6 mīnus izvēlētais skaitlis, lai augstāks punktu skaits visās grupās nozīmētu to pašu pirmo burtu (E, S, T, J). Katras grupas piecu apgalvojumu punktus saskaita; summa ir no 5 līdz 25. Ja summa ir 16 vai vairāk, dimensijai piešķir pirmo burtu (E, S, T vai J), bet, ja 15 vai mazāk, otro burtu (I, N, F vai P); summa 15 ir vidusvērtība, un to piešķir otrajam burtam. Četru dimensiju burti kopā veido MBTI tipu, piemēram, INFP. Šis ir vienkāršots paštests, kas tikai tuvina oficiālo MBTI novērtējumu.
+Rezultātu nosaka šādi. Katram apgalvojumam tabulā norādīts burts, par kuru tas liecina, ja lietotājs tam piekrīt. Apgalvojumiem ar punktu aprēķinu "atbilde" punkti ir izvēlētais skaitlis, bet apgalvojumiem ar aprēķinu "6 - atbilde" punkti ir 6 mīnus izvēlētais skaitlis, lai augstāks punktu skaits visās grupās nozīmētu to pašu pirmo burtu (E, S, T, J). Katras grupas piecu apgalvojumu punktus saskaita; summa ir no 5 līdz 25. Ja summa ir 16 vai vairāk, dimensijai piešķir pirmo burtu (E, S, T vai J), bet, ja 15 vai mazāk, otro burtu (I, N, F vai P); summa 15 ir vidusvērtība, un to piešķir otrajam burtam. Četru dimensiju burti kopā veido MBTI tipu, piemēram, INFP. Šis ir vienkāršots paštests, kas tikai tuvina oficiālo MBTI novērtējumu.
 
 #appendix(
   caption: "MBTI testa apgalvojumi un punktu aprēķins",
@@ -1779,26 +1782,26 @@ Rezultātu nosaka šādi. Katram apgalvojumam tabulā norādīts burts, par kuru
     [1.], [Ballītēs es viegli uzsāku sarunu ar svešiniekiem.], [E], [atbilde],
     [2.], [Pēc dienas starp cilvēkiem es jūtos enerģijas pilns.], [E], [atbilde],
     [3.], [Ceļojumā man patīk iepazīties ar jauniem cilvēkiem.], [E], [atbilde],
-    [4.], [Brīvu vakaru es labprātāk pavadu vienatnē.], [I], [6 – atbilde],
-    [5.], [Lielā kompānijā es vairāk klausos nekā runāju.], [I], [6 – atbilde],
+    [4.], [Brīvu vakaru es labprātāk pavadu vienatnē.], [I], [6 - atbilde],
+    [5.], [Lielā kompānijā es vairāk klausos nekā runāju.], [I], [6 - atbilde],
     table.cell(colspan: 4, fill: luma(235))[*2. grupa: Kā tu uztver informāciju?*],
     [6.], [Es pievēršu uzmanību detaļām un konkrētiem faktiem.], [S], [atbilde],
     [7.], [Es uzticos pārbaudītiem risinājumiem.], [S], [atbilde],
     [8.], [Pirms ceļojuma man svarīga ir praktiska informācija: cenas, transports, laiki.], [S], [atbilde],
-    [9.], [Es bieži domāju par nākotnes iespējām un jaunām idejām.], [N], [6 – atbilde],
-    [10.], [Mani vairāk interesē vietas atmosfēra un stāsts nekā fakti par to.], [N], [6 – atbilde],
+    [9.], [Es bieži domāju par nākotnes iespējām un jaunām idejām.], [N], [6 - atbilde],
+    [10.], [Mani vairāk interesē vietas atmosfēra un stāsts nekā fakti par to.], [N], [6 - atbilde],
     table.cell(colspan: 4, fill: luma(235))[*3. grupa: Kā tu pieņem lēmumus?*],
     [11.], [Pieņemot lēmumu, es galvenokārt paļaujos uz loģiku.], [T], [atbilde],
     [12.], [Es dodu priekšroku godīgai kritikai, pat ja tā ir nepatīkama.], [T], [atbilde],
     [13.], [Strīdā man svarīgāk ir noskaidrot, kam ir taisnība.], [T], [atbilde],
-    [14.], [Es vispirms domāju, kā mans lēmums ietekmēs citu jūtas.], [F], [6 – atbilde],
-    [15.], [Es viegli sajūtu, kā jūtas cilvēki man apkārt.], [F], [6 – atbilde],
+    [14.], [Es vispirms domāju, kā mans lēmums ietekmēs citu jūtas.], [F], [6 - atbilde],
+    [15.], [Es viegli sajūtu, kā jūtas cilvēki man apkārt.], [F], [6 - atbilde],
     table.cell(colspan: 4, fill: luma(235))[*4. grupa: Kā tu organizē dzīvi?*],
     [16.], [Es ceļojumu saplānoju jau iepriekš.], [J], [atbilde],
     [17.], [Man patīk veidot uzdevumu sarakstus un tos izpildīt.], [J], [atbilde],
     [18.], [Es darbus pabeidzu laikus, negaidot pēdējo brīdi.], [J], [atbilde],
-    [19.], [Man patīk mainīt plānus atkarībā no noskaņojuma.], [P], [6 – atbilde],
-    [20.], [Es labprāt atstāju vietu spontāniem piedzīvojumiem.], [P], [6 – atbilde],
+    [19.], [Man patīk mainīt plānus atkarībā no noskaņojuma.], [P], [6 - atbilde],
+    [20.], [Es labprāt atstāju vietu spontāniem piedzīvojumiem.], [P], [6 - atbilde],
   )
 ]
 
