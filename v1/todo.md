@@ -27,6 +27,7 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 - [ ] **Lietotāju moduļa DPD2:** `LM_04` anonimizē moderācijas ziņojumus un žurnālu, bet diagrammā nav plūsmas uz šīm datu krātuvēm.
 - [ ] **Ziņojumapmaiņu moduļa DPD2:** `CH_04` raksta "Paziņojuma vēstures ierakstu", bet paziņojumu vēsture netiek glabāta.
 - [ ] **Lietotāju moduļa DPD2:** `LM_05`–`LM_07` saglabā vai dzēš push žetonu, bet diagrammā tas nav parādīts.
+- [ ] **MBTI rezultātu plūsmas:** `SM_04` un `SP_07` nolasa MBTI rezultātu, bet saderības un sociālo plūsmu DPD2 (un 1. līmeņa DPD sociālo plūsmu modulim) šādas plūsmas nav.
 - [ ] **Kartes moduļa DPD2:** `MP_01` saglabā lietotāja koordinātas, bet diagrammā nav plūsmas uz "Lietotāju dati".
 
 

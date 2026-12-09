@@ -753,7 +753,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Lietotājs secīgi atbild uz visiem jautājumiem.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
-    + Sistēma pārbauda, vai lietotājs ir sniedzis atbildes uz visiem testa jautājumiem. Ja kāda atbilde nav norādīta, tiek izvadīts EMSG_04. Pēc visu atbilžu saņemšanas sistēma aprēķina lietotāja MBTI personības tipu, saglabā rezultātu un testa izpildes datumu tabulā mbti_rezultats un piesaista rezultātu lietotāja profilam. Atkārtotas testa izpildes gadījumā saderības aprēķinos tiek izmantots jaunākais testa rezultāts.
+    + Sistēma pārbauda, vai lietotājs ir sniedzis atbildes uz visiem testa jautājumiem. Ja kāda atbilde nav norādīta, tiek izvadīts EMSG_04. Pēc visu atbilžu saņemšanas sistēma aprēķina lietotāja MBTI personības tipu, saglabā rezultātu un testa izpildes datumu tabulā mbti_rezultats un piesaista rezultātu lietotāja profilam. Ja lietotājam rezultāts jau ir (tests izpildīts atkārtoti), sistēma to atjaunina.
     + Lietotājs saņem paziņojumu SMSG_09.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
@@ -769,14 +769,14 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     Vecuma diapazons (min./maks.) – skaitļu lauki – neobligāti lauki\
     Meklēšanas rādiuss (km) – skaitļa lauks – neobligāts lauks\
     Dzimums – izvēles lauks – neobligāts lauks\
-    Lietotāja jaunākais MBTI personības tips un profilā norādītās intereses (tiek iegūti automātiski no datubāzes)
+    Lietotāja MBTI personības tips un profilā norādītās intereses (tiek iegūti automātiski no datubāzes)
   ],
   [
     + Lietotājs atver meklēšanas sadaļu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Lietotājs izvēlas vienu vai vairākas meklējamās intereses no tabulā interese glabātā interešu klasifikatora un pēc nepieciešamības norāda papildu meklēšanas filtrus.
     + Sistēma atlasa aktīvus verificētus lietotājus, kuri atbilst norādītajiem vecuma, dzimuma un meklēšanas rādiusa kritērijiem. Ja ir izvēlētas intereses, atlasītajam lietotājam jābūt vismaz vienai no izvēlētajām interesēm. Nenorādītie filtri netiek izmantoti atlasē. No rezultātiem tiek izslēgts pats meklēšanas veicējs un savstarpēji bloķētie lietotāji.
-    + Sistēma aprēķina kopējo saderības procentu, salīdzinot abu lietotāju jaunākos MBTI personības tipus un profilā norādītās intereses. Par katru sakrītošo MBTI tipa pozīciju tiek piešķirti 15 procentpunkti. Ja lietotājiem ir vismaz divas kopīgas intereses, par katru kopīgo interesi tiek piešķirti 10 procentpunkti, nepārsniedzot 40 procentpunktus par interesēm. Maksimālais kopējais saderības rezultāts ir 100%. Ja kādam no lietotājiem nav MBTI testa rezultāta, pilnais saderības rezultāts netiek aprēķināts. //todo: japielabo sderibas fn
+    + Sistēma aprēķina kopējo saderības procentu, salīdzinot abu lietotāju MBTI personības tipus un profilā norādītās intereses. Par katru sakrītošo MBTI tipa pozīciju tiek piešķirti 15 procentpunkti. Ja lietotājiem ir vismaz divas kopīgas intereses, par katru kopīgo interesi tiek piešķirti 10 procentpunkti, nepārsniedzot 40 procentpunktus par interesēm. Maksimālais kopējais saderības rezultāts ir 100%. Ja kādam no lietotājiem nav MBTI testa rezultāta, pilnais saderības rezultāts netiek aprēķināts. //todo: japielabo sderibas fn
     + Par saderīgiem tiek atlasīti tikai tie lietotāji, kuru kopējais saderības rādītājs sasniedz vismaz 50%. Aprēķinātie saderības rezultāti un aprēķina laiks tiek saglabāti tabulā saderiba. Ja attiecīgajam lietotāju pārim rezultāts jau eksistē, tas tiek atjaunināts.
     + Ja pēc norādītajām interesēm un MBTI kritērijiem nevienu lietotāju neatrod, sistēma parāda paziņojumu SMSG_10.
     + Ja rezultāti tiek atrasti, lietotāji tiek sakārtoti dilstošā secībā pēc saderības procenta un attēloti lietotāja saskarnē. //todo: tiebreaker
@@ -796,7 +796,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs izvēlas apskatīt saderību ar konkrētu lietotāju vai saderības pārskatu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Sistēma nolasa attiecīgā lietotāju pāra saderības rezultātu no tabulas saderiba. Ja rezultāts neeksistē vai pēc pēdējā aprēķina (aprekina_laiks) kādam no abiem lietotājiem ir mainītas intereses (tabulas lietotajs lauks intereses_atjauninatas) vai saglabāts jauns MBTI testa rezultāts (tabulas mbti_rezultats lauks izpildes_datums), sistēma veic saderības aprēķinu atbilstoši funkcijā SM_02 definētajam algoritmam un saglabā vai atjaunina rezultātu datubāzē. Ja kādam lietotājam nav MBTI testa rezultāta, sistēma norāda, ka pilnais saderības rezultāts nav pieejams.
+    + Sistēma nolasa attiecīgā lietotāju pāra saderības rezultātu no tabulas saderiba. Ja rezultāts neeksistē vai pēc pēdējā aprēķina (aprekina_laiks) kādam no abiem lietotājiem ir mainītas intereses (tabulas lietotajs lauks intereses_atjauninatas) vai MBTI testa rezultāts (tabulas mbti_rezultats lauks izpildes_datums) ir saglabāts vai atjaunināts, sistēma veic saderības aprēķinu atbilstoši funkcijā SM_02 definētajam algoritmam un saglabā vai atjaunina rezultātu datubāzē. Ja kādam lietotājam nav MBTI testa rezultāta, sistēma norāda, ka pilnais saderības rezultāts nav pieejams.
     + Sistēma attēlo rezultātu vizuālā pārskatā (saderības %, kopīgās intereses un MBTI tipu aprakstu).
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1612,7 +1612,7 @@ Fiziskajā modelī katrai kolonnai ir piešķirts datu tips. Primārās atslēga
 @fig-db-physical parāda tās pašas tabulas, papildinot kolonnas ar datu tipiem. Atzīme NULL pie tipa norāda, ka kolonna pieļauj tukšu vērtību; kolonnām bez šīs atzīmes ir ierobežojums NOT NULL.
 
 === Datubāzes tabulu apraksti
-Katras tabulas aprakstā (@dbt-lietotajs un turpmākajās tabulās) ir norādīts kolonnas nosaukums, datu tips (kopā ar uzskaitāmo vērtību atšifrējumu), apraksts, vai kolonna pieļauj NULL, un atslēgas veids (PK, FK vai PK, FK). Pirms katras tabulas norādīts, kuras funkcijas no 2.2.1 tabulas veic datu izveidi (C), nolasīšanu (R), labošanu (U) un dzēšanu (D); „nav paredzēts” nozīmē, ka šajā dokumentā nav funkcijas, kas veic attiecīgo darbību. Sarakstos nav iekļauta izpildītāja sesijas un piekļuves tiesību pārbaude, ko veic visas aizsargātās funkcijas. Ja tabulas ārējā atslēga atsaucas uz citu tabulu, aprakstā norādīts, kas notiek, dzēšot atsauces ierakstu (ON DELETE CASCADE, RESTRICT vai SET NULL).
+Katras tabulas aprakstā (@dbt-lietotajs un turpmākajās tabulās) ir norādīts kolonnas nosaukums, datu tips (kopā ar uzskaitāmo vērtību atšifrējumu), apraksts, vai kolonna pieļauj NULL, un atslēgas veids (PK, FK vai PK, FK). Pirms katras tabulas norādīts, kuras funkcijas no 2.2.1 tabulas veic datu izveidi (C), nolasīšanu (R), labošanu (U) un dzēšanu (D); „nav paredzēts” nozīmē, ka šajā dokumentā nav funkcijas, kas veic attiecīgo darbību. Sarakstos nav iekļauta izpildītāja sesijas un piekļuves tiesību pārbaude, ko veic visas aizsargātās funkcijas. Dzēšanas (D) sarakstos norādītas funkcijas, kas dzēš tabulas ierakstus; kaskādes dzēšanu, dzēšot atsauces ierakstu, apraksta kolonnu ON DELETE nosacījumi. Ja tabulas ārējā atslēga atsaucas uz citu tabulu, aprakstā norādīts, kas notiek, dzēšot atsauces ierakstu (ON DELETE CASCADE, RESTRICT vai SET NULL).
 
 #for t in db1 { db-table(t) }
 
@@ -1697,7 +1697,7 @@ Verifikācijas skatā tiek realizēta funkcija LM_08 "Verificēt kontu". Identit
 #figure( image("assets/skati/extr/skats_3_3_5_1.png", width: skats_w), caption: [Verifikācijas skats], )
 
 === MBTI testa skats
-MBTI testa skatā tiek realizēta funkcija SM_01 "Izpildīt MBTI testu". Katrā skatā tiek attēlots viens apgalvojums, progresa josla un atbilžu skala no 1 (pilnīga nepiekrišana) līdz 5 (pilnīga piekrišana). Pēdējā apgalvojumā poga "Next" tiek aizstāta ar pogu "See my result", kas atver rezultāta skatu ar MBTI tipu un īsu skaidrojumu. Rezultāts tiek saglabāts datu bāzē un lietotājs saņem paziņojumu SMSG_09. Poga "Add to profile" pievieno rezultātu profilam, bet "Retake the test" ļauj testu izpildīt vēlreiz. Rezultāts tiek izmantots saderības procenta aprēķinam.
+MBTI testa skatā tiek realizēta funkcija SM_01 "Izpildīt MBTI testu". Katrā skatā tiek attēlots viens apgalvojums, progresa josla un atbilžu skala no 1 (pilnīga nepiekrišana) līdz 5 (pilnīga piekrišana). Pēdējā apgalvojumā poga "Next" tiek aizstāta ar pogu "See my result", kas atver rezultāta skatu ar MBTI tipu un īsu skaidrojumu. Rezultāts tiek saglabāts datu bāzē un lietotājs saņem paziņojumu SMSG_09. Poga "Add to profile" atver profilu, kuram rezultāts jau ir pievienots, bet "Retake the test" ļauj testu izpildīt vēlreiz. Rezultāts tiek izmantots saderības procenta aprēķinam.
 
 #figure( image("assets/skati/extr/skats_3_3_8_1.png", width: skats_w), caption: [MBTI testa skats], )
 

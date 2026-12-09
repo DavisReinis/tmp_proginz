@@ -50,11 +50,11 @@
   ),
   (
     t: "mbti_rezultats",
-    purpose: "satur lietotāju MBTI testu rezultātus. Ieraksts rodas, lietotājam pabeidzot testu (SM_01)",
-    fn: (C: "SM_01", R: "SM_02, SM_03", U: NP, D: NP),
+    purpose: "satur lietotāju MBTI testu rezultātus. Ieraksts rodas, lietotājam pabeidzot testu (SM_01). Katram lietotājam ir ne vairāk kā viens rezultāts; atkārtots tests to atjaunina",
+    fn: (C: "SM_01", R: "SM_02, SM_03, SM_04, SP_07", U: "SM_01", D: NP),
     cols: (
       (n: "mbti_rezultata_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls MBTI rezultāta identifikators. Vērtība tiek ģenerēta automātiski."),
-      (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kas ieguvis rezultātu (attiecība „iegūst”)."),
+      (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", unique: true, d: "Lietotājs, kas ieguvis rezultātu (attiecība „iegūst”). Vērtībai jābūt unikālai."),
       (n: "mbti_tips", pg: "CHAR(4)", nn: true, d: "MBTI personības tips (piem., INFP)."),
       (n: "izpildes_datums", pg: "TIMESTAMP", nn: true, d: "Testa izpildes datums un laiks."),
     ),

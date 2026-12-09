@@ -72,7 +72,7 @@ def page(name, physical):
         for c in t["cols"]:
             if "ref" in c:
                 e = nid()
-                cells.append(f'<mxCell id="{e}" value="" style="{FK}" edge="1" parent="1" '
+                cells.append(f'<mxCell id="{e}" value="" style="{FK.replace('ERmany', 'ERzeroToOne') if c.get('unique') else FK}" edge="1" parent="1" '
                              f'source="{rows[(t["t"], c["n"])]}" target="{rows[(c["ref"][0], c["ref"][1])]}">'
                              f'<mxGeometry relative="1" as="geometry"/></mxCell>')
     return (f'<diagram name="{name}" id="{name}"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>'
