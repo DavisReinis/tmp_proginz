@@ -947,7 +947,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   ],
   [
     + Lietotājs izvēlas un atver cita lietotāja profilu.
-    + Sistēma nolasa mērķa lietotāja publiski pieejamos profila datus, tostarp lietotājvārdu, profila attēlu, profila aprakstu, intereses, valodas un MBTI personības tipu, ja šie dati ir pieejami. Sistēma atlasa lietotāja publicētos ierakstus atbilstoši to redzamības iestatījumiem un profila apskatītāja piekļuves tiesībām.
+    + Sistēma nolasa mērķa lietotāja publiski pieejamos profila datus, tostarp lietotājvārdu, vārdu, uzvārdu, profila attēlu, profila aprakstu, intereses, valodas un MBTI personības tipu, ja šie dati ir pieejami. Sistēma atlasa lietotāja publicētos ierakstus atbilstoši to redzamības iestatījumiem un profila apskatītāja piekļuves tiesībām.
     + Ja saturu neizdodas ielādēt, tiek attēlots paziņojums EMSG_18.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1612,7 +1612,7 @@ Fiziskajā modelī katrai kolonnai ir piešķirts datu tips. Primārās atslēga
 @fig-db-physical parāda tās pašas tabulas, papildinot kolonnas ar datu tipiem. Atzīme NULL pie tipa norāda, ka kolonna pieļauj tukšu vērtību; kolonnām bez šīs atzīmes ir ierobežojums NOT NULL.
 
 === Datubāzes tabulu apraksti
-Katras tabulas aprakstā (@dbt-lietotajs un turpmākajās tabulās) ir norādīts kolonnas nosaukums, datu tips (kopā ar uzskaitāmo vērtību atšifrējumu), apraksts, vai kolonna pieļauj NULL, un atslēgas veids (PK, FK vai PK, FK). Pirms katras tabulas norādīts, kuras funkcijas no 2.2.1 tabulas veic datu izveidi (C), nolasīšanu (R), labošanu (U) un dzēšanu (D); „nav paredzēts” nozīmē, ka šajā dokumentā nav funkcijas, kas veic attiecīgo darbību. Ja tabulas ārējā atslēga atsaucas uz citu tabulu, aprakstā norādīts, kas notiek, dzēšot atsauces ierakstu (ON DELETE CASCADE vai RESTRICT).
+Katras tabulas aprakstā (@dbt-lietotajs un turpmākajās tabulās) ir norādīts kolonnas nosaukums, datu tips (kopā ar uzskaitāmo vērtību atšifrējumu), apraksts, vai kolonna pieļauj NULL, un atslēgas veids (PK, FK vai PK, FK). Pirms katras tabulas norādīts, kuras funkcijas no 2.2.1 tabulas veic datu izveidi (C), nolasīšanu (R), labošanu (U) un dzēšanu (D); „nav paredzēts” nozīmē, ka šajā dokumentā nav funkcijas, kas veic attiecīgo darbību. Sarakstos nav iekļauta izpildītāja sesijas un piekļuves tiesību pārbaude, ko veic visas aizsargātās funkcijas. Ja tabulas ārējā atslēga atsaucas uz citu tabulu, aprakstā norādīts, kas notiek, dzēšot atsauces ierakstu (ON DELETE CASCADE vai RESTRICT).
 
 #for t in db1 { db-table(t) }
 
