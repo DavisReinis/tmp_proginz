@@ -1,4 +1,3 @@
-//#import "@preview/solo-lu-df:2.1.0": *
 #import "db.typ": *
 #import "assets/template-fork/src/lib.typ": *
 #show table: set text(size: 10pt)
@@ -390,19 +389,19 @@ Apzīmējumi, kuri ir izmantoti @system-messages[tabulā]: SMSG - vispārējie s
     [SMSG_13], [SP_03], [Ieraksts ir publicēts.],
     [SMSG_14], [SP_06], [Jūs tagad sekojat lietotājam {lietotājvārds}.],
     [SMSG_15], [CH_03], [Lietotājs {lietotājvārds} ir bloķēts.],
-    [SMSG_16], [CH_04], [Jauna ziņa no lietotāja {lietotājvārds}.],
-    [SMSG_17], [CH_04], [Lietotājs {lietotājvārds} sāka Jums sekot.],
-    [SMSG_18], [CH_04], [Lietotājs {lietotājvārds} atzīmēja vai komentēja Jūsu ierakstu.],
-    [SMSG_19], [CH_04, ET_01], [Lietotājs {lietotājvārds} uzaicināja Jūs uz tikšanos {tikšanās nosaukums}.],
-    [SMSG_20], [CH_04, SM_02], [Tuvumā ir atrasts saderīgs lietotājs.],
+    [SMSG_16], [CH_01, CH_04], [Jauna ziņa no lietotāja {lietotājvārds}.],
+    [SMSG_17], [SP_06, CH_04], [Lietotājs {lietotājvārds} sāka Jums sekot.],
+    [SMSG_18], [SP_04, SP_05, CH_04], [Lietotājs {lietotājvārds} atzīmēja vai komentēja Jūsu ierakstu.],
+    [SMSG_19], [CH_04], [Lietotājs {lietotājvārds} uzaicināja Jūs uz tikšanos {tikšanās nosaukums}.],
+    [SMSG_20], [CH_04], [Tuvumā ir atrasts saderīgs lietotājs.],
     [SMSG_21], [CH_04, MD_05], [Jūs saņēmāt brīdinājumu par platformas noteikumu pārkāpšanu. Tika pārkāpts {noteikuma numurs}.],
-    [SMSG_22], [CH_04, MD_04], [Jūsu saturs tika dzēsts, jo tas pārkāpa platformas noteikumus. Tika pārkāpts {noteikuma numurs}. ],
+    [SMSG_22], [CH_04, MD_04], [Jūsu saturs tika dzēsts vai arhivēts, jo tas pārkāpa platformas noteikumus. Tika pārkāpts {noteikuma numurs}. ],
     [SMSG_24], [ET_01], [Tikšanās vai aktivitāte ir izveidota.],
     [SMSG_25], [ET_02], [Jūs esat pieteicies tikšanās vai aktivitātei {tikšanās/aktivitātes nosaukums}.],
     [SMSG_26], [ET_03], [Ceļojuma grupa ir izveidota.],
     [SMSG_27], [ET_04], [Jūs esat pievienojies grupai {nosaukums}.],
     [SMSG_28], [MD_01], [Ziņojums nosūtīts virslietotājam. Paldies!],
-    [SMSG_29], [MD_04], [Lietotāja saturs ir dzēsts.],
+    [SMSG_29], [MD_04], [Lietotāja saturs ir dzēsts vai arhivēts.],
     [SMSG_30], [MD_05], [Brīdinājums ir nosūtīts lietotājam.],
     [SMSG_31], [MD_06], [Lietotājs ir bloķēts.],
     [SMSG_32], [MD_07], [Lietotāja konts uz laiku ir deaktivizēts.],
@@ -539,7 +538,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   ],
   [
     + Lietotājs veic izmaiņas profila laukos un nospiež saglabāšanas pogu.
-    + Sistēma pārbauda, vai obligātie profila lauki ir aizpildīti. Ja kāds no tiem nav aizpildīts, tiek izvadīts EMSG_04. Ja tiek mainīta e-pasta adrese vai lietotājvārds, sistēma pārbauda to unikālumu, neņemot vērā paša lietotāja esošo ierakstu. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23. Ja tiek mainīta parole, sistēma pārbauda tās atbilstību drošības prasībām. Neatbilstības gadījumā tiek izvadīts EMSG_06.
+    + Sistēma pārbauda, vai obligātie profila lauki ir aizpildīti. Ja kāds no tiem nav aizpildīts, tiek izvadīts EMSG_04. Ja tiek mainīta e-pasta adrese vai lietotājvārds, sistēma pārbauda to unikālumu, neņemot vērā paša lietotāja esošo ierakstu. Ja e-pasta adrese jau tiek izmantota, tiek izvadīts EMSG_05, bet, ja lietotājvārds jau tiek izmantots, tiek izvadīts EMSG_23. Ja tiek mainīta parole, sistēma pārbauda tās atbilstību drošības prasībām. Neatbilstības gadījumā tiek izvadīts EMSG_06. Lietotājiem, kuri reģistrējušies ar ārējo autentifikācijas pakalpojumu, paroles maiņa nav pieejama. Verificētajiem lietotājiem vārda, uzvārda un dzimšanas datuma maiņa bez atkārtotas identitātes verifikācijas nav atļauta.
     + Ja ievadītie dati ir korekti, sistēma atjaunina lietotāja profila datus, izvēlētās intereses un valodas datubāzē. Ja tiek mainīta parole, tās jaunā jaucējvērtība tiek saglabāta, izmantojot Argon2id algoritmu. Ja izmaiņas neizdodas saglabāt, tiek izvadīts EMSG_09.
     + Veiksmīgas saglabāšanas gadījumā lietotājs saņem apstiprinājuma paziņojumu SMSG_02.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -776,7 +775,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs izvēlas apskatīt saderību ar konkrētu lietotāju vai saderības pārskatu.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Sistēma nolasa attiecīgā lietotāju pāra saderības rezultātu no tabulas saderiba. Ja rezultāts neeksistē vai kopš pēdējā aprēķina ir mainījušās lietotāju intereses vai MBTI personības tips, sistēma veic saderības aprēķinu atbilstoši funkcijā SM_02 definētajam algoritmam un saglabā vai atjaunina rezultātu datubāzē. Ja kādam lietotājam nav MBTI testa rezultāta, sistēma norāda, ka pilnais saderības rezultāts nav pieejams.
+    + Sistēma nolasa abu lietotāju aktuālās intereses un jaunākos MBTI testa rezultātus un aprēķina saderības procentu atbilstoši funkcijā SM_02 definētajam algoritmam. Ja attiecīgajam lietotāju pārim saderības rezultāts jau eksistē, tas tiek atjaunināts, pretējā gadījumā tiek izveidots jauns ieraksts tabulā saderiba. Ja kādam no lietotājiem nav MBTI testa rezultāta, sistēma norāda, ka pilnais saderības rezultāts nav pieejams.
     + Sistēma attēlo rezultātu vizuālā pārskatā (saderības %, kopīgās intereses un MBTI tipu aprakstu).
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -857,7 +856,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs atver ieraksta izveides logu un pievieno tekstveida saturu, attēlu/failu vai abus kopā.
     + Sistēma pārbauda lietotāja verifikācijas statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Sistēma pārbauda, vai lietotājs ir ievadījis ieraksta tekstu vai pievienojis vismaz vienu failu un norādījis ieraksta redzamību. Ja nepieciešamie dati nav norādīti, tiek izvadīts EMSG_04. Ja ieraksta teksts pārsniedz 2000 rakstzīmes, tiek izvadīts EMSG_27.
+    + Sistēma pārbauda, vai lietotājs ir ievadījis ieraksta tekstu vai pievienojis vismaz vienu failu un norādījis ieraksta redzamību. Ja nepieciešamie dati nav norādīti, tiek izvadīts EMSG_04. Ja ieraksta teksts pārsniedz 2000 rakstzīmes, tiek izvadīts EMSG_27. Sistēma pārbauda pievienoto failu formātu un izmēru. Ja fails neatbilst noteiktajām prasībām vai to neizdodas augšupielādēt, tiek izvadīts EMSG_17.
     + Pēc veiksmīgas datu pārbaudes sistēma saglabā ierakstu un tā redzamības iestatījumu tabulā ieraksts. Pievienoto failu informācija tiek saglabāta tabulā medija_fails. Ieraksts tiek publicēts, un lietotājam tiek parādīts SMSG_13.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -879,7 +878,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_16]
+  [Atjaunināts ieraksta atzīmju „Patīk” skaits. Paziņojumi: SMSG_18 (ieraksta autoram, izmantojot CH_04); Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_16]
 ) <FT_20>
 
 #function-table(
@@ -897,7 +896,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_16, EMSG_27.]
+  [Publicētais komentārs. Paziņojumi: SMSG_18 (ieraksta autoram, izmantojot CH_04); Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_16, EMSG_27]
 ) <FT_21>
 
 #function-table(
@@ -914,7 +913,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Paziņojumi: SMSG_14; Kļūdas: EMSG_01, EMSG_02, EMSG_03]
+  [Paziņojumi: SMSG_14, SMSG_17 (lietotājam, kuram sāk sekot, izmantojot CH_04); Kļūdas: EMSG_01, EMSG_02, EMSG_03]
 ) <FT_22>
 
 #function-table(
@@ -952,12 +951,12 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Lietotājs atver saraksti ar izvēlēto lietotāju, ievada tekstu un/vai pievieno failu un nospiež pogu "Sūtīt".
     + Sistēma pārbauda, vai ziņas teksts vai pielikums ir pievienots. Ja ziņai nav satura, tiek izvadīts EMSG_04. Ja ziņas teksts pārsniedz 1000 rakstzīmes, tiek izvadīts EMSG_27. Sistēma pārbauda, vai sūtītājs nav bloķēts saņēmēja čatā. Ja sūtītājs ir bloķēts, ziņas nosūtīšana tiek pārtraukta un tiek izvadīts EMSG_19.
     + Sistēma pārbauda, vai starp sūtītāju un saņēmēju jau eksistē saruna. Ja saruna neeksistē, sistēma izveido ierakstu tabulā saruna. Ziņa tiek saglabāta tabulā zina un piesaistīta attiecīgajai sarunai.
-    + Sistēma pārbauda saņēmēja privātuma iestatījumus: ja saņēmējs ir iestatījis saņemt ziņas no neverificētiem lietotājiem bez notifikācijas un sūtītājs ir neverificēts (PRL), ziņa tiek nogādāta saņēmēja atsevišķajā ziņu sadaļā un push paziņojums netiek nosūtīts. Pretējā gadījumā tiek izsaukta paziņojuma funkcija CH_04.
+    + Sistēma pārbauda saņēmēja privātuma iestatījumus: ja saņēmējs ir iestatījis saņemt ziņas no neverificētiem lietotājiem bez notifikācijas un sūtītājs ir neverificēts (PRL), ziņa tiek nogādāta saņēmēja atsevišķajā ziņu sadaļā un push paziņojums netiek nosūtīts. Pretējā gadījumā tiek izsaukta paziņojumu funkcija CH_04 ar paziņojumu SMSG_16.
     + Ja radusies kļūda ziņas apstrādē vai nosūtīšanā, tiek izvadīts paziņojums EMSG_19.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
-  [Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_19, EMSG_27]
+  [Nosūtītā ziņa. Paziņojumi: SMSG_16 (ziņas saņēmējam, izmantojot CH_04); Kļūdas: EMSG_01, EMSG_02, EMSG_03, EMSG_04, EMSG_19, EMSG_27]
 ) <FT_24>
 
 #function-table(
@@ -1006,7 +1005,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Sistēmā tiek reģistrēts notikums, kas pieprasa paziņojuma nosūtīšanu lietotājam.
     + Sistēma pārbauda saņēmēja paziņojumu un privātuma iestatījumus.
-    + Ja paziņojumu saņemšana attiecīgajam notikumam ir atļauta, sistēma nosūta atbilstošo push paziņojumu saņēmējam, izmantojot Firebase Cloud Messaging pakalpojumu. Ja paziņojumu saņemšana nav atļauta, push paziņojums netiek nosūtīts.
+    + Ja paziņojumu saņemšana attiecīgajam notikumam ir atļauta, sistēma nosūta atbilstošo push paziņojumu saņēmējam, izmantojot Firebase Cloud Messaging pakalpojumu. Ja paziņojumu saņemšana nav atļauta, push paziņojums netiek nosūtīts. Atkarībā no notikuma veida sistēma nosūta attiecīgo paziņojumu SMSG_16, SMSG_17, SMSG_18, SMSG_19, SMSG_20, SMSG_21 vai SMSG_22.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
   [Paziņojumi: SMSG_16, SMSG_17, SMSG_18, SMSG_19, SMSG_20, SMSG_21, SMSG_22; Kļūdas: EMSG_01, EMSG_02]
@@ -1470,7 +1469,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
 - Lietotāja saskarnei jābūt veidotai tā, lai lietojamības testēšanā vismaz 8 no 10 jauniem lietotājiem, izmantojot verificētus testa kontus, bez papildu palīdzības 3 minūšu laikā izdotos atrast cita lietotāja profilu un nosūtīt viņam privātu ziņu.
 - Lietotājam jāspēj piekļūt savam profilam, privātajām ziņām un lietotāju meklēšanai ne vairāk kā 3 darbībās no lietotnes galvenā ekrāna.
 - Pirms lietotāja konta vai publicētā satura neatgriezeniskas dzēšanas sistēmai jāattēlo apstiprinājuma logs ar iespējām „Dzēst” un „Atcelt”. Dzēšana drīkst notikt tikai pēc lietotāja apstiprinājuma.
-- Interneta savienojuma trūkuma, servera kļūdas, beigušās lietotāja sesijas vai nepietiekamu piekļuves tiesību gadījumā sistēmai jāattēlo attiecīgais kļūdas paziņojums no sistēmas paziņojumu saraksta (EMSG_01, EMSG_02, EMSG_03 vai EMSG_16). Paziņojumā jānorāda kļūdas veids un lietotājam nepieciešamā turpmākā darbība.
+- Interneta savienojuma trūkuma, servera kļūdas, beigušās lietotāja sesijas vai nepietiekamu piekļuves tiesību gadījumā sistēmai jāattēlo attiecīgais kļūdas paziņojums no sistēmas paziņojumu saraksta (EMSG_01, EMSG_02, EMSG_03, EMSG_16 vai EMSG_26). Paziņojumā jānorāda kļūdas veids un lietotājam nepieciešamā turpmākā darbība.
 - Teksta un fona krāsu kontrastam jābūt vismaz 4,5:1. Lietotnei jāatbalsta arī operētājsistēmas teksta izmēra palielināšana līdz 200%, saglabājot piekļuvi visām saskarnes funkcijām.
 
 === Drošības prasības
@@ -1673,7 +1672,7 @@ Sadaļā "Privacy and security" ir slēdži "Messages from other travelers" un "
 #figure( image("assets/skati/extr/skats_3_3_30_1.png", width: skats_w), caption: [Iestatījumu skats], )
 
 #set heading(numbering: none)
-#heading(level: 1, outlined: false)[Dokumentārā lapa]
+// #heading(level: 1, outlined: false)[Dokumentārā lapa]
 
 #bibliography-here()
 
