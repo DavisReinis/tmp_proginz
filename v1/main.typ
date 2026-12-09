@@ -598,7 +598,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Lietotājs ievada e-pastu un paroli.
     + Sistēma pārbauda, vai e-pasta un paroles lauki ir aizpildīti. Ja kāds no laukiem nav aizpildīts, tiek izvadīts EMSG_04. Ja ievadīti nepareizi pieslēgšanās dati, tiek parādīts EMSG_10.
     + Ja konts ir bloķēts, tiek izvadīts EMSG_11.
-    + Ja konts ir deaktivizēts un deaktivizācijas termiņš nav beidzies vai konts ir deaktivizēts bez noteikta beigu termiņa, tiek izvadīts EMSG_12. Ja deaktivizācijas termiņš ir beidzies, sistēma atjauno konta aktīvo statusu.
+    + Ja konts ir deaktivizēts un deaktivizācijas termiņš nav beidzies vai konts ir deaktivizēts bez noteikta beigu termiņa, tiek izvadīts EMSG_12. Ja deaktivizācijas termiņš ir beidzies, sistēma atjauno konta aktīvo statusu un laukam deaktivizets_lidz piešķir NULL vērtību.
     + Ja lietotājs ir virslietotājs un kontam ir norādīts aktīvais periods (aktivs_no, aktivs_lidz), sistēma pārbauda, vai pašreizējais datums un laiks ietilpst šajā periodā. Ja neietilpst, tiek izvadīts EMSG_13. Ja periods nav norādīts, pieslēgšanās netiek ierobežota.
     + Ja visas pārbaudes ir veiksmīgas, sistēma izveido autorizētu sesiju, nosaka lietotāja lomu un atver tai atbilstošo lietotāja saskarni. Sistēma saglabā ierīces push žetonu laukā push_zetons, aizstājot iepriekšējo.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -620,7 +620,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Ja autentifikācija ar ārējo pakalpojumu nav veiksmīga, tiek izvadīts kļūdas paziņojums EMSG_08 un darbība tiek pārtraukta.
     + Sistēma pēc ārējā pakalpojuma konta identifikatora un autentifikācijas veida atrod atbilstošo Roamie lietotāja kontu. Ja konts netiek atrasts, tiek izvadīts EMSG_24.
     + Ja konts ir bloķēts, tiek parādīts paziņojums EMSG_11.
-    + Ja konts ir deaktivizēts un deaktivizācijas termiņš nav beidzies vai konts ir deaktivizēts bez noteikta beigu termiņa, tiek izvadīts EMSG_12. Ja deaktivizācijas termiņš ir beidzies, sistēma atjauno konta aktīvo statusu.
+    + Ja konts ir deaktivizēts un deaktivizācijas termiņš nav beidzies vai konts ir deaktivizēts bez noteikta beigu termiņa, tiek izvadīts EMSG_12. Ja deaktivizācijas termiņš ir beidzies, sistēma atjauno konta aktīvo statusu un laukam deaktivizets_lidz piešķir NULL vērtību.
     + Ja pārbaudes ir veiksmīgas, tiek izveidota autorizēta sesija un lietotājs tiek pāradresēts uz sistēmu. Sistēma saglabā ierīces push žetonu laukā push_zetons, aizstājot iepriekšējo.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
@@ -1316,7 +1316,7 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
     + Virslietotājs vai administrators izvēlas lietotāja profilu un pieprasa tā bloķēšanu.
     + Sistēma pārbauda izpildītāja piekļuves tiesības un mērķa lietotāja lomu. MOD vai ADM lietotājs var bloķēt parastā vai verificētā reģistrētā lietotāja kontu. Ja tiesības nav pietiekamas, tiek izvadīts EMSG_26.
     + Izpildītājs izvēlas pārkāptā noteikuma numuru, pēc nepieciešamības norāda bloķēšanas iemeslu un apstiprina darbību. Ja pārkāptā noteikuma numurs nav norādīts, tiek izvadīts EMSG_04.
-    + Sistēma atjaunina lietotāja konta statusu datubāzē uz 0 (bloķēts) un pārtrauc visas lietotāja aktīvās autorizācijas sesijas. Bloķējums ir spēkā, līdz virslietotājs vai administrators atjauno piekļuvi (MD_09). Sistēma reģistrē bloķēšanas darbību tabulā auditacijas_zurnals.
+    + Sistēma atjaunina lietotāja konta statusu datubāzē uz 0 (bloķēts), pārtrauc visas lietotāja aktīvās autorizācijas sesijas un laukam push_zetons piešķir NULL vērtību. Bloķējums ir spēkā, līdz virslietotājs vai administrators atjauno piekļuvi (MD_09). Sistēma reģistrē bloķēšanas darbību tabulā auditacijas_zurnals.
     + Sistēma parāda izpildītājam paziņojumu SMSG_31.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1342,7 +1342,7 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
     + Sistēma pārbauda konta statusu. Ja konts ir bloķēts, deaktivizēšana netiek veikta un tiek izvadīts EMSG_31, lai bloķējumu nevarētu aizstāt ar ierobežojumu uz laiku.
     + Izpildītājs izvēlas pārkāptā noteikuma numuru, norāda deaktivizācijas ilgumu dienās, pēc nepieciešamības pievieno paskaidrojumu un apstiprina darbību. Ja kāds no obligātajiem laukiem nav aizpildīts, tiek izvadīts EMSG_04. Deaktivizācijas ilgumam jābūt pozitīvam veselam skaitlim.
     + Sistēma iestata lietotāja konta statusu uz 2 (deaktivizēts) un aprēķina deaktivizācijas beigu datumu, pieskaitot pašreizējam datumam un laikam norādīto dienu skaitu. Iegūtais datums tiek saglabāts laukā deaktivizets_lidz. Sistēma reģistrē darbību tabulā auditacijas_zurnals.
-    + Sistēma pārtrauc lietotāja aktīvās sesijas un parāda izpildītājam paziņojumu SMSG_32.
+    + Sistēma pārtrauc lietotāja aktīvās sesijas, laukam push_zetons piešķir NULL vērtību un parāda izpildītājam paziņojumu SMSG_32.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
@@ -1500,7 +1500,7 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   [
     + Administrators atver virslietotāju sarakstu un pieprasa konkrēta konta tūlītēju deaktivizēšanu.
     + Sistēma pārbauda izpildītāja lomu. Ja lietotājs nav administrators (ADM), piekļuve tiek liegta un tiek izvadīts EMSG_26.
-    + Sistēma maina izvēlētā virslietotāja konta statusu uz 2 (deaktivizēts), laukam deaktivizets_lidz piešķir NULL vērtību (bez beigu termiņa) un pārtrauc visas virslietotāja aktīvās autorizācijas sesijas. Konts paliek deaktivizēts, līdz administrators atjauno piekļuvi (MD_09). Sistēma reģistrē darbību tabulā auditacijas_zurnals.
+    + Sistēma maina izvēlētā virslietotāja konta statusu uz 2 (deaktivizēts), laukam deaktivizets_lidz piešķir NULL vērtību (bez beigu termiņa), pārtrauc visas virslietotāja aktīvās autorizācijas sesijas un laukam push_zetons piešķir NULL vērtību. Konts paliek deaktivizēts, līdz administrators atjauno piekļuvi (MD_09). Sistēma reģistrē darbību tabulā auditacijas_zurnals.
     + Sistēma attēlo paziņojumu SMSG_35.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1612,7 +1612,7 @@ Fiziskajā modelī katrai kolonnai ir piešķirts datu tips. Primārās atslēga
 @fig-db-physical parāda tās pašas tabulas, papildinot kolonnas ar datu tipiem. Atzīme NULL pie tipa norāda, ka kolonna pieļauj tukšu vērtību; kolonnām bez šīs atzīmes ir ierobežojums NOT NULL.
 
 === Datubāzes tabulu apraksti
-Katras tabulas aprakstā (@dbt-lietotajs un turpmākajās tabulās) ir norādīts kolonnas nosaukums, datu tips (kopā ar uzskaitāmo vērtību atšifrējumu), apraksts, vai kolonna pieļauj NULL, un atslēgas veids (PK, FK vai PK, FK). Pirms katras tabulas norādīts, kuras funkcijas no 2.2.1 tabulas veic datu izveidi (C), nolasīšanu (R), labošanu (U) un dzēšanu (D); „nav paredzēts” nozīmē, ka šajā dokumentā nav funkcijas, kas veic attiecīgo darbību. Sarakstos nav iekļauta izpildītāja sesijas un piekļuves tiesību pārbaude, ko veic visas aizsargātās funkcijas. Ja tabulas ārējā atslēga atsaucas uz citu tabulu, aprakstā norādīts, kas notiek, dzēšot atsauces ierakstu (ON DELETE CASCADE vai RESTRICT).
+Katras tabulas aprakstā (@dbt-lietotajs un turpmākajās tabulās) ir norādīts kolonnas nosaukums, datu tips (kopā ar uzskaitāmo vērtību atšifrējumu), apraksts, vai kolonna pieļauj NULL, un atslēgas veids (PK, FK vai PK, FK). Pirms katras tabulas norādīts, kuras funkcijas no 2.2.1 tabulas veic datu izveidi (C), nolasīšanu (R), labošanu (U) un dzēšanu (D); „nav paredzēts” nozīmē, ka šajā dokumentā nav funkcijas, kas veic attiecīgo darbību. Sarakstos nav iekļauta izpildītāja sesijas un piekļuves tiesību pārbaude, ko veic visas aizsargātās funkcijas. Ja tabulas ārējā atslēga atsaucas uz citu tabulu, aprakstā norādīts, kas notiek, dzēšot atsauces ierakstu (ON DELETE CASCADE, RESTRICT vai SET NULL).
 
 #for t in db1 { db-table(t) }
 
