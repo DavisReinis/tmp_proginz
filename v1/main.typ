@@ -83,7 +83,7 @@
   bibliography: bibliography("bibliography.yml"),
   abstract: (
     primary: ( //anotacijas
-      text: [Kursa darbā ir izstrādāta koncepcija un funkcionalitātes apraksts jaunai starptautiskai sociālajai mobilajai lietotnei (iOS un Android vidēm), kas radīta, lai palīdzētu cilvēkiem atrast jaunus draugus un domubiedrus gan ikdienā, gan ceļojot. Lietotnes galvenais mērķis ir veicināt reālu draudzību veidošanos un kultūru apmaiņu, apvienojot sociālā tīkla, interešu kopienu un ceļošanas rīku priekšrocības. Aplikācija piedāvā integrētu sociālo plūsmu satura dalīšanai, kā arī interaktīvu pasaules karti, kas ļauj atklāt reāllaika notikumus. Lai nodrošinātu veiksmīgu komunikāciju un palīdzētu atrast cilvēkus ar līdzīgu pasaules uztveri, sistēmā ir iestrādāts draudzības saderības aprēķina mehānisms, kas balstās uz lietotāju interesēm un MBTI personības testu rezultātiem. Īpaša uzmanība darbā pievērsta aktivitāšu un tikšanos organizēšanas rīkiem, kā arī iespējai iepazīties ar vietējiem iedzīvotājiem vēl pirms ceļojuma, tādējādi radot uzticamu vidi, kas iedrošina ne tikai redzēt pasauli, bet iepazīt cilvēkus, kuri tajā dzīvo.],
+      text: [Praktiskais darbā ir izstrādāta koncepcija un funkcionalitātes apraksts jaunai starptautiskai sociālajai mobilajai lietotnei (iOS un Android vidēm), kas radīta, lai palīdzētu cilvēkiem atrast jaunus draugus un domubiedrus gan ikdienā, gan ceļojot. Lietotnes galvenais mērķis ir veicināt reālu draudzību veidošanos un kultūru apmaiņu, apvienojot sociālā tīkla, interešu kopienu un ceļošanas rīku priekšrocības. Aplikācija piedāvā integrētu sociālo plūsmu satura dalīšanai, kā arī interaktīvu pasaules karti, kas ļauj atklāt reāllaika notikumus. Lai nodrošinātu veiksmīgu komunikāciju un palīdzētu atrast cilvēkus ar līdzīgu pasaules uztveri, sistēmā ir iestrādāts draudzības saderības aprēķina mehānisms, kas balstās uz lietotāju interesēm un MBTI personības testu rezultātiem. Īpaša uzmanība darbā pievērsta aktivitāšu un tikšanos organizēšanas rīkiem, kā arī iespējai iepazīties ar vietējiem iedzīvotājiem vēl pirms ceļojuma, tādējādi radot uzticamu vidi, kas iedrošina ne tikai redzēt pasauli, bet iepazīt cilvēkus, kuri tajā dzīvo.],
 
 
 
@@ -93,7 +93,7 @@
     ),
     secondary: (
       text: [
-   This course paper presents the concept and functional description of a new international social mobile application (for iOS and Android platforms), designed to help people find new friends and like-minded individuals both in their daily lives and while traveling. The main objective of the app is to foster real friendships and cultural exchange by combining the features of a social network, interest-based communities, and travel networking tools. The application offers an integrated social feed for content sharing, alongside an interactive world map that allows users to discover real-time events. To ensure successful communication and help users connect with people sharing similar mindsets, the system integrates a friendship compatibility mechanism based on user interests and MBTI personality test results. Special attention is given to the activity and meetup organization tools, as well as the feature enabling users to connect with locals before a trip. This creates a trusted environment that encourages users not just to see the world, but to get to know the people who live in it.
+   This practical work presents the concept and functional description of a new international social mobile application (for iOS and Android platforms), designed to help people find new friends and like-minded individuals both in their daily lives and while traveling. The main objective of the app is to foster real friendships and cultural exchange by combining the features of a social network, interest-based communities, and travel networking tools. The application offers an integrated social feed for content sharing, alongside an interactive world map that allows users to discover real-time events. To ensure successful communication and help users connect with people sharing similar mindsets, the system integrates a friendship compatibility mechanism based on user interests and MBTI personality test results. Special attention is given to the activity and meetup organization tools, as well as the feature enabling users to connect with locals before a trip. This creates a trusted environment that encourages users not just to see the world, but to get to know the people who live in it.
       ],
 
       
@@ -483,6 +483,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
 )
 //FUNKCIJA TABULAS VEIDOŠANAI (MODUĻU FUNKCIJU APRAKSTĪŠANAI)
 
+=== Lietotāju modulis
 #figure( image("assets/LietotajaDPD2_stils.png", width: 110%), caption: [2.līmeņa DPD lietotāju modulim], )
 
 //Tabulas ar funkcijām
@@ -851,11 +852,11 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [Lietotājs var dalīties (kopīgot) ar plūsmā esošu ierakstu.],
   [
     Ieraksta ID – sistēmas noteikts – obligāts lauks \
-    Papildu komentārs/teksts – teksta lauks, maksimāli 500 rakstzīmes – neobligāts lauks.
+    Papildu teksts – teksta lauks, maksimāli 500 rakstzīmes – neobligāts lauks, pieejams tikai verificētiem lietotājiem.
   ],
   [
     + Lietotājs pie izvēlētā ieraksta nospiež pogu "Dalīties".
-    + Sistēma pārbauda, vai lietotājam ir piekļuve izvēlētajam ierakstam un vai lietotājs to jau nav kopīgojis. Ja ieraksts jau ir kopīgots, atkārtots ieraksts netiek izveidots. Ja papildu teksts pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27. Pretējā gadījumā sistēma izveido kopīgošanas ierakstu tabulā kopigosana.
+    + Sistēma pārbauda, vai lietotājam ir piekļuve izvēlētajam ierakstam un vai lietotājs to jau nav kopīgojis. Ja ieraksts jau ir kopīgots, atkārtots ieraksts netiek izveidots. Neverificētam lietotājam papildu teksta lauks netiek rādīts, un ieraksts tiek kopīgots bez teksta. Ja papildu teksts pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27. Pretējā gadījumā sistēma izveido kopīgošanas ierakstu tabulā kopigosana.
     + Veiksmīgas kopīgošanas gadījumā tiek parādīts paziņojums SMSG_12.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
