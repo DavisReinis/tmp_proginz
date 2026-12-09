@@ -107,11 +107,11 @@ def moderation():
               "02": ("Filtri (statuss, kategorija, datumi)", "Ziņojumu saraksts"),
               "10": ("Ziņojuma ID, statuss, lēmums", "Apstiprinājums"),
               "03": ("Filtri (veids, lietotājs, datumi)", "Publicētā satura saraksts"),
-              "04": ("Satura ID, noteikuma nr., paskaidrojums", "Apstiprinājums"),
-              "05": ("Lietotāja ID, noteikuma nr., paskaidrojums", "Apstiprinājums"),
-              "06": ("Lietotāja ID, noteikuma nr., iemesls", "Apstiprinājums"),
-              "07": ("Lietotāja ID, dienas, noteikuma nr., iemesls", "Apstiprinājums"),
-              "08": ("Lietotāja ID, labojamie lauki, iemesls", "Apstiprinājums"),
+              "04": ("Satura ID, noteikuma nr., paskaidrojums, ziņojuma ID", "Apstiprinājums"),
+              "05": ("Lietotāja ID, noteikuma nr., paskaidrojums, ziņojuma ID", "Apstiprinājums"),
+              "06": ("Lietotāja ID, noteikuma nr., iemesls, ziņojuma ID", "Apstiprinājums"),
+              "07": ("Lietotāja ID, dienas, noteikuma nr., iemesls, ziņojuma ID", "Apstiprinājums"),
+              "08": ("Lietotāja ID, labojamie lauki, iemesls, ziņojuma ID", "Apstiprinājums"),
               "09": ("Konta ID, iemesls", "Apstiprinājums")}
     for k, (a, b) in inputs.items():
         flow_in(p, Y[k], a)

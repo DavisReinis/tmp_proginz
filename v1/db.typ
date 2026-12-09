@@ -260,7 +260,7 @@
       (n: "sakuma_datums", pg: "DATE", nn: true, d: "Ceļojuma sākuma datums."),
       (n: "beigu_datums", pg: "DATE", nn: true, d: "Ceļojuma beigu datums."),
       (n: "dalibnieku_limits", pg: "INTEGER", nn: false, d: "Maksimālais dalībnieku skaits; NULL, ja ierobežojuma nav."),
-      (n: "arhivets", pg: "BOOLEAN", nn: true, d: "Vai grupa ir arhivēta. Noklusējuma vērtība ir FALSE."),
+      (n: "arhivets", pg: "BOOLEAN", nn: true, d: "Vai grupa ir arhivēta, tas ir, moderators to noņēmis. Noklusējuma vērtība ir FALSE."),
       (n: "izveides_datums", pg: "TIMESTAMP", nn: true, d: "Grupas izveides datums un laiks."),
     ),
   ),

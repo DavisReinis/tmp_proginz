@@ -37,7 +37,6 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 ### Funkcijas un datubāze
 
 - [ ] **Push žetons bloķētiem kontiem:** `MD_06`, `MD_07` un `AM_04` pārtrauc sesijas, bet nedzēš `push_zetons`, tāpēc šāds lietotājs joprojām saņem paziņojumus.
-- [ ] **Ceļojuma grupas arhivēšana:** 3.2. nodaļā teikts, ka pēc ceļojuma beigām sistēma iestata `arhivets` uz TRUE, bet 2.2. nodaļā nav funkcijas, kas to dara.
 - [ ] **Deaktivizācijas termiņa beigas:** statusu atjauno tikai `LM_05` un `LM_06` pieslēdzoties. Līdz tam lietotājs netiek rādīts meklēšanā un kartē.
 - [ ] **Bloķēta lietotāja saturs:** nav aprakstīts, vai tā ieraksti, tikšanās un grupas paliek redzamas.
 - [ ] **Brīdinājumi:** tos nosūta tikai kā push paziņojumu. Ja lietotājs push paziņojumus ir izslēdzis, par brīdinājumu viņš neuzzina.

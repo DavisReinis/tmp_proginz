@@ -1244,7 +1244,7 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
   [
     + Virslietotājs vai administrators pieprasa publicētā satura pārraudzības skatu.
     + Sistēma pārbauda lietotāja piekļuves tiesības (MOD vai ADM lomu). Ja tiesības nav pietiekamas, piekļuve tiek liegta un tiek izvadīts EMSG_26.
-    + Sistēma nolasa no datubāzes publicētos ierakstus, pasākumus un grupas, ņemot vērā izvēlētos satura veida, lietotāja un datuma filtrus.
+    + Sistēma nolasa no datubāzes publicētos ierakstus, pasākumus un grupas (arī arhivētās), ņemot vērā izvēlētos satura veida, lietotāja un datuma filtrus.
     + Sistēma attēlo satura sarakstu ar pieejamiem moderācijas rīkiem un darbībām pie katra ieraksta.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1407,7 +1407,7 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
     + Virslietotājs vai administrators ziņojumu sarakstā (MD_02) izvēlas ziņojumu.
     + Sistēma pārbauda izpildītāja piekļuves tiesības (MOD vai ADM lomu). Izpildītājs nevar izskatīt ziņojumu, kurā tas pats ir iesniedzējs vai mērķa lietotājs. Ja tiesības nav pietiekamas, tiek izvadīts EMSG_26.
     + Ja ziņojuma statuss jau ir 2 (izskatīts), tiek izvadīts EMSG_30.
-    + Izpildītājs norāda jauno statusu un, ja ziņojums ir izskatīts, lēmumu. Ja obligātie lauki nav aizpildīti, tiek izvadīts EMSG_04. Ja nepieciešams, saturu vai kontu ierobežo ar funkcijām MD_04–MD_08.
+    + Izpildītājs norāda jauno statusu un, ja ziņojums ir izskatīts, lēmumu. Ja obligātie lauki nav aizpildīti, tiek izvadīts EMSG_04. Ja ziņojumā konstatēts noteikumu pārkāpums, izpildītājs no ziņojuma uzsāk satura dzēšanu (MD_04), brīdinājumu (MD_05), bloķēšanu (MD_06), deaktivizēšanu (MD_07) vai profila rediģēšanu (MD_08), un ziņojuma ID darbības formā tiek aizpildīts automātiski. Ja pārkāpuma nav, izpildītājs ziņojumu atzīmē kā izskatītu un lēmumā norāda, ka pārkāpums nav konstatēts.
     + Sistēma tabulā moderacijas_zinojums saglabā statusu un izskatītāju, bet izskatītam ziņojumam arī izskatīšanas datumu un lēmumu.
     + Sistēma parāda paziņojumu SMSG_39.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -1645,11 +1645,11 @@ Personu apliecinošā dokumenta dati un sejas skenējums tiek nodoti tieši Sums
 
 Ceļojuma grupas objekta stāvokļu pārejas diagramma ir redzama 3.4. attēlā. Objektu izveido verificēts lietotājs, izveidojot ceļojuma grupu (ET_03), un izveidotājs kļūst par grupas vadītāju. Jaunizveidotā grupa nonāk stāvoklī "Atvērta grupa", kurā citi verificēti lietotāji var tai pievienoties.
 
-Ja organizators ir norādījis maksimālo dalībnieku skaitu un tas tiek sasniegts, grupa nonāk stāvoklī "Pilna grupa" un jauni pievienošanās mēģinājumi tiek noraidīti. Kad pienāk ceļojuma sākuma datums, grupa gan no stāvokļa "Atvērta grupa", gan no stāvokļa "Pilna grupa" nonāk stāvoklī "Ceļojums norisē". Pēc ceļojuma beigu datuma grupa nonāk stāvoklī "Pabeigts ceļojums" un pēc tam tiek pārvietota arhīvā, stāvoklī "Arhivēta grupa". Pēc ceļojuma beigu datuma sistēma automātiski iestata lauku arhivets uz TRUE.
+Ja organizators ir norādījis maksimālo dalībnieku skaitu un tas tiek sasniegts, grupa nonāk stāvoklī "Pilna grupa" un jauni pievienošanās mēģinājumi tiek noraidīti. Kad pienāk ceļojuma sākuma datums, grupa gan no stāvokļa "Atvērta grupa", gan no stāvokļa "Pilna grupa" nonāk stāvoklī "Ceļojums norisē". Pēc ceļojuma beigu datuma grupa nonāk stāvoklī "Pabeigts ceļojums". Pabeigta ceļojuma grupa netiek arhivēta, un ar to grupas dzīves cikls beidzas.
 
-Virslietotājs vai administrators grupu var dzēst kā noteikumus pārkāpošu saturu, un tad tā no iepriekšējiem stāvokļiem arī nonāk stāvoklī "Arhivēta grupa". Arhivētai grupai vairs nav iespējamu turpmāku stāvokļu izmaiņu, tāpēc objekts uzreiz nonāk beigu stāvoklī, bet ieraksts datubāzē tiek saglabāts kā arhīvs.
+Virslietotājs vai administrators grupu var dzēst kā noteikumus pārkāpošu saturu, un tad tā no jebkura iepriekšējā stāvokļa nonāk stāvoklī "Arhivēta grupa". Arhivētai grupai vairs nav iespējamu turpmāku stāvokļu izmaiņu, tāpēc objekts uzreiz nonāk beigu stāvoklī, bet ieraksts datubāzē tiek saglabāts kā arhīvs.
 
-Grupas stāvoklis datubāzē netiek glabāts atsevišķā laukā. Sistēma to nosaka pēc tabulas celojuma_grupa laukiem arhivets, sakuma_datums, beigu_datums un dalibnieku_limits, kā arī pēc dalībnieku skaita tabulā grupas_dalibnieks. Vispirms tiek pārbaudīts lauks arhivets: ja tā vērtība ir TRUE, grupa ir arhivēta.
+Grupas stāvoklis datubāzē netiek glabāts atsevišķā laukā. Sistēma to nosaka pēc tabulas celojuma_grupa laukiem arhivets, sakuma_datums, beigu_datums un dalibnieku_limits, kā arī pēc dalībnieku skaita tabulā grupas_dalibnieks. Vispirms tiek pārbaudīts lauks arhivets: ja tā vērtība ir TRUE, grupa ir arhivēta. Arhivēta grupa netiek rādīta parastajiem un verificētajiem reģistrētajiem lietotājiem, tostarp tās dalībniekiem un izveidotājam, un tai nevar pievienoties. Virslietotāji un administratori to joprojām redz publicētā satura pārraudzības skatā (MD_03).
 
 === "Sūtīt ziņu" diagramma
 
