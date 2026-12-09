@@ -138,7 +138,7 @@
   (
     t: "ieraksts",
     purpose: "satur lietotāju publicētos ierakstus sociālajā plūsmā. Ieraksts rodas, lietotājam publicējot ierakstu (SP_03)",
-    fn: (C: "SP_03", R: "SP_01, SP_07", U: NP, D: "MD_04"),
+    fn: (C: "SP_03", R: "SP_01, SP_02, SP_04, SP_05, SP_07, MD_01, MD_03, MD_04", U: NP, D: "MD_04"),
     cols: (
       (n: "ieraksta_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls ieraksta identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "autora_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Ieraksta autors (attiecība „publicē”)."),
@@ -150,7 +150,7 @@
   (
     t: "medija_fails",
     purpose: "satur ierakstiem pievienotos attēlus un video. Ieraksts rodas, lietotājam publicējot ierakstu ar failu (SP_03)",
-    fn: (C: "SP_03", R: "SP_01", U: NP, D: "MD_04"),
+    fn: (C: "SP_03", R: "SP_01, SP_07, MD_03", U: NP, D: NP),
     cols: (
       (n: "medija_faila_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls mediju faila identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "ieraksta_id", pg: "INTEGER", nn: true, key: "FK", ref: ("ieraksts", "ieraksta_id"), del: "CASCADE", d: "Ieraksts, kuram fails pievienots (attiecība „satur”)."),
@@ -163,7 +163,7 @@
   (
     t: "komentars",
     purpose: "satur komentārus pie ierakstiem. Ieraksts rodas, lietotājam komentējot ierakstu (SP_05)",
-    fn: (C: "SP_05", R: "SP_01", U: NP, D: "MD_04"),
+    fn: (C: "SP_05", R: "SP_01, SP_05, MD_01, MD_04", U: NP, D: "MD_04"),
     cols: (
       (n: "komentara_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls komentāra identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "ieraksta_id", pg: "INTEGER", nn: true, key: "FK", ref: ("ieraksts", "ieraksta_id"), del: "CASCADE", d: "Ieraksts, pie kura komentārs pievienots (attiecība „saņem”)."),
@@ -174,8 +174,8 @@
   ),
   (
     t: "ieraksta_patik",
-    purpose: "saglabā, kuri lietotāji ir atzīmējuši kuru ierakstu ar „patīk” (attiecība „atzīmē patīk”, m:n). Ieraksti rodas, lietotājam atzīmējot ierakstu (SP_04)",
-    fn: (C: "SP_04", R: "SP_01", U: NP, D: "SP_04"),
+    purpose: "saglabā, kuri lietotāji ir atzīmējuši kuru ierakstu ar „patīk” (attiecība „atzīmē patīk”, m:n). Ieraksts rodas, lietotājam atzīmējot ierakstu (SP_04), un tiek dzēsts, kad lietotājs atzīmi noņem. Viens lietotājs vienu ierakstu var atzīmēt tikai vienu reizi",
+    fn: (C: "SP_04", R: "SP_01, SP_04", U: NP, D: "SP_04"),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kas atzīmējis ierakstu."),
       (n: "ieraksta_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("ieraksts", "ieraksta_id"), del: "CASCADE", d: "Atzīmētais ieraksts."),
@@ -183,12 +183,12 @@
   ),
   (
     t: "kopigosana",
-    purpose: "saglabā, kuri lietotāji ir kopīgojuši kuru ierakstu (attiecība „kopīgo”, m:n). Ieraksti rodas, lietotājam kopīgojot ierakstu (SP_02)",
-    fn: (C: "SP_02", R: "SP_01", U: NP, D: NP),
+    purpose: "saglabā, kuri lietotāji ir kopīgojuši kuru ierakstu (attiecība „kopīgo”, m:n). Ieraksts rodas, lietotājam kopīgojot ierakstu (SP_02). Viens lietotājs vienu ierakstu var kopīgot tikai vienu reizi",
+    fn: (C: "SP_02", R: "SP_01, SP_02", U: NP, D: NP),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kas kopīgo ierakstu."),
       (n: "ieraksta_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("ieraksts", "ieraksta_id"), del: "CASCADE", d: "Kopīgotais ieraksts."),
-      (n: "papildu_teksts", pg: "VARCHAR(500)", nn: false, d: "Lietotāja pievienotais papildu teksts; NULL, ja nav pievienots."),
+      (n: "papildu_teksts", pg: "VARCHAR(500)", nn: false, d: "Lietotāja pievienotais papildu teksts (līdz 500 rakstzīmēm); NULL, ja nav pievienots. Tekstu drīkst pievienot tikai verificēts lietotājs."),
     ),
   ),
   (
@@ -211,8 +211,8 @@
   ),
   (
     t: "lokacija",
-    purpose: "satur vietas, kurās notiek tikšanās vai uz kurām dodas ceļojumu grupas. Ieraksts rodas, lietotājam izveidojot tikšanos vai ceļojumu grupu (ET_01, ET_03)",
-    fn: (C: "ET_01, ET_03", R: "ET_02, ET_04, MP_01", U: NP, D: NP),
+    purpose: "satur vietas, kurās notiek tikšanās vai uz kurām dodas ceļojumu grupas. Ieraksts rodas, lietotājam izveidojot tikšanos vai ceļojumu grupu (ET_01, ET_03); ja vieta ar šādām koordinātām jau ir tabulā, tiek izmantots esošais ieraksts",
+    fn: (C: "ET_01, ET_03", R: "ET_01, ET_03, MP_01", U: NP, D: NP),
     cols: (
       (n: "lokacijas_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls lokācijas identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "platums", pg: "NUMERIC(9,6)", nn: true, d: "Ģeogrāfiskais platums."),
@@ -225,14 +225,14 @@
   (
     t: "tiksanas",
     purpose: "satur lietotāju izveidotās tikšanās un aktivitātes. Ieraksts rodas, lietotājam izveidojot tikšanos (ET_01)",
-    fn: (C: "ET_01", R: "ET_02", U: NP, D: "MD_04"),
+    fn: (C: "ET_01", R: "ET_02, MP_01, MD_01, MD_03", U: NP, D: "MD_04"),
     cols: (
       (n: "tiksanas_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls tikšanās identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "organizatora_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Tikšanās organizators (attiecība „organizē”)."),
       (n: "lokacijas_id", pg: "INTEGER", nn: true, key: "FK", ref: ("lokacija", "lokacijas_id"), del: "RESTRICT", d: "Tikšanās norises vieta (attiecība „notiek”)."),
       (n: "nosaukums", pg: "VARCHAR(100)", nn: true, d: "Tikšanās nosaukums."),
       (n: "sakuma_laiks", pg: "TIMESTAMP", nn: true, d: "Tikšanās sākuma datums un laiks."),
-      (n: "veids", pg: "VARCHAR(60)", nn: true, d: "Aktivitātes veids vai kategorija."),
+      (n: "veids", pg: "VARCHAR(60)", nn: true, d: "Tikšanās kategorija: viena no interešu klasifikatora kategorijām."),
       (n: "apraksts", pg: "VARCHAR(1000)", nn: true, d: "Tikšanās apraksts."),
       (n: "dalibnieku_limits", pg: "INTEGER", nn: false, d: "Maksimālais dalībnieku skaits; NULL, ja ierobežojuma nav."),
       (n: "izveides_datums", pg: "TIMESTAMP", nn: true, d: "Tikšanās izveides datums un laiks."),
@@ -240,7 +240,7 @@
   ),
   (
     t: "tiksanas_dalibnieks",
-    purpose: "saglabā, kuri lietotāji ir pieteikušies kurām tikšanām (attiecība „piedalās”, m:n). Ieraksti rodas, lietotājam pieteikties tikšanās (ET_02)",
+    purpose: "saglabā, kuri lietotāji ir pieteikušies kurām tikšanām (attiecība „piedalās”, m:n). Ieraksti rodas, lietotājam pieteicoties tikšanās (ET_02)",
     fn: (C: "ET_02", R: "ET_02", U: NP, D: NP),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK, FK", ref: ("lietotajs", "lietotaja_id"), del: "CASCADE", d: "Lietotājs, kas piedalās tikšanās."),

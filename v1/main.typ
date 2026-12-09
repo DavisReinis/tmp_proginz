@@ -213,9 +213,9 @@ Vieslietotājs, parastais reģistrētais lietotājs, verificētais reģistrētai
 
 Vieslietotāji var apskatīt vispārīgo informāciju par aplikāciju, tajā informācija ietilpst aplikācijas reklāmas materiāls, kas izskaidro platformas priekšrocības salīdzinājumā ar citām lietotnēm, populāru cilvēku viedokļi par šo aplikāciju un citu cilvēku nesenās labās atsauksmes. Tajā pašā lapā būs parādīta statistika par aplikāciju - reģistrēto lietotāju skaits, krāsu karte, kurā tiek parādīts no kurām valstīm/pilsētām cilvēki visvairāk izmanto šo aplikāciju. Vieslietotājiem arī tiks piedāvāts iepazīties ar aplikācijas GDPR regulu un aplikācijas noteikumiem, lai turpmāk būtu iespējams izmantot šo aplikāciju. Tāpat arī tiks piedāvāts reģistrēties jauniem klientiem vai autorizēties jau esošiem lietotājiem. 
 
-Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar platformas noteikumiem un GDPR regulu. Šiem lietotājiem būs pieeja pie aplikācijas iebūvētā čata. Tiem ir iespēja rakstīt visiem cilvēkiem, kurus atradīs uz platformas, bet gadījumā, ja ziņas saņēmējs savos privātuma iestatījumos norādījis, lai neziņotu par ziņām no neverificētiem lietotājiem, tad to ziņas tiek piegādātas bez notifikācijas un atsevišķā sadaļā no citām ziņām. Tie varēs pārskatīt un dalīties ar citu lietotāju izveidotiem ierakstiem, bet nebūs iespēja novērtēt vai komentēt rakstu. Nebūs iespējas izmantot daudzas citas aplikācijas funkcijas, jo tie nav verificējuši savu identitāti, tāpēc jebkurā laikā parastie lietotāji varēs apstiprināt savu identitāti, lai izmantotu visas aplikācijas funkcijas. Šo lietotāju grupa varēs brīvi rediģēt profila noteiktos datus - profila bildi, vārdu, uzvārdu, dzimšanas datumu, dzimumu, profila aprakstu, valsti, pilsētu, atrašanās vietu, intereses, hobijus, valodas. Parastajiem reģistrētajiem lietotājiem būs iespēja dzēst savu profilu, atslēgties no lietotnes un mainīt privātuma iestatījumus. Tie varēs sekot citiem lietotājiem, apskatīt citu lietotāju profilus, bloķēt lietotājus čatā un saņemt push paziņojumus atbilstoši saviem privātuma iestatījumiem.
+Parastiem reģistrētiem lietotājiem būs iespēja vēlreiz iepazīties ar platformas noteikumiem un GDPR regulu. Šiem lietotājiem būs pieeja pie aplikācijas iebūvētā čata. Tiem ir iespēja rakstīt visiem cilvēkiem, kurus atradīs uz platformas, bet gadījumā, ja ziņas saņēmējs savos privātuma iestatījumos norādījis, lai neziņotu par ziņām no neverificētiem lietotājiem, tad to ziņas tiek piegādātas bez notifikācijas un atsevišķā sadaļā no citām ziņām. Tie varēs pārskatīt un dalīties ar citu lietotāju izveidotiem ierakstiem, bet nebūs iespēja atzīmēt ierakstu ar „patīk” vai to komentēt. Nebūs iespējas izmantot daudzas citas aplikācijas funkcijas, jo tie nav verificējuši savu identitāti, tāpēc jebkurā laikā parastie lietotāji varēs apstiprināt savu identitāti, lai izmantotu visas aplikācijas funkcijas. Šo lietotāju grupa varēs brīvi rediģēt profila noteiktos datus - profila bildi, vārdu, uzvārdu, dzimšanas datumu, dzimumu, profila aprakstu, valsti, pilsētu, atrašanās vietu, intereses, hobijus, valodas. Parastajiem reģistrētajiem lietotājiem būs iespēja dzēst savu profilu, atslēgties no lietotnes un mainīt privātuma iestatījumus. Tie varēs sekot citiem lietotājiem, apskatīt citu lietotāju profilus, bloķēt lietotājus čatā un saņemt push paziņojumus atbilstoši saviem privātuma iestatījumiem.
 
-Verificētajiem reģistrētajiem lietotājiem būs pieejamas visas parasto reģistrēto lietotāju iespējas, izņemot sākotnējo identitātes verifikāciju. Atšķirībā no neverificētiem lietotājiem, verificētajiem kontiem noņemas ierobežojumi uz aplikāciju funkcijām. Tie var brīvi komentēt un vērtēt citu lietotāju rakstus. Šo lietotāju grupa var izpildīt MBTI testu, kura rezultāti parādīsies profilā, kas ļaus izmantot papildus algoritmus saderīgo cilvēku atrašanai. Ierobežojumi no ziņu sūtīšanas tiek noņemti un pilnīgi visas ziņas tiek piegādātas pie adresāta, ja iepriekš nebija aizbloķējuši. Arī ir iespēja izmantot aplikācijas interaktīvo karti, kurā varēs atrast citus cilvēkus. Šai lietotāju grupai ir noņemts ierobežojums no satura veidošanas. Var veidot jaunas tikšanās, ierakstus un grupas. Var arī brīvi piebiedroties kādai esošai grupai. Drošas platformas realizēšanai, verificētiem lietotājiem būs iespēja nosūtīt ziņojumu virslietotājam par kādu profilu vai saturu, kas pārkāpj platformas noteikumus.Verificētajiem reģistrētajiem lietotājiem būs iespēja meklēt citus lietotājus pēc interesēm un noteiktiem meklēšanas kritērijiem, kā arī apskatīt savstarpējās saderības rezultātus. Tie varēs pieteikties citu lietotāju organizētajām tikšanās reizēm un aktivitātēm.
+Verificētajiem reģistrētajiem lietotājiem būs pieejamas visas parasto reģistrēto lietotāju iespējas, izņemot sākotnējo identitātes verifikāciju. Atšķirībā no neverificētiem lietotājiem, verificētajiem kontiem noņemas ierobežojumi uz aplikāciju funkcijām. Tie var brīvi komentēt un atzīmēt ar „patīk” citu lietotāju ierakstus. Šo lietotāju grupa var izpildīt MBTI testu, kura rezultāti parādīsies profilā, kas ļaus izmantot papildus algoritmus saderīgo cilvēku atrašanai. Ierobežojumi no ziņu sūtīšanas tiek noņemti un pilnīgi visas ziņas tiek piegādātas pie adresāta, ja iepriekš nebija aizbloķējuši. Arī ir iespēja izmantot aplikācijas interaktīvo karti, kurā varēs atrast citus cilvēkus. Šai lietotāju grupai ir noņemts ierobežojums no satura veidošanas. Var veidot jaunas tikšanās, ierakstus un grupas. Var arī brīvi piebiedroties kādai esošai grupai. Drošas platformas realizēšanai, verificētiem lietotājiem būs iespēja nosūtīt ziņojumu virslietotājam par kādu profilu vai saturu, kas pārkāpj platformas noteikumus.Verificētajiem reģistrētajiem lietotājiem būs iespēja meklēt citus lietotājus pēc interesēm un noteiktiem meklēšanas kritērijiem, kā arī apskatīt savstarpējās saderības rezultātus. Tie varēs pieteikties citu lietotāju organizētajām tikšanās reizēm un aktivitātēm.
 
 Virslietotājiem būs atsevišķie konti, tāpēc visas iepriekšminētās tiesības uz virslietotāju neattiecas. Virslietotājiem ir iespēja ērti apskatīties visu saturu, kas tika publicēts aplikācijā. Tāpat būs iespēja apskatīties verificēto lietotāju ziņojumus par kādu profilu vai saturu, kas neatbilst platformas noteikumiem. Izskatot ziņojumu, virslietotājs maina tā statusu un pieraksta pieņemto lēmumu. Brīdinājumi lietotājam tiek nosūtīti kā push paziņojumi. Noteikumu pārkāpuma konstatēšanas gadījumā, šo lietotāju grupai būs iespēja dot brīdinājumus par noteikumu pārkāpšanu, bloķēt lietotājus no platformas, deaktivizēt lietotāju kontus uz noteiktu laiku, dzēst lietotāju veidoto saturu un rediģēt lietotāju profilus. Virslietotāji var arī atjaunot piekļuvi bloķētiem vai deaktivizētiem lietotāju kontiem.
 
@@ -838,7 +838,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   ],
   [
     + Lietotājs atver sociālās plūsmas sadaļu.
-    + Sistēma nolasa jaunākos ierakstus no datubāzes, ņemot vērā ierakstu redzamības iestatījumus. Tiek atlasīti publiskie ieraksti un to lietotāju sekotājiem paredzētie ieraksti, kuriem lietotājs seko, kā arī paša lietotāja ieraksti. Ja nav pieejams neviens ieraksts, tiek attēlots SMSG_11.
+    + Sistēma nolasa jaunākos ierakstus no datubāzes, ņemot vērā ierakstu redzamības iestatījumus. Tiek atlasīti publiskie ieraksti un to lietotāju sekotājiem paredzētie ieraksti, kuriem lietotājs seko, kā arī paša lietotāja ieraksti. Tiek atlasīti arī ieraksti, ar kuriem dalījušies lietotāji, kuriem lietotājs seko (tabula kopigosana), ja lietotājam ir piekļuve oriģinālajam ierakstam; šādam ierakstam tiek parādīts arī kopīgotāja pievienotais papildu teksts. Pie katra ieraksta sistēma nolasa pievienotos mediju failus (tabula medija_fails), atzīmju „patīk” skaitu (tabula ieraksta_patik) un komentāru skaitu (tabula komentars). Ja nav pieejams neviens ieraksts, tiek attēlots SMSG_11.
     + Ja radusies kļūda datu ielādē, tiek izvadīta kļūda EMSG_18.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -867,19 +867,19 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
 #function-table(
   "Izveidot ierakstu",
   "SP_03",
-  [Verificēts lietotājs var izveidot un publicēt jaunu ierakstu (tekstu, attēlus vai citus failus) sociālajā plūsmā.],
+  [Verificēts lietotājs var izveidot un publicēt jaunu ierakstu (tekstu, attēlus vai video) sociālajā plūsmā.],
   [
     Ieraksta teksts – teksta lauks, maksimāli 2000 rakstzīmes – neobligāts lauks \
-    Pievienotie faili/attēli – failu ielāde – neobligāts lauks \
+    Pievienotie attēli vai video – failu ielāde – neobligāts lauks \
     Vismaz vienam no abiem iepriekš minētajiem laukiem jābūt aizpildītam. \
     Ieraksta redzamība – izvēles lauks (publisks vai tikai sekotājiem) – obligāts lauks.
   ],
   [
-    + Lietotājs atver ieraksta izveides logu un pievieno tekstveida saturu, attēlu/failu vai abus kopā.
+    + Lietotājs atver ieraksta izveides logu un pievieno tekstveida saturu, attēlu vai video, vai abus kopā.
     + Sistēma pārbauda lietotāja verifikācijas statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Sistēma pārbauda, vai lietotājs ir ievadījis ieraksta tekstu vai pievienojis vismaz vienu failu un norādījis ieraksta redzamību. Ja nepieciešamie dati nav norādīti, tiek izvadīts EMSG_04. Ja ieraksta teksts pārsniedz 2000 rakstzīmes, tiek izvadīts EMSG_27.
     + Ja ir pievienoti faili, sistēma tos augšupielādē. Ja augšupielāde neizdodas, ieraksts netiek publicēts un tiek izvadīts EMSG_17.
-    + Pēc veiksmīgas datu pārbaudes sistēma saglabā ierakstu un tā redzamības iestatījumu tabulā ieraksts. Pievienoto failu informācija tiek saglabāta tabulā medija_fails. Ieraksts tiek publicēts, un lietotājam tiek parādīts SMSG_13.
+    + Pēc veiksmīgas datu pārbaudes sistēma saglabā ierakstu, tā autoru, redzamības iestatījumu un publicēšanas datumu un laiku tabulā ieraksts. Katra pievienotā faila veids (attēls vai video), saite, izmērs un augšupielādes datums tiek saglabāti tabulā medija_fails. Ieraksts tiek publicēts, un lietotājam tiek parādīts SMSG_13.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
@@ -896,7 +896,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs nospiež pogu "Patīk" zem izvēlētā ieraksta.
     + Sistēma pārbauda lietotāja verifikācijas statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Sistēma pārbauda, vai lietotājs iepriekš ir atzīmējis izvēlēto ierakstu ar „Patīk”. Ja atzīme neeksistē, sistēma izveido ierakstu tabulā ieraksta_patik un izsauc funkciju CH_04 ar paziņojumu SMSG_18. Ja atzīme jau eksistē, sistēma to dzēš. Pēc darbības tiek atjaunināts saskarnē attēlotais atzīmju skaits.
+    + Sistēma pārbauda, vai lietotājs iepriekš ir atzīmējis izvēlēto ierakstu ar „Patīk”. Ja atzīme neeksistē, sistēma izveido ierakstu tabulā ieraksta_patik un izsauc funkciju CH_04 ar paziņojumu SMSG_18. Ja atzīme jau eksistē, sistēma to dzēš. Pēc darbības sistēma no tabulas ieraksta_patik nolasa ieraksta atzīmju skaitu un atjaunina saskarnē attēloto skaitu.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
@@ -912,9 +912,9 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     Komentāra teksts – teksta lauks, maksimāli 500 rakstzīmes – obligāts lauks.
   ],
   [
-    + Lietotājs ievada komentāra tekstu un nospiež pogu "Komentēt".
+    + Lietotājs atver ieraksta komentārus, kurus sistēma nolasa no tabulas komentars un attēlo, ievada komentāra tekstu un nospiež pogu "Komentēt".
     + Sistēma pārbauda lietotāja verifikācijas statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Sistēma pārbauda komentāra tekstu. Ja komentārs nav aizpildīts, tiek izvadīts EMSG_04. Ja komentāra teksts pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27. Ja dati ir korekti, komentārs tiek saglabāts tabulā komentars un attēlots zem attiecīgā ieraksta. Sistēma izsauc CH_04 ar paziņojumu SMSG_18.
+    + Sistēma pārbauda komentāra tekstu. Ja komentārs nav aizpildīts, tiek izvadīts EMSG_04. Ja komentāra teksts pārsniedz 500 rakstzīmes, tiek izvadīts EMSG_27. Ja dati ir korekti, komentārs tiek saglabāts tabulā komentars kopā ar autoru un izveides datumu un laiku un attēlots zem attiecīgā ieraksta. Sistēma izsauc CH_04, lai ieraksta autors saņemtu paziņojumu SMSG_18.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
@@ -947,7 +947,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   ],
   [
     + Lietotājs izvēlas un atver cita lietotāja profilu.
-    + Sistēma nolasa mērķa lietotāja publiski pieejamos profila datus, tostarp lietotājvārdu, vārdu, uzvārdu, profila attēlu, profila aprakstu, intereses, valodas un MBTI personības tipu, ja šie dati ir pieejami. Sistēma atlasa lietotāja publicētos ierakstus atbilstoši to redzamības iestatījumiem un profila apskatītāja piekļuves tiesībām.
+    + Sistēma nolasa mērķa lietotāja publiski pieejamos profila datus, tostarp lietotājvārdu, vārdu, uzvārdu, profila attēlu, profila aprakstu, intereses, valodas un MBTI personības tipu, ja šie dati ir pieejami. Sistēma atlasa lietotāja publicētos ierakstus kopā ar to mediju failiem atbilstoši to redzamības iestatījumiem un profila apskatītāja piekļuves tiesībām.
     + Ja saturu neizdodas ielādēt, tiek attēlots paziņojums EMSG_18.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1056,7 +1056,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Lietotājs atver kartes sadaļu saskarnē.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Sistēma pieprasa ierīces atrašanās vietas atļaujas. Ja piekļuve nav dota vai ir bloķēta, tiek izvadīta kļūda EMSG_20.
-    + Sistēma, izmantojot Google Maps API, ielādē kartes grafisko saskarni un centrē karti uz lietotāja pašreizējo atrašanās vietu. Sistēma nolasa no datubāzes kartes apgabalā paredzētās tikšanās un aktivitātes un attēlo tās kartē. Ja lietotāja privātuma iestatījumi atļauj atrašanās vietas kopīgošanu, sistēma saglabā lietotāja aptuvenās atrašanās vietas koordinātas.
+    + Sistēma, izmantojot Google Maps API, ielādē kartes grafisko saskarni un centrē karti uz lietotāja pašreizējo atrašanās vietu. Sistēma nolasa no tabulas tiksanas kartes apgabalā paredzētās tikšanās un aktivitātes, nosaka to atrašanās vietu pēc koordinātām tabulā lokacija un attēlo tās kartē. Ja lietotāja privātuma iestatījumi atļauj atrašanās vietas kopīgošanu, sistēma saglabā lietotāja aptuvenās atrašanās vietas koordinātas.
     + Ja kartes datus neizdevās ielādēt servera vai karšu servisa kļūdas dēļ, tiek parādīts paziņojums EMSG_21.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1098,7 +1098,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     Nosaukums - teksts - obligāts lauks \ 
     Apraksts - teksts - obligāts lauks \
-    Aktivitātes veids/kategorija - izvēle no saraksta - obligāts lauks \
+    Kategorija - izvēle no interešu kategorijām (sk. @pielikums-intereses) - obligāts lauks \
     Datums un laiks - datuma/laika izvēle - obligāts lauks \
     Maksimālais dalībnieku skaits - skaitlis - neobligāts lauks \
     Lietotāja konta statuss (tiek iegūts automātiski no lietotāja profila datubāzē) \
@@ -1109,7 +1109,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
     + Lietotājs aizpilda vajadzīgos laukus un apstiprina izveidi.
     + Sistēma pārbauda ievadītos datus. Ja kāds no obligātajiem laukiem nav aizpildīts, tiek izvadīts EMSG_04. Ja norādītais tikšanās datums un laiks nav nākotnē, tiek izvadīts EMSG_25.
-    + Ja ievadītie dati ir korekti, sistēma atrod vai izveido attiecīgo norises vietas ierakstu tabulā lokacija. Sistēma saglabā jauno tikšanos vai aktivitāti tabulā tiksanas, piešķir izveides datumu un sasaista tikšanos ar norises vietu un tās izveidotāja profilu.
+    + Ja ievadītie dati ir korekti, sistēma pēc ievadītās adreses vai kartē izvēlētā punkta, izmantojot Google Maps API, nosaka vietas koordinātas, valsti un pilsētu un atrod tabulā lokacija ierakstu ar šīm koordinātām vai, ja tāda nav, izveido jaunu. Sistēma saglabā jauno tikšanos vai aktivitāti tabulā tiksanas, piešķir izveides datumu un sasaista tikšanos ar norises vietu un tās izveidotāja profilu.
     + Pēc veiksmīgas saglabāšanas sistēma attēlo paziņojumu SMSG_24.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
@@ -1128,7 +1128,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [
     + Lietotājs izvēlas konkrētu tikšanos/aktivitāti un pieprasa pieteikšanos.
     + Sistēma pārbauda lietotāja konta statusu. Ja lietotājs nav verificēts, tiek izvadīta kļūda EMSG_16.
-    + Sistēma pārbauda, vai izvēlētā tikšanās eksistē un vēl nav sākusies. Sistēma pārbauda, vai lietotājs jau nav pieteicies attiecīgajai tikšanās reizei. Ja lietotājs jau ir pieteicies, tiek izvadīts EMSG_28. Ja tikšanās vairs nav pieejama vai ir sasniegts maksimālais dalībnieku skaits, tiek izvadīts EMSG_22.
+    + Sistēma pārbauda, vai izvēlētā tikšanās eksistē tabulā tiksanas un vai tās sākuma laiks (sakuma_laiks) vēl nav pienācis. Sistēma pārbauda, vai lietotājs jau nav pieteicies attiecīgajai tikšanās reizei. Ja lietotājs jau ir pieteicies, tiek izvadīts EMSG_28. Ja tikšanās vairs nav pieejama vai pieteikušos lietotāju skaits tabulā tiksanas_dalibnieks ir sasniedzis tikšanās dalībnieku limitu (dalibnieku_limits), tiek izvadīts EMSG_22.
     + Ja visas pārbaudes ir veiksmīgas, sistēma reģistrē lietotāja pieteikumu tabulā tiksanas_dalibnieks un atjaunina saskarnē attēloto dalībnieku sarakstu.
     + Sistēma attēlo apstiprinājuma paziņojumu SMSG_25.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -1246,7 +1246,7 @@ Veicot moderācijas vai administrēšanas darbību, tabulā auditacijas_zurnals 
     + Virslietotājs vai administrators pieprasa publicētā satura pārraudzības skatu.
     + Sistēma pārbauda lietotāja piekļuves tiesības (MOD vai ADM lomu). Ja tiesības nav pietiekamas, piekļuve tiek liegta un tiek izvadīts EMSG_26.
     + Sistēma nolasa no datubāzes publicētos ierakstus, pasākumus un grupas (arī arhivētās), ņemot vērā izvēlētos satura veida, lietotāja un datuma filtrus.
-    + Sistēma attēlo satura sarakstu ar pieejamiem moderācijas rīkiem un darbībām pie katra ieraksta.
+    + Sistēma attēlo satura sarakstu (ierakstus kopā ar to mediju failiem) ar pieejamiem moderācijas rīkiem un darbībām pie katra ieraksta.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
     + Ja autorizācijas sesija ir beigusies, tiek izvadīts paziņojums EMSG_03.
   ],
@@ -1707,7 +1707,7 @@ Sākuma skats ir lietotnes galvenais skats pēc pieslēgšanās, un tajā tiek r
 #figure( image("assets/skati/extr/skats_3_3_10_1.png", width: skats_w), caption: [Sākuma skats], )
 
 === Interaktīvās kartes skats
-Interaktīvās kartes skatā tiek realizētas funkcijas MP_01 "Apskatīt interaktīvo karti" un MP_02 "Apskatīt lietotājus kartē". Karte tiek centrēta uz lietotāja atrašanās vietu, un uz tās ar marķieriem tiek attēloti tuvumā notiekošie pasākumi, kurus var filtrēt ar pogām "All events", "Today" un "My interests". Poga "Create meetup" atver tikšanās izveides skatu, bet izvēlētā pasākuma kartītē poga "View meetup" atver tikšanās detaļas. Tur poga "Join meetup" realizē funkciju ET_02 "Pieteikties tikšanās vai aktivitātei" un tiek parādīts SMSG_25, bet, ja tikšanās ir atcelta vai pilna, tiek parādīts EMSG_22. Ja nav piekļuves atrašanās vietai, tiek parādīts EMSG_20, bet, ja kartes datus neizdodas ielādēt, EMSG_21.
+Interaktīvās kartes skatā tiek realizētas funkcijas MP_01 "Apskatīt interaktīvo karti" un MP_02 "Apskatīt lietotājus kartē". Karte tiek centrēta uz lietotāja atrašanās vietu, un uz tās ar marķieriem tiek attēloti tuvumā notiekošie pasākumi, kurus var filtrēt ar pogām "All events", "Today" un "My interests". Poga "Create meetup" atver tikšanās izveides skatu, bet izvēlētā pasākuma kartītē poga "View meetup" atver tikšanās detaļas. Tur poga "Join meetup" realizē funkciju ET_02 "Pieteikties tikšanās vai aktivitātei" un tiek parādīts SMSG_25, bet, ja tikšanās jau ir sākusies vai pilna, tiek parādīts EMSG_22. Ja nav piekļuves atrašanās vietai, tiek parādīts EMSG_20, bet, ja kartes datus neizdodas ielādēt, EMSG_21.
 
 #figure( image("assets/skati/extr/skats_3_3_14_1.png", width: skats_w), caption: [Interaktīvās kartes skats], )
 

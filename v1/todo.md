@@ -14,6 +14,7 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 - [ ] **Iestatījumu skats:** pie "Push notifications" minēti "nearby matches", bet šāda paziņojuma vairs nav.
 - [ ] **Saderības skats:** nav `SM_02` filtru (vecums, rādiuss, dzimums).
 - [ ] **Pieslēgšanās skats:** minēti `EMSG_10`–`EMSG_12`, bet ne `EMSG_13` (virslietotāja aktīvais periods).
+- [ ] **Tikšanās izveides skats:** nav lauka norises vietai, lai gan `ET_01` to prasa. Kartes poga "My interests" nav saistīta ar tikšanām (`veids` ir brīvs teksts).
 - [ ] **Moderācijas skati:** 3.3. nodaļā un navigācijas kartē nav neviena virslietotāja vai administratora skata. Trūkst:
   - ziņojumu saraksts un izskatīšana (`MD_02`, `MD_10`);
   - publicētā satura pārraudzība (`MD_03`);
@@ -35,6 +36,10 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 - [ ] **Čata DPD2:** `CH_02` atjaunina piegādes statusu, bet diagrammā ir tikai lasīšana.
 - [ ] **Sociālo plūsmu DPD2:** `SP_01` un `SP_06` lasa sekošanas saites, bet bultu nav.
 - [ ] **Bloķēto saraksts DPD2:** `SM_02` un `MP_02` lasa čata bloķēšanas sarakstu, bet bultu nav.
+- [ ] **Notikumu DPD2:** `ET_01` ievades uzrakstā nav tikšanās vietas.
+- [ ] **Kartes DPD2:** `MP_01` nolasa tikšanās un vietas, bet diagrammā nav krātuves "Notikumu un grupu dati".
+- [ ] **Sociālo plūsmu DPD2:** `SP_04` nolasa un dzēš esošo atzīmi, `SP_02` pārbauda esošu kopīgošanu, `SP_04` un `SP_05` nolasa ierakstu un komentārus, bet bultu nav.
+- [ ] **Moderācijas DPD2:** `MD_01` un `MD_04` nolasa saturu autora noteikšanai, bultu nav.
 - [ ] **Kartes moduļa DPD2:** `MP_01` saglabā lietotāja koordinātas, bet diagrammā nav plūsmas uz "Lietotāju dati".
 
 
@@ -48,6 +53,10 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 - [ ] **Bloķēta lietotāja saturs:** nav aprakstīts, vai tā ieraksti, tikšanās un grupas paliek redzamas.
 - [ ] **Sevis bloķēšana un sekošana:** `CH_03` un `SP_06` nepārbauda, vai lietotājs nebloķē vai neseko pats sev.
 - [ ] **Lietotnes valoda:** 2.3.2. prasa četras lietotnes valodas, bet to izvēle nekur netiek glabāta.
+- [ ] **`SP_04`, `SP_05`:** nepārbauda piekļuvi ierakstam "tikai sekotājiem" un neaizliedz atzīmēt vai komentēt paša ierakstu.
+- [ ] **`ET_03`:** neapraksta, kā nosaka galamērķa valsti un pilsētu (kā `ET_01`).
+- [ ] **Mediju faili:** nav pateikts, vai, dzēšot ierakstu vai kontu, tiek dzēsti arī paši faili (GDPR).
+- [ ] **"Mans profils":** 3.3. rāda paša saturu, bet nevienai funkcijai tas nav piešķirts.
 - [ ] **Brīdinājumi:** tos nosūta tikai kā push paziņojumu. Ja lietotājs push paziņojumus ir izslēdzis, par brīdinājumu viņš neuzzina.
 - [ ] **Ziņojumi par komentāriem:** par komentāru var ziņot, bet `MD_03` komentārus neparāda.
 - [ ] **`db.typ` funkciju saraksti (C/R/U/D):** daudz kļūdu, jāpārbauda tabula pa tabulai. Piemēri:
