@@ -460,6 +460,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
 //DPD1 laikam te
 #figure( image("assets/DPD1.png", width: 100%), caption: [Programmatūras 1.līmeņa DPD], )
 
+2. līmeņa datu plūsmu diagrammās ovāls bez funkcijas identifikatora apzīmē citu sistēmas moduli.
+
 //FUNKCIJA TABULAS VEIDOŠANAI (MODUĻU FUNKCIJU APRAKSTĪŠANAI)
 #let function-table(caption, id, goal, input, process, output) = figure(
   caption: caption,
@@ -588,7 +590,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   [Lietotājs pieslēdzas sistēmai, lai iegūtu savam kontam atbilstošās piekļuves tiesības.],
   [
     E-pasts – teksta lauks – obligāts lauks \
-    Parole – teksta lauks – obligāts lauks
+    Parole – teksta lauks – obligāts lauks \
+    Ierīces push žetons (lietotne to automātiski iegūst no Firebase Cloud Messaging)
   ],
   [
     + Lietotājs ievada e-pastu un paroli.
@@ -596,7 +599,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Ja konts ir bloķēts, tiek izvadīts EMSG_11.
     + Ja konts ir deaktivizēts un deaktivizācijas termiņš nav beidzies vai konts ir deaktivizēts bez noteikta beigu termiņa, tiek izvadīts EMSG_12. Ja deaktivizācijas termiņš ir beidzies, sistēma atjauno konta aktīvo statusu.
     + Ja lietotājs ir virslietotājs un kontam ir norādīts aktīvais periods (aktivs_no, aktivs_lidz), sistēma pārbauda, vai pašreizējais datums un laiks ietilpst šajā periodā. Ja neietilpst, tiek izvadīts EMSG_13. Ja periods nav norādīts, pieslēgšanās netiek ierobežota.
-    + Ja visas pārbaudes ir veiksmīgas, sistēma izveido autorizētu sesiju, nosaka lietotāja lomu un atver tai atbilstošo lietotāja saskarni.
+    + Ja visas pārbaudes ir veiksmīgas, sistēma izveido autorizētu sesiju, nosaka lietotāja lomu un atver tai atbilstošo lietotāja saskarni. Sistēma saglabā ierīces push žetonu laukā push_zetons, aizstājot iepriekšējo.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
   [Kļūdas: EMSG_01, EMSG_02, EMSG_04, EMSG_10, EMSG_11, EMSG_12, EMSG_13.],
@@ -607,7 +610,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   "LM_06",
   [Lietotājs pieslēdzas sistēmai, izmantojot savu Google vai Apple kontu.],
   [
-    Ārējā pakalpojuma autorizācijas kods 
+    Ārējā pakalpojuma autorizācijas kods \
+    Ierīces push žetons (lietotne to automātiski iegūst no Firebase Cloud Messaging)
   ],
   [
     + Lietotājs izvēlas pieslēgties ar ārējo pakalpojumu un tiek pāradresēts uz ārējā pakalpojuma autorizācijas lapu.
@@ -616,7 +620,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
     + Sistēma pēc ārējā pakalpojuma konta identifikatora un autentifikācijas veida atrod atbilstošo Roamie lietotāja kontu. Ja konts netiek atrasts, tiek izvadīts EMSG_24.
     + Ja konts ir bloķēts, tiek parādīts paziņojums EMSG_11.
     + Ja konts ir deaktivizēts un deaktivizācijas termiņš nav beidzies vai konts ir deaktivizēts bez noteikta beigu termiņa, tiek izvadīts EMSG_12. Ja deaktivizācijas termiņš ir beidzies, sistēma atjauno konta aktīvo statusu.
-    + Ja pārbaudes ir veiksmīgas, tiek izveidota autorizēta sesija un lietotājs tiek pāradresēts uz sistēmu.
+    + Ja pārbaudes ir veiksmīgas, tiek izveidota autorizēta sesija un lietotājs tiek pāradresēts uz sistēmu. Sistēma saglabā ierīces push žetonu laukā push_zetons, aizstājot iepriekšējo.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
   [Kļūdas: EMSG_01, EMSG_02, EMSG_08, EMSG_11, EMSG_12, EMSG_24.],
@@ -631,7 +635,7 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
   ],
   [
     + Lietotājs nospiež pogu "Atslēgties".
-    + Tiek pārtraukta aktīvā lietotāja sesija un dzēsti autorizācijas žetoni.
+    + Tiek pārtraukta aktīvā lietotāja sesija un dzēsti autorizācijas žetoni. Laukam push_zetons tiek piešķirta NULL vērtība, lai atslēgtā ierīcē vairs netiktu sūtīti paziņojumi.
     + Lietotājam tiek izvadīts paziņojums SMSG_05.
     + Lietotājs tiek pāradresēts uz autentifikācijas vai sākuma skatu.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
@@ -1028,7 +1032,8 @@ Diagrammā attēlota arī sistēmas saziņa ar ārējiem pakalpojumiem. Google/A
       - par izdotu brīdinājumu (MD_05) – SMSG_21 ar pārkāptā noteikuma numuru;
       - par dzēstu saturu (MD_04) – SMSG_22 ar pārkāptā noteikuma numuru.
     + Sistēma nolasa saņēmēja iestatījumu push_pazinojumi. Ja tā vērtība ir FALSE, paziņojums netiek nosūtīts un funkcija beidz darbu.
-    + Sistēma nosūta sagatavoto paziņojumu saņēmējam, izmantojot Firebase Cloud Messaging pakalpojumu, un saņēmējs to redz ierīces ekrānā vai lietotnē. Ja pakalpojums nav pieejams, paziņojums netiek piegādāts, bet izsaucošās funkcijas darbība netiek pārtraukta.
+    + Sistēma nolasa saņēmēja ierīces žetonu no lauka push_zetons. Ja tā vērtība ir NULL, paziņojums netiek nosūtīts.
+    + Sistēma nosūta sagatavoto paziņojumu uz ierīci ar šo žetonu, izmantojot Firebase Cloud Messaging pakalpojumu, un saņēmējs to redz ierīces ekrānā vai lietotnē. Ja pakalpojums nav pieejams, paziņojums netiek piegādāts, bet izsaucošās funkcijas darbība netiek pārtraukta.
     + Ja nav interneta savienojuma vai serveris nav sasniedzams, tiek parādīts paziņojums EMSG_01 vai EMSG_02.
   ],
   [Paziņojumi: SMSG_16, SMSG_17, SMSG_18, SMSG_21, SMSG_22; Kļūdas: EMSG_01, EMSG_02]

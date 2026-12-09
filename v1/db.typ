@@ -14,7 +14,7 @@
   (
     t: "lietotajs",
     purpose: "satur visu reģistrēto lietotāju, virslietotāju un administratoru datus. Ieraksts rodas, lietotājam reģistrējoties (LM_01, LM_02) vai administratoram izveidojot virslietotāja kontu (AM_01)",
-    fn: (C: "LM_01, LM_02, AM_01", R: "LM_05, LM_06, SM_03, SP_07, MD_02, MD_07, MD_09", U: "LM_03, LM_05, LM_06, LM_08, LM_09, MD_06, MD_07, MD_08, MD_09, AM_02, AM_04", D: "LM_04, AM_05"),
+    fn: (C: "LM_01, LM_02, AM_01", R: "LM_05, LM_06, SM_03, SP_07, MD_02, MD_07, MD_09, CH_04", U: "LM_03, LM_05, LM_06, LM_07, LM_08, LM_09, MD_06, MD_07, MD_08, MD_09, AM_02, AM_04", D: "LM_04, AM_05"),
     cols: (
       (n: "lietotaja_id", pg: "INTEGER", nn: true, key: "PK", d: "Unikāls lietotāja identifikators. Vērtība tiek ģenerēta automātiski."),
       (n: "lietotajvards", pg: "VARCHAR(40)", nn: true, d: "Lietotāja izvēlētais lietotājvārds. Vērtībai jābūt unikālai."),
@@ -41,6 +41,7 @@
       (n: "verifikacijas_datums", pg: "TIMESTAMP", nn: false, d: "Verifikācijas pabeigšanas datums un laiks; NULL, ja lietotājs nav verificēts."),
       (n: "autentifikacijas_veids", pg: "SMALLINT", nn: true, codes: ("0 – e-pasts un parole", "1 – Google", "2 – Apple"), d: "Veids, kā lietotājs reģistrējies un pieslēdzas."),
       (n: "arejais_konta_id", pg: "VARCHAR(255)", nn: false, d: "Google vai Apple konta unikālais identifikators; NULL, ja lietotājs pieslēdzas ar e-pastu un paroli. Vērtībai jābūt unikālai viena autentifikācijas veida ietvaros."),
+      (n: "push_zetons", pg: "VARCHAR(255)", nn: false, d: "Ierīces Firebase Cloud Messaging žetons push paziņojumu nosūtīšanai; NULL, ja lietotājs nav pieslēdzies. Glabā vienu ierīci."),
       (n: "piekrisana_gdpr", pg: "BOOLEAN", nn: true, d: "Vai lietotājs ir piekritis lietošanas noteikumiem un GDPR; virslietotāju kontiem FALSE, jo piekrišana tiem netiek prasīta."),
       (n: "push_pazinojumi", pg: "BOOLEAN", nn: true, d: "Vai lietotājs saņem push paziņojumus. Noklusējuma vērtība ir TRUE."),
       (n: "klusinat_neverificetos", pg: "BOOLEAN", nn: true, d: "Vai paziņojumi par ziņām no neverificētiem lietotājiem tiek klusināti. Noklusējuma vērtība ir FALSE."),

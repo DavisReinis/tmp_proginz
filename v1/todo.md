@@ -25,17 +25,18 @@ Saraksts aptver to, ko šīs izmaiņas skāra. Tas nav visa dokumenta pārbaude.
 
 - [ ] **Lietotāju moduļa DPD2:** `LM_01` un `LM_03` ievaddatu uzrakstos nav jauno lauku.
 - [ ] **Lietotāju moduļa DPD2:** `LM_04` anonimizē moderācijas ziņojumus un žurnālu, bet diagrammā nav plūsmas uz šīm datu krātuvēm.
+- [ ] **Ziņojumapmaiņu moduļa DPD2:** `CH_04` raksta "Paziņojuma vēstures ierakstu", bet paziņojumu vēsture netiek glabāta.
+- [ ] **Lietotāju moduļa DPD2:** `LM_05`–`LM_07` saglabā vai dzēš push žetonu, bet diagrammā tas nav parādīts.
 - [ ] **Kartes moduļa DPD2:** `MP_01` saglabā lietotāja koordinātas, bet diagrammā nav plūsmas uz "Lietotāju dati".
 
 
 ### Moderācijas loģika
 
-- [ ] **Administratora darbības:** tās tiek reģistrētas žurnālā, bet `AM_03` rāda tikai virslietotāju darbības.
 - [ ] **Drukas kļūda:** `MD_04`–`MD_07` ievaddatos pēc "neobligāts lauks" ir lieka iekava.
 
 ### Funkcijas un datubāze
 
-- [ ] **`CH_04` dati:** ziņojumapmaiņu moduļa DPD2 parāda paziņojumu vēsturi un ierīču žetonus, bet tādu tabulu vai lauku nav. Bez ierīces žetona push paziņojumu nevar nosūtīt.
+- [ ] **Push žetons bloķētiem kontiem:** `MD_06`, `MD_07` un `AM_04` pārtrauc sesijas, bet nedzēš `push_zetons`, tāpēc šāds lietotājs joprojām saņem paziņojumus.
 - [ ] **Ceļojuma grupas arhivēšana:** 3.2. nodaļā teikts, ka pēc ceļojuma beigām sistēma iestata `arhivets` uz TRUE, bet 2.2. nodaļā nav funkcijas, kas to dara.
 - [ ] **Deaktivizācijas termiņa beigas:** statusu atjauno tikai `LM_05` un `LM_06` pieslēdzoties. Līdz tam lietotājs netiek rādīts meklēšanā un kartē.
 - [ ] **Bloķēta lietotāja saturs:** nav aprakstīts, vai tā ieraksti, tikšanās un grupas paliek redzamas.
